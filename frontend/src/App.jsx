@@ -8,10 +8,6 @@ import Vendor from "./Pages/Vendor";
 import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 import VerifyEmail from "./Pages/VerifyEmail";
-import Artisans from "./Pages/Artisans";
-import ArtisanProfile from "./Pages/ArtisanProfile";
-import ArtisanDashboard from "./Pages/ArtisanDashboard";
-import ArtisanProfileSettings from "./Pages/ArtisanProfileSettings";
 
 // Authentication
 import Login from "./Components/Login";
@@ -42,6 +38,8 @@ import VendorMessage from "./Components/VendorMessage";
 import VendorReview from "./Components/VendorReview";
 import VendorPayment from "./Components/VendorPayment";
 import VendorAnalysis from "./Components/VendorAnalysis";
+import VendorSetting from "./Components/VendorSetting";
+import VendorLogout from "./Components/VendorLogout";
 
 function App() {
   return (
@@ -51,10 +49,6 @@ function App() {
         {/* PUBLIC PAGES */}
         <Route path="/" element={<Homepage />} />
         <Route path="/categories" element={<AllCategories />} />
-        <Route path="/artisans" element={<Artisans />} />
-        <Route path="/artisans/:artisanId" element={<ArtisanProfile />} />
-        <Route path="/artisan/dashboard" element={<ArtisanDashboard />} />
-        <Route path="/artisan/profile" element={<ArtisanProfileSettings />} />
         <Route path="/vendor" element={<Vendor />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
@@ -116,48 +110,58 @@ function App() {
         <Route element={<VendorLayout />}>
 
           <Route
-            path="/vendordashboard"
+            path="/vendor/dashboard"
             element={<VendorDashboard />}
           />
 
           <Route
-            path="/vendorbookings"
+            path="/vendor/bookings"
             element={<VendorBooking />}
           />
 
           <Route
-            path="/vendorservices"
+            path="/vendor/services"
             element={<VendorServices />}
           />
 
           <Route
-            path="/vendorportfolio"
+            path="/vendor/portfolio"
             element={<VendorPortfolio />}
           />
 
           <Route
-            path="/vendorcustomer"
+            path="/vendor/customers"
             element={<VendorCustomer />}
           />
 
           <Route
-            path="/vendormessage"
+            path="/vendor/messages"
             element={<VendorMessage />}
           />
 
           <Route
-            path="/vendorreview"
+            path="/vendor/reviews"
             element={<VendorReview />}
           />
 
           <Route
-            path="/vendorpayment"
+            path="/vendor/payments"
             element={<VendorPayment />}
           />
           
           <Route
-            path="/vendoranalysis"
+            path="/vendor/analysis"
             element={<VendorAnalysis />}
+          />
+
+           <Route
+            path="/vendor/settings"
+            element={<VendorSetting />}
+          />
+
+          <Route
+            path="/vendor/logout"
+            element={<VendorLogout />}
           />
 
         </Route>

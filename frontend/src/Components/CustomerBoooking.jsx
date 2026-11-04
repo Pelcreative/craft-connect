@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+import { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import {
   Search,
-  SlidersHorizontal,
   CalendarDays,
   MapPin,
   MoreVertical,
@@ -13,6 +13,7 @@ import {
   Trash2,
   CheckCircle2,
   Sparkles,
+  RotateCcw,
 } from "lucide-react";
 
 /* =====================================================
@@ -111,7 +112,7 @@ const bookings = [
 ===================================================== */
 
 const tabs = [
-  { label: "All Bookings", value: "All" },
+  { label: "All", value: "All" },
   { label: "Confirmed", value: "Confirmed" },
   { label: "Completed", value: "Completed" },
   { label: "Cancelled", value: "Cancelled" },
@@ -126,17 +127,14 @@ const statusColors = {
     background: "#e2f8ed",
     color: "#07945b",
   },
-
   Pending: {
     background: "#fff0df",
     color: "#f47717",
   },
-
   Completed: {
     background: "#e5f1ff",
     color: "#1675dd",
   },
-
   Cancelled: {
     background: "#ffe8e8",
     color: "#ef4444",
@@ -152,59 +150,55 @@ function CustomerBooking() {
   const [search, setSearch] = useState("");
   const [selectedBooking, setSelectedBooking] = useState(bookings[0]);
 
-  /* Filter bookings without useMemo */
-  const filteredBookings = bookings.filter((booking) => {
-    const matchesTab =
-      activeTab === "All" || booking.status === activeTab;
+  const filteredBookings = useMemo(() => {
+    const searchText = search.trim().toLowerCase();
 
-    const searchText = search.toLowerCase();
+    return bookings.filter((booking) => {
+      const matchesTab =
+        activeTab === "All" || booking.status === activeTab;
 
-    const matchesSearch =
-      booking.title.toLowerCase().includes(searchText) ||
-      booking.vendor.toLowerCase().includes(searchText) ||
-      booking.location.toLowerCase().includes(searchText);
+      const matchesSearch =
+        booking.title.toLowerCase().includes(searchText) ||
+        booking.vendor.toLowerCase().includes(searchText) ||
+        booking.location.toLowerCase().includes(searchText);
 
-    return matchesTab && matchesSearch;
-  });
+      return matchesTab && matchesSearch;
+    });
+  }, [activeTab, search]);
 
-  /* Count bookings */
   const getBookingCount = (status) => {
-    if (status === "All") {
-      return bookings.length;
-    }
+    if (status === "All") return bookings.length;
 
     return bookings.filter(
       (booking) => booking.status === status
     ).length;
   };
 
+  const resetFilters = () => {
+    setActiveTab("All");
+    setSearch("");
+  };
+
   return (
     <>
       <div className="customer-booking">
 
-        {/* =================================================
-            PAGE HEADER
-        ================================================= */}
+        {/* PAGE HEADER */}
 
         <motion.div
           className="booking-heading"
-          initial={{ opacity: 0, y: -15 }}
+          initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.2 }}
         >
           <div>
             <h1>My Bookings</h1>
-
-            <p>
-              View and manage all your bookings in one place.
-            </p>
+            <p>View and manage all your bookings in one place.</p>
           </div>
 
           <div className="booking-decoration">
-            <span className="orange-circle"></span>
-
             <div className="decoration-content">
-              <Sparkles size={24} />
+              <Sparkles size={22} />
 
               <div>
                 <strong>Great things</strong>
@@ -214,19 +208,15 @@ function CustomerBooking() {
           </div>
         </motion.div>
 
-        {/* =================================================
-            CONTENT
-        ================================================= */}
+        {/* BOOKING LAYOUT */}
 
         <div className="booking-layout">
 
-          {/* =================================================
-              LEFT SIDE
-          ================================================= */}
+          {/* BOOKING LIST */}
 
           <section className="booking-section">
 
-            {/* TABS + SEARCH */}
+            {/* TOOLBAR */}
 
             <div className="booking-toolbar">
 
@@ -241,7 +231,8 @@ function CustomerBooking() {
                     }
                     onClick={() => setActiveTab(tab.value)}
                   >
-                    {tab.label} ({getBookingCount(tab.value)})
+                    {tab.label}
+                    <span>{getBookingCount(tab.value)}</span>
                   </button>
                 ))}
               </div>
@@ -261,135 +252,124 @@ function CustomerBooking() {
                   />
                 </div>
 
-                <button className="filter-button">
-                  <SlidersHorizontal size={16} />
-                  <span>Filter</span>
+                <button
+                  className="filter-button"
+                  onClick={resetFilters}
+                  title="Reset filters"
+                >
+                  <RotateCcw size={15} />
+                  <span>Reset</span>
                 </button>
 
               </div>
             </div>
 
-            {/* BOOKING LIST */}
+            {/* BOOKING CARDS */}
 
-            <div className="booking-list">
+            <div className="booking-list" id="booking-list">
 
-              <AnimatePresence>
-                {filteredBookings.map((booking) => (
+              {filteredBookings.length > 0 ? (
+                filteredBookings.map((booking) => (
                   <BookingCard
                     key={booking.id}
                     booking={booking}
-                    selected={
-                      selectedBooking.id === booking.id
-                    }
-                    onSelect={() =>
-                      setSelectedBooking(booking)
-                    }
+                    selected={selectedBooking?.id === booking.id}
+                    onSelect={() => setSelectedBooking(booking)}
                   />
-                ))}
-              </AnimatePresence>
-
-              {filteredBookings.length === 0 && (
+                ))
+              ) : (
                 <div className="empty-state">
-                  <Search size={35} />
-
+                  <Search size={32} />
                   <h3>No bookings found</h3>
+                  <p>Try another search or category.</p>
 
-                  <p>
-                    Try another search or category.
-                  </p>
+                  <button onClick={resetFilters}>
+                    Clear filters
+                  </button>
                 </div>
               )}
 
             </div>
           </section>
 
-          {/* =================================================
-              RIGHT SIDE
-          ================================================= */}
+          {/* DETAILS PANEL */}
 
-          <AnimatePresence mode="wait">
-
+          {selectedBooking && (
             <BookingDetails
               key={selectedBooking.id}
               booking={selectedBooking}
             />
-
-          </AnimatePresence>
+          )}
 
         </div>
       </div>
 
-      {/* =====================================================
-          ALL CSS IS HERE
-      ===================================================== */}
+      {/* RESPONSIVE CSS */}
 
       <style>{`
 
-        * {
+        .customer-booking {
+          width: 100%;
+          min-width: 0;
+          padding: 20px;
+          color: #102a43;
+          font-family: Inter, Arial, sans-serif;
+
+          /* Measure available dashboard width,
+             not the entire browser width. */
+          container-type: inline-size;
+          container-name: booking;
+        }
+
+        .customer-booking * {
           box-sizing: border-box;
         }
 
-        .customer-booking {
-          width: 100%;
-          min-height: 100%;
-          padding: 30px 35px 45px;
-          background: #f7f9fc;
-          color: #102a43;
-          font-family: Inter, Arial, sans-serif;
+        button,
+        input {
+          font: inherit;
         }
 
-        /* =================================================
-           HEADER
-        ================================================= */
+        button {
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        /* HEADER */
 
         .booking-heading {
           display: flex;
-          justify-content: space-between;
           align-items: center;
-          margin-bottom: 24px;
+          justify-content: space-between;
+          gap: 15px;
+          margin-bottom: 20px;
         }
 
         .booking-heading h1 {
           margin: 0 0 6px;
           color: #102a43;
-          font-size: 29px;
+          font-size: clamp(21px, 2.5cqi, 29px);
           font-weight: 750;
           letter-spacing: -0.6px;
         }
 
         .booking-heading p {
           margin: 0;
-          color: #5e7691;
-          font-size: 14px;
+          color: #70869d;
+          font-size: 13px;
+          line-height: 1.6;
         }
 
         .booking-decoration {
-          position: relative;
-          min-width: 290px;
-        }
-
-        .orange-circle {
-          position: absolute;
-          left: 0;
-          top: 0;
-          width: 10px;
-          height: 10px;
-          border: 1.5px solid #ff7518;
-          border-radius: 50%;
+          flex-shrink: 0;
         }
 
         .decoration-content {
           display: flex;
           align-items: center;
-          justify-content: center;
-          gap: 12px;
-          padding: 12px 22px;
-          border-radius: 20px;
-          background: linear-gradient(
-            135deg,
-            #fff7f0,
-            #fff0e7
-          );
+          gap: 10px;
+          padding: 11px 17px;
+          border-radius: 13px;
+          background: #fff3eb;
         }
 
         .decoration-content svg {
@@ -399,47 +379,56 @@ function CustomerBooking() {
         .decoration-content div {
           display: flex;
           flex-direction: column;
-          color: #132d48;
-          font-size: 13px;
-          line-height: 1.5;
+          gap: 2px;
+          color: #193b5e;
+          font-size: 12px;
         }
 
-        /* =================================================
-           LAYOUT
-        ================================================= */
+        .decoration-content span {
+          color: #71869d;
+        }
+
+        /* MAIN GRID */
 
         .booking-layout {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) 370px;
-          gap: 22px;
+          grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
           align-items: start;
+          gap: 18px;
+          width: 100%;
+          min-width: 0;
         }
 
-        /* =================================================
-           LEFT SECTION
-        ================================================= */
+        /* LEFT SECTION */
 
         .booking-section {
+          width: 100%;
           min-width: 0;
-          padding: 16px;
+          padding: 14px;
           border: 1px solid #e5ebf2;
-          border-radius: 18px;
-          background: white;
-          box-shadow: 0 5px 25px rgba(15, 39, 65, 0.03);
+          border-radius: 16px;
+          background: #fff;
+          box-shadow: 0 4px 18px rgba(15, 39, 65, 0.035);
         }
+
+        /* TOOLBAR */
 
         .booking-toolbar {
           display: flex;
-          justify-content: space-between;
-          align-items: center;
-          gap: 15px;
-          margin-bottom: 16px;
+          flex-direction: column;
+          gap: 12px;
+          margin-bottom: 15px;
+          min-width: 0;
         }
 
         .booking-tabs {
           display: flex;
-          gap: 7px;
+          align-items: center;
+          gap: 6px;
+          width: 100%;
+          min-width: 0;
           overflow-x: auto;
+          padding-bottom: 3px;
           scrollbar-width: none;
         }
 
@@ -448,50 +437,59 @@ function CustomerBooking() {
         }
 
         .booking-tab {
-          padding: 11px 17px;
-          border: 1px solid #e3eaf2;
-          border-radius: 24px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          flex-shrink: 0;
+          padding: 9px 12px;
+          border: 1px solid #e5ebf2;
+          border-radius: 20px;
           background: #f8fafc;
           color: #29435f;
-          font-size: 12px;
+          font-size: 11px;
           font-weight: 600;
           white-space: nowrap;
           cursor: pointer;
-          transition: 0.25s ease;
+          transition: background 0.15s ease, color 0.15s ease;
         }
 
-        .booking-tab:hover {
-          border-color: #ff7518;
-          color: #ff6712;
+        .booking-tab span {
+          opacity: 0.75;
         }
 
         .booking-tab.active {
           border-color: #ff6712;
           background: #ff6712;
-          color: white;
-          box-shadow: 0 7px 18px rgba(255, 103, 18, 0.18);
+          color: #fff;
         }
 
-        /* =================================================
-           SEARCH
-        ================================================= */
+        .booking-tab:hover:not(.active) {
+          border-color: #ff6712;
+          color: #ff6712;
+        }
+
+        /* SEARCH */
 
         .booking-tools {
           display: flex;
           align-items: center;
           gap: 8px;
+          width: 100%;
+          min-width: 0;
         }
 
         .booking-search {
-          width: 185px;
-          height: 38px;
           display: flex;
           align-items: center;
+          flex: 1;
+          min-width: 0;
+          height: 39px;
           gap: 8px;
-          padding: 0 12px;
+          padding: 0 11px;
           border: 1px solid #dfe7ef;
           border-radius: 9px;
-          background: white;
+          background: #fff;
         }
 
         .booking-search svg {
@@ -501,10 +499,11 @@ function CustomerBooking() {
 
         .booking-search input {
           width: 100%;
+          min-width: 0;
           border: 0;
           outline: 0;
-          color: #102a43;
           background: transparent;
+          color: #102a43;
           font-size: 12px;
         }
 
@@ -513,189 +512,167 @@ function CustomerBooking() {
         }
 
         .filter-button {
-          height: 38px;
           display: flex;
           align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
           gap: 7px;
-          padding: 0 14px;
+          height: 39px;
+          padding: 0 12px;
           border: 1px solid #dfe7ef;
           border-radius: 9px;
-          background: white;
+          background: #fff;
           color: #29435f;
-          font-size: 12px;
-          font-weight: 600;
+          font-size: 11px;
           cursor: pointer;
+          transition: 0.15s ease;
         }
 
         .filter-button:hover {
-          border-color: #ff7518;
+          border-color: #ff6712;
           color: #ff6712;
         }
 
-        /* =================================================
-           BOOKING LIST
-        ================================================= */
+        /* BOOKING LIST */
 
         .booking-list {
           display: flex;
           flex-direction: column;
           gap: 10px;
+          width: 100%;
+          min-width: 0;
         }
+
+        /* BOOKING CARD */
 
         .booking-card {
           display: grid;
-          grid-template-columns:
-            96px
-            minmax(180px, 1fr)
-            90px
-            105px
-            25px;
-
+          grid-template-columns: 78px minmax(0, 1fr) auto;
           align-items: center;
-          gap: 15px;
-
-          padding: 12px;
-
+          gap: 12px;
+          width: 100%;
+          min-width: 0;
+          padding: 11px;
           border: 1px solid #e5edf4;
-          border-radius: 14px;
-
-          background: white;
-
+          border-radius: 13px;
+          background: #fff;
           cursor: pointer;
-
-          transition:
-            transform 0.25s ease,
-            box-shadow 0.25s ease,
-            border-color 0.25s ease;
+          transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         .booking-card:hover {
-          transform: translateY(-2px);
-          border-color: #ffd0b5;
-          box-shadow: 0 10px 25px rgba(20, 50, 80, 0.06);
+          border-color: #ffc5a5;
+          background: #fffdfb;
         }
 
         .booking-card.selected {
-          border-color: #ffb58b;
-          box-shadow: 0 8px 25px rgba(255, 103, 18, 0.08);
+          border-color: #ffad7e;
+          background: #fffdfb;
         }
 
         .booking-image {
-          width: 96px;
-          height: 88px;
+          display: block;
+          width: 78px;
+          height: 78px;
           object-fit: cover;
-          border-radius: 12px;
+          border-radius: 10px;
+          background: #f1f5f9;
         }
 
         .booking-info {
           min-width: 0;
+          overflow: hidden;
         }
 
         .booking-info h3 {
-          margin: 0 0 4px;
+          overflow: hidden;
+          margin: 0 0 5px;
           color: #102f52;
-          font-size: 14px;
-          font-weight: 750;
+          font-size: 13px;
+          font-weight: 700;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .booking-vendor {
+          overflow: hidden;
           margin: 0 0 8px;
           color: #70869d;
-          font-size: 11px;
+          font-size: 10px;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
 
         .booking-meta {
           display: flex;
           align-items: center;
           gap: 5px;
+          min-width: 0;
           margin-top: 5px;
+          overflow: hidden;
           color: #66809b;
           font-size: 10px;
+          line-height: 1.4;
+          white-space: nowrap;
         }
 
         .booking-meta svg {
+          flex-shrink: 0;
           color: #708aa4;
         }
 
-        /* =================================================
-           STATUS
-        ================================================= */
+        /* CARD SIDE */
+
+        .booking-card-side {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          justify-content: center;
+          gap: 10px;
+          min-width: 0;
+        }
 
         .status {
           display: inline-flex;
           align-items: center;
           justify-content: center;
           width: max-content;
-          padding: 5px 12px;
+          max-width: 100%;
+          padding: 5px 10px;
           border-radius: 20px;
           font-size: 10px;
           font-weight: 700;
           white-space: nowrap;
         }
 
-        /* =================================================
-           PRICE
-        ================================================= */
-
         .booking-price {
           color: #102f52;
-          font-size: 13px;
+          font-size: 12px;
           font-weight: 750;
           white-space: nowrap;
-          text-align: center;
-        }
-
-        /* =================================================
-           DETAILS BUTTON
-        ================================================= */
-
-        .details-button {
-          height: 36px;
-          padding: 0 16px;
-          border: 1px solid #dce5ee;
-          border-radius: 20px;
-          background: white;
-          color: #193b5e;
-          font-size: 10px;
-          font-weight: 650;
-          cursor: pointer;
-          white-space: nowrap;
-          transition: 0.25s ease;
-        }
-
-        .details-button:hover {
-          border-color: #ff6712;
-          background: #ff6712;
-          color: white;
         }
 
         .more-button {
-          display: flex;
+          display: none;
           align-items: center;
           justify-content: center;
           width: 28px;
-          height: 35px;
-          padding: 0;
+          height: 28px;
           border: 0;
           background: transparent;
           color: #29435f;
           cursor: pointer;
         }
 
-        .more-button:hover {
-          color: #ff6712;
-        }
-
-        /* =================================================
-           EMPTY
-        ================================================= */
+        /* EMPTY STATE */
 
         .empty-state {
-          min-height: 300px;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
+          min-height: 250px;
+          padding: 25px 15px;
           color: #8ba0b4;
           text-align: center;
         }
@@ -703,36 +680,49 @@ function CustomerBooking() {
         .empty-state h3 {
           margin: 12px 0 5px;
           color: #173653;
+          font-size: 15px;
         }
 
         .empty-state p {
-          margin: 0;
+          margin: 0 0 14px;
           font-size: 12px;
         }
 
-        /* =================================================
-           DETAILS PANEL
-        ================================================= */
+        .empty-state button {
+          padding: 8px 15px;
+          border: 0;
+          border-radius: 20px;
+          background: #ff6712;
+          color: white;
+          font-size: 11px;
+          cursor: pointer;
+        }
+
+        /* DETAILS PANEL */
 
         .booking-details {
           position: sticky;
-          top: 20px;
+          top: 15px;
+          width: 100%;
+          min-width: 0;
           overflow: hidden;
           border: 1px solid #e3eaf1;
-          border-radius: 18px;
-          background: white;
-          box-shadow: 0 7px 30px rgba(15, 39, 65, 0.04);
+          border-radius: 16px;
+          background: #fff;
+          box-shadow: 0 5px 20px rgba(15, 39, 65, 0.035);
         }
 
         .details-image {
           position: relative;
           height: 190px;
-          margin: 10px;
+          margin: 9px;
           overflow: hidden;
-          border-radius: 12px;
+          border-radius: 11px;
+          background: #f1f5f9;
         }
 
         .details-image img {
+          display: block;
           width: 100%;
           height: 100%;
           object-fit: cover;
@@ -740,39 +730,36 @@ function CustomerBooking() {
 
         .back-button {
           position: absolute;
-          top: 12px;
-          left: 12px;
+          top: 10px;
+          left: 10px;
           z-index: 2;
-
           display: flex;
           align-items: center;
           gap: 5px;
-
-          padding: 8px 10px;
-
+          padding: 8px 11px;
           border: 0;
           border-radius: 20px;
-
-          background: rgba(20, 29, 39, 0.6);
-          backdrop-filter: blur(8px);
-
-          color: white;
+          background: rgba(20, 29, 39, 0.68);
+          color: #fff;
           font-size: 10px;
           cursor: pointer;
         }
 
         .details-content {
-          padding: 3px 15px 17px;
+          min-width: 0;
+          padding: 4px 14px 16px;
         }
 
         .details-content h2 {
-          margin: 8px 0 4px;
+          margin: 9px 0 4px;
           color: #102f52;
           font-size: 17px;
+          font-weight: 650;
+          overflow-wrap: anywhere;
         }
 
         .details-vendor {
-          margin: 0 0 8px;
+          margin: 0 0 9px;
           color: #71869d;
           font-size: 11px;
         }
@@ -781,7 +768,7 @@ function CustomerBooking() {
           display: flex;
           align-items: center;
           gap: 5px;
-          margin-bottom: 9px;
+          margin-bottom: 10px;
           color: #ff9f00;
           font-size: 11px;
         }
@@ -793,9 +780,19 @@ function CustomerBooking() {
         .details-location {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: 7px;
           color: #5c748e;
           font-size: 11px;
+          min-width: 0;
+        }
+
+        .details-location > span {
+          min-width: 0;
+          overflow-wrap: anywhere;
+        }
+
+        .details-location > svg {
+          flex-shrink: 0;
         }
 
         .details-price {
@@ -803,15 +800,14 @@ function CustomerBooking() {
           color: #102f52;
           font-size: 14px;
           font-weight: 750;
+          white-space: nowrap;
         }
 
-        /* =================================================
-           APPOINTMENT
-        ================================================= */
+        /* APPOINTMENT */
 
         .appointment-box {
-          margin-top: 18px;
-          padding: 13px;
+          margin-top: 16px;
+          padding: 12px;
           border: 1px solid #e3eaf1;
           border-radius: 11px;
           background: #f9fbfd;
@@ -821,7 +817,7 @@ function CustomerBooking() {
           display: flex;
           align-items: flex-start;
           gap: 9px;
-          margin-bottom: 12px;
+          margin-bottom: 11px;
           color: #4e6985;
           font-size: 10px;
           line-height: 1.5;
@@ -836,12 +832,10 @@ function CustomerBooking() {
           color: #193a5b;
         }
 
-        /* =================================================
-           TIMELINE
-        ================================================= */
+        /* TIMELINE */
 
         .timeline-section {
-          margin-top: 20px;
+          margin-top: 19px;
         }
 
         .timeline-section h3 {
@@ -856,25 +850,26 @@ function CustomerBooking() {
         }
 
         .timeline::before {
-          content: "";
           position: absolute;
-          left: 6px;
           top: 8px;
           bottom: 8px;
+          left: 6px;
           width: 1px;
           background: #d9e1e9;
+          content: "";
         }
 
         .timeline-item {
           position: relative;
           display: flex;
           gap: 13px;
-          min-height: 52px;
+          min-height: 48px;
         }
 
         .timeline-dot {
           position: relative;
           z-index: 2;
+          flex-shrink: 0;
           width: 12px;
           height: 12px;
           margin-top: 3px;
@@ -899,9 +894,7 @@ function CustomerBooking() {
           font-size: 9px;
         }
 
-        /* =================================================
-           ACTION BUTTONS
-        ================================================= */
+        /* ACTIONS */
 
         .details-actions {
           display: flex;
@@ -911,32 +904,33 @@ function CustomerBooking() {
         }
 
         .details-actions button {
-          height: 38px;
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
+          width: 100%;
+          min-height: 38px;
+          padding: 8px 12px;
           border-radius: 9px;
           font-size: 11px;
           font-weight: 650;
           cursor: pointer;
-          transition: 0.25s ease;
+          transition: background 0.15s ease, color 0.15s ease;
         }
 
         .message-button {
           border: 1px solid #ff6712;
           background: #ff6712;
-          color: white;
+          color: #fff;
         }
 
         .message-button:hover {
           background: #e85b0b;
-          transform: translateY(-1px);
         }
 
         .call-button {
           border: 1px solid #dce5ee;
-          background: white;
+          background: #fff;
           color: #193b5e;
         }
 
@@ -947,7 +941,7 @@ function CustomerBooking() {
 
         .cancel-button {
           border: 1px solid #dce5ee;
-          background: white;
+          background: #fff;
           color: #ef4444;
         }
 
@@ -957,118 +951,126 @@ function CustomerBooking() {
         }
 
         /* =================================================
-           TABLET
+           CONTAINER RESPONSIVENESS
+           Based on available dashboard width.
         ================================================= */
 
-        @media (max-width: 1100px) {
-
-          .customer-booking {
-            padding: 25px;
-          }
-
+        @container booking (max-width: 900px) {
           .booking-layout {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
 
           .booking-details {
             position: relative;
-            top: 0;
+            top: auto;
           }
 
           .booking-decoration {
             display: none;
           }
-        }
 
-        /* =================================================
-           SMALL TABLET
-        ================================================= */
-
-        @media (max-width: 800px) {
-
-          .booking-toolbar {
-            flex-direction: column;
-            align-items: stretch;
-          }
-
-          .booking-tabs {
-            width: 100%;
-          }
-
-          .booking-tools {
-            width: 100%;
-          }
-
-          .booking-search {
-            width: 100%;
-            flex: 1;
-          }
-
-          .booking-card {
-            grid-template-columns:
-              85px
-              minmax(0, 1fr)
-              90px;
-
-            gap: 12px;
-          }
-
-          .booking-image {
-            width: 85px;
-            height: 80px;
-          }
-
-          .booking-price {
-            grid-column: 2;
-            grid-row: 2;
-            text-align: left;
-          }
-
-          .details-button {
-            grid-column: 3;
-            grid-row: 1 / span 2;
-          }
-
-          .more-button {
-            display: none;
+          .details-image {
+            height: 230px;
           }
         }
 
-        /* =================================================
-           MOBILE
-        ================================================= */
-
-        @media (max-width: 600px) {
-
+        @container booking (max-width: 560px) {
           .customer-booking {
-            padding: 20px 12px 35px;
+            padding: 14px 10px 25px;
+          }
+
+          .booking-heading {
+            margin-bottom: 15px;
           }
 
           .booking-heading h1 {
-            font-size: 24px;
+            font-size: 23px;
           }
 
           .booking-heading p {
-            font-size: 12px;
+            font-size: 11px;
           }
 
           .booking-section {
-            padding: 11px;
-            border-radius: 14px;
+            padding: 10px;
+            border-radius: 13px;
           }
 
-          .booking-tabs {
-            gap: 5px;
+          .booking-toolbar {
+            gap: 10px;
           }
 
           .booking-tab {
-            padding: 9px 12px;
+            padding: 8px 10px;
             font-size: 10px;
           }
 
+          .booking-card {
+            grid-template-columns: 65px minmax(0, 1fr);
+            gap: 10px;
+            padding: 9px;
+          }
+
+          .booking-image {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            width: 65px;
+            height: 70px;
+          }
+
+          .booking-info {
+            grid-column: 2;
+            grid-row: 1;
+          }
+
+          .booking-card-side {
+            grid-column: 2;
+            grid-row: 2;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+          }
+
+          .booking-price {
+            font-size: 11px;
+          }
+
+          .status {
+            padding: 4px 8px;
+            font-size: 9px;
+          }
+
+          .booking-info h3 {
+            font-size: 12px;
+          }
+
+          .booking-vendor {
+            margin-bottom: 5px;
+            font-size: 9px;
+          }
+
+          .booking-meta {
+            margin-top: 4px;
+            font-size: 9px;
+          }
+
+          .details-image {
+            height: 200px;
+          }
+
+          .details-content {
+            padding: 4px 12px 14px;
+          }
+        }
+
+        @container booking (max-width: 360px) {
+          .booking-tools {
+            gap: 5px;
+          }
+
           .filter-button {
-            width: 40px;
-            justify-content: center;
+            width: 38px;
             padding: 0;
           }
 
@@ -1077,48 +1079,37 @@ function CustomerBooking() {
           }
 
           .booking-card {
-            grid-template-columns:
-              72px
-              minmax(0, 1fr);
-
-            gap: 10px;
+            grid-template-columns: 55px minmax(0, 1fr);
+            gap: 8px;
           }
 
           .booking-image {
-            width: 72px;
-            height: 75px;
-            grid-row: span 3;
+            width: 55px;
+            height: 62px;
           }
 
           .booking-info h3 {
-            font-size: 12px;
-          }
-
-          .booking-vendor {
-            font-size: 9px;
+            font-size: 11px;
           }
 
           .booking-meta {
-            font-size: 9px;
+            font-size: 8px;
           }
 
-          .booking-price {
-            grid-column: 2;
-            grid-row: auto;
-            text-align: left;
+          .details-price {
+            font-size: 12px;
           }
+        }
 
-          .details-button {
-            grid-column: 1 / -1;
-            width: 100%;
-          }
+        /* REDUCE MOTION FOR USERS WHO PREFER IT */
 
-          .booking-details {
-            border-radius: 14px;
-          }
-
-          .details-image {
-            height: 210px;
+        @media (prefers-reduced-motion: reduce) {
+          .customer-booking *,
+          .customer-booking *::before,
+          .customer-booking *::after {
+            scroll-behavior: auto !important;
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
           }
         }
 
@@ -1133,39 +1124,22 @@ function CustomerBooking() {
 
 function BookingCard({ booking, selected, onSelect }) {
   return (
-    <motion.article
+    <article
       className={
         selected
           ? "booking-card selected"
           : "booking-card"
       }
       onClick={onSelect}
-      initial={{
-        opacity: 0,
-        y: 15,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      exit={{
-        opacity: 0,
-        y: -10,
-      }}
-      transition={{
-        duration: 0.25,
-      }}
-      layout
     >
-
       <img
         className="booking-image"
         src={booking.image}
         alt={booking.title}
+        loading="lazy"
       />
 
       <div className="booking-info">
-
         <h3>{booking.title}</h3>
 
         <p className="booking-vendor">
@@ -1173,48 +1147,31 @@ function BookingCard({ booking, selected, onSelect }) {
         </p>
 
         <div className="booking-meta">
-          <CalendarDays size={13} />
-          {booking.date}
+          <CalendarDays size={12} />
+          <span>{booking.date}</span>
           <span>•</span>
-          {booking.time}
+          <span>{booking.time}</span>
         </div>
 
         <div className="booking-meta">
-          <MapPin size={13} />
-          {booking.location}
+          <MapPin size={12} />
+          <span>{booking.location}</span>
         </div>
-
       </div>
 
-      <span
-        className="status"
-        style={statusColors[booking.status]}
-      >
-        {booking.status}
-      </span>
+      <div className="booking-card-side">
+        <span
+          className="status"
+          style={statusColors[booking.status]}
+        >
+          {booking.status}
+        </span>
 
-      <div className="booking-price">
-        {booking.price}
+        <span className="booking-price">
+          {booking.price}
+        </span>
       </div>
-
-      <button
-        className="details-button"
-        onClick={(event) => {
-          event.stopPropagation();
-          onSelect();
-        }}
-      >
-        View Details
-      </button>
-
-      <button
-        className="more-button"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <MoreVertical size={18} />
-      </button>
-
-    </motion.article>
+    </article>
   );
 }
 
@@ -1223,43 +1180,35 @@ function BookingCard({ booking, selected, onSelect }) {
 ===================================================== */
 
 function BookingDetails({ booking }) {
+  const scrollToBookings = () => {
+    document.getElementById("booking-list")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <motion.aside
       className="booking-details"
-      initial={{
-        opacity: 0,
-        x: 20,
-      }}
-      animate={{
-        opacity: 1,
-        x: 0,
-      }}
-      exit={{
-        opacity: 0,
-        x: 20,
-      }}
-      transition={{
-        duration: 0.3,
-      }}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2 }}
     >
-
-      {/* IMAGE */}
-
       <div className="details-image">
-
         <img
           src={booking.image}
           alt={booking.title}
+          loading="lazy"
         />
 
-        <button className="back-button">
+        <button
+          className="back-button"
+          onClick={scrollToBookings}
+        >
           <ArrowLeft size={14} />
           Back to Bookings
         </button>
-
       </div>
-
-      {/* CONTENT */}
 
       <div className="details-content">
 
@@ -1276,37 +1225,20 @@ function BookingDetails({ booking }) {
           By {booking.vendor}
         </p>
 
-        {/* RATING */}
-
         <div className="rating">
-
-          <Star
-            size={15}
-            fill="currentColor"
-          />
-
+          <Star size={15} fill="currentColor" />
           <strong>{booking.rating}</strong>
-
-          <span>
-            ({booking.reviews})
-          </span>
-
+          <span>({booking.reviews})</span>
         </div>
 
-        {/* LOCATION + PRICE */}
-
         <div className="details-location">
-
           <MapPin size={15} />
 
-          <span>
-            {booking.location}
-          </span>
+          <span>{booking.location}</span>
 
           <strong className="details-price">
             {booking.price}
           </strong>
-
         </div>
 
         {/* APPOINTMENT */}
@@ -1314,33 +1246,22 @@ function BookingDetails({ booking }) {
         <div className="appointment-box">
 
           <div className="appointment-item">
-
             <CalendarDays size={16} />
-
             <span>
               {booking.date} • {booking.time}
             </span>
-
           </div>
 
           <div className="appointment-item">
-
             <MapPin size={16} />
-
-            <span>
-              {booking.location}
-            </span>
-
+            <span>{booking.location}</span>
           </div>
 
           <div className="appointment-item">
-
             <CheckCircle2 size={16} />
-
             <span>
               Elegant service booked for your special occasion.
             </span>
-
           </div>
 
         </div>
@@ -1348,7 +1269,6 @@ function BookingDetails({ booking }) {
         {/* TIMELINE */}
 
         <div className="timeline-section">
-
           <h3>Booking Timeline</h3>
 
           <div className="timeline">
@@ -1370,7 +1290,6 @@ function BookingDetails({ booking }) {
             />
 
           </div>
-
         </div>
 
         {/* ACTIONS */}
@@ -1395,7 +1314,6 @@ function BookingDetails({ booking }) {
         </div>
 
       </div>
-
     </motion.aside>
   );
 }
@@ -1404,11 +1322,7 @@ function BookingDetails({ booking }) {
    TIMELINE ITEM
 ===================================================== */
 
-function TimelineItem({
-  active = false,
-  title,
-  date,
-}) {
+function TimelineItem({ active = false, title, date }) {
   return (
     <div
       className={
@@ -1417,18 +1331,12 @@ function TimelineItem({
           : "timeline-item"
       }
     >
-
-      <div className="timeline-dot">
-        {active && (
-          <CheckCircle2 size={12} />
-        )}
-      </div>
+      <div className="timeline-dot" />
 
       <div>
         <strong>{title}</strong>
         <span>{date}</span>
       </div>
-
     </div>
   );
 }

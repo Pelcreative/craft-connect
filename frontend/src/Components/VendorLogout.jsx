@@ -9,7 +9,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-const CustomerLogout = ({ onLogout, onBack }) => {
+const VendorLogout = ({ onLogout, onBack }) => {
   const [showModal, setShowModal] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
@@ -992,4 +992,4 @@ const FeatureText = ({ title, description }) => {
   );
 };
 
-export default CustomerLogout;
+export default VendorLogout;

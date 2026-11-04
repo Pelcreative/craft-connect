@@ -40,6 +40,7 @@ const navigationLinks = [
     icon: ChartNoAxesCombined,
   },
   { name: "Settings", path: "/vendor/settings", icon: Settings },
+  { name: "Logout", path: "/vendor/logout", icon:  LogOut },
 ];
 
 export default function VendorSidebar({

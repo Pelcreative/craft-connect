@@ -1,9 +1,8 @@
-<<<<<<< HEAD
+
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-=======
 import { motion, useReducedMotion } from "framer-motion";
->>>>>>> a6bbdb8 (Save local dashboard changes)
+import { Link } from "react-router-dom";
+
 import {
   CalendarDays,
   CheckCircle2,
@@ -22,13 +21,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-<<<<<<< HEAD
-import CustomerSidebar from "./CustomerSidebar";
-import DashboardNavbar from "./DashboardNavbar";
 import { getMyServiceRequests } from "../api/requests";
-=======
-import { Link } from "react-router-dom";
->>>>>>> a6bbdb8 (Save local dashboard changes)
 
 /* =========================================
    DASHBOARD DATA
@@ -165,6 +158,10 @@ const vendors = [
   },
 ];
 
+/* =========================================
+   ANIMATIONS
+========================================= */
+
 const containerVariants = {
   hidden: {},
   visible: {
@@ -211,35 +208,51 @@ function SectionTitle({ title, to }) {
 }
 
 /* =========================================
-   MAIN DASHBOARD
+   MAIN CUSTOMER DASHBOARD
 ========================================= */
 
 export default function CustomerDashboard() {
-<<<<<<< HEAD
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+
   const [serviceRequests, setServiceRequests] = useState([]);
   const [requestsError, setRequestsError] = useState("");
 
+  /* FETCH SERVICE REQUESTS */
+
   useEffect(() => {
+    let active = true;
+
     getMyServiceRequests()
-      .then(setServiceRequests)
-      .catch((error) => setRequestsError(error.message));
+      .then((data) => {
+        if (active) {
+          setServiceRequests(Array.isArray(data) ? data : []);
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setRequestsError(
+            error.message || "Unable to load service requests."
+          );
+        }
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
-=======
-  const reduceMotion = useReducedMotion();
->>>>>>> a6bbdb8 (Save local dashboard changes)
 
   return (
     <div className="w-full min-w-0 overflow-x-clip text-slate-800">
-
       <motion.div
         variants={reduceMotion ? undefined : containerVariants}
         initial={reduceMotion ? false : "hidden"}
         animate="visible"
         className="mx-auto w-full min-w-0 max-w-[1600px]"
       >
+        {/* =====================================
+            PAGE HEADER
+        ===================================== */}
 
-        {/* PAGE HEADER */}
         <motion.section
           variants={reduceMotion ? undefined : itemVariants}
           className="mb-6 flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
@@ -263,6 +276,8 @@ export default function CustomerDashboard() {
             onClick={() => {
               localStorage.removeItem("token");
               localStorage.removeItem("user");
+              localStorage.removeItem("accessToken");
+              sessionStorage.removeItem("accessToken");
               window.location.href = "/login";
             }}
             className="w-fit shrink-0 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-500"
@@ -271,320 +286,10 @@ export default function CustomerDashboard() {
           </button>
         </motion.section>
 
-<<<<<<< HEAD
-            <motion.div
-              variants={itemVariants}
-              className="
-                mb-6
-                flex
-                flex-col
-                gap-4
-                sm:flex-row
-                sm:items-center
-                sm:justify-between
-              "
-            >
-              <div>
-                <p
-                  className="
-                    mb-1
-                    text-sm
-                    font-semibold
-                    text-orange-500
-                  "
-                >
-                  Customer Portal
-                </p>
+        {/* =====================================
+            WELCOME BANNER
+        ===================================== */}
 
-                <h1
-                  className="
-                    text-2xl
-                    font-bold
-                    tracking-tight
-                    text-[#09234a]
-                    sm:text-3xl
-                  "
-                >
-                  Customer Dashboard
-                </h1>
-
-                <p
-                  className="
-                    mt-1
-                    text-sm
-                    text-slate-500
-                  "
-                >
-                  Manage your bookings, vendors and activities.
-                </p>
-              </div>
-
-              {/* Logout */}
-              <button
-                onClick={() => {
-                  localStorage.removeItem("accessToken");
-                  sessionStorage.removeItem("accessToken");
-                  localStorage.removeItem("token");
-                  window.location.href = "/login";
-                }}
-                className="
-                  w-fit
-                  rounded-xl
-                  border
-                  border-slate-200
-                  bg-white
-                  px-5
-                  py-2.5
-                  text-sm
-                  font-semibold
-                  text-slate-600
-                  shadow-sm
-                  transition
-
-                  hover:border-red-200
-                  hover:bg-red-50
-                  hover:text-red-500
-                "
-              >
-                Logout
-              </button>
-            </motion.div>
-
-            {/* =================================================
-                WELCOME BANNER
-            ================================================= */}
-
-            <motion.section
-              variants={itemVariants}
-              className="
-                relative
-                mb-6
-                min-h-[130px]
-                overflow-hidden
-                rounded-2xl
-                border
-                border-orange-100
-                bg-gradient-to-r
-                from-orange-50
-                via-orange-50
-                to-white
-              "
-            >
-              <div
-                className="
-                  relative
-                  z-10
-                  max-w-xl
-                  p-6
-                  sm:p-7
-                "
-              >
-                <div
-                  className="
-                    mb-3
-                    flex
-                    h-10 w-10
-                    items-center
-                    justify-center
-                    rounded-full
-                    bg-orange-100
-                    text-xl
-                  "
-                >
-                  👋
-                </div>
-
-                <h2
-                  className="
-                    text-xl
-                    font-bold
-                    text-[#09234a]
-                    sm:text-2xl
-                  "
-                >
-                  Welcome back, Ada!
-                </h2>
-
-                <p
-                  className="
-                    mt-2
-                    text-sm
-                    leading-6
-                    text-slate-500
-                  "
-                >
-                  Here's what's happening with your
-                  bookings, messages and more.
-                </p>
-              </div>
-
-              {/* Banner image */}
-              <div
-                className="
-                  absolute
-                  inset-y-0
-                  right-0
-                  hidden
-                  w-[45%]
-                  overflow-hidden
-                  lg:block
-                "
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=1000&q=85"
-                  alt=""
-                  className="
-                    h-full
-                    w-full
-                    object-cover
-                  "
-                />
-
-                <div
-                  className="
-                    absolute
-                    inset-0
-                    bg-gradient-to-r
-                    from-orange-50
-                    via-orange-50/30
-                    to-transparent
-                  "
-                />
-              </div>
-            </motion.section>
-
-            <motion.section
-              variants={itemVariants}
-              className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
-              <div className="mb-4 flex items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-lg font-bold text-[#09234a]">My Service Requests</h2>
-                  <p className="mt-1 text-sm text-slate-500">Track requests you have sent to artisans.</p>
-                </div>
-                <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-semibold text-orange-600">
-                  {serviceRequests.length}
-                </span>
-              </div>
-
-              {requestsError && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{requestsError}</p>}
-              {!requestsError && serviceRequests.length === 0 && (
-                <p className="text-sm text-slate-500">You have not sent any service requests yet.</p>
-              )}
-              <div className="space-y-3">
-                {serviceRequests.slice(0, 3).map((serviceRequest) => {
-                  const partner = serviceRequest.artisan
-                    ? serviceRequest.artisan.businessName
-                    : serviceRequest.client?.name;
-
-                  return (
-                    <div key={serviceRequest.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 p-4">
-                      <div>
-                        <p className="font-semibold text-[#09234a]">{serviceRequest.title}</p>
-                        <p className="mt-1 text-sm text-slate-500">{partner}</p>
-                      </div>
-                      <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold capitalize text-orange-600">
-                        {serviceRequest.status}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </motion.section>
-
-            {/* =================================================
-                STAT CARDS
-            ================================================= */}
-
-            <div
-              className="
-                grid
-                grid-cols-1
-                gap-4
-                sm:grid-cols-2
-                xl:grid-cols-4
-              "
-            >
-              {stats.map((stat) => {
-                const Icon = stat.icon;
-
-                return (
-                  <motion.div
-                    key={stat.title}
-                    variants={itemVariants}
-                    whileHover={{
-                      y: -5,
-                      boxShadow:
-                        "0 15px 35px rgba(15, 23, 42, 0.08)",
-                    }}
-                    className="
-                      rounded-2xl
-                      border
-                      border-slate-200
-                      bg-white
-                      p-5
-                      shadow-sm
-                    "
-                  >
-                    <div
-                      className="
-                        flex
-                        items-center
-                        gap-3
-                      "
-                    >
-                      <div
-                        className={`
-                          flex
-                          h-11 w-11
-                          items-center
-                          justify-center
-                          rounded-full
-                          ${stat.iconBg}
-                        `}
-                      >
-                        <Icon
-                          size={21}
-                          className={stat.iconColor}
-                        />
-                      </div>
-
-                      <p
-                        className="
-                          text-sm
-                          text-slate-500
-                        "
-                      >
-                        {stat.title}
-                      </p>
-                    </div>
-
-                    <h3
-                      className="
-                        mt-4
-                        text-2xl
-                        font-bold
-                        text-[#09234a]
-                      "
-                    >
-                      {stat.value}
-                    </h3>
-
-                    <p
-                      className="
-                        mt-2
-                        text-xs
-                        font-medium
-                        text-emerald-500
-                      "
-                    >
-                      ↑ {stat.change}
-                    </p>
-                  </motion.div>
-                );
-              })}
-=======
-        {/* WELCOME BANNER */}
         <motion.section
           variants={reduceMotion ? undefined : itemVariants}
           className="relative mb-6 min-w-0 overflow-hidden rounded-2xl border border-orange-100 bg-gradient-to-r from-orange-50 via-orange-50 to-white"
@@ -592,7 +297,6 @@ export default function CustomerDashboard() {
           <div className="relative z-10 max-w-xl p-5 sm:p-7">
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-xl">
               👋
->>>>>>> a6bbdb8 (Save local dashboard changes)
             </div>
 
             <h2 className="break-words text-xl font-bold leading-tight text-[#09234a] sm:text-2xl">
@@ -617,7 +321,76 @@ export default function CustomerDashboard() {
           </div>
         </motion.section>
 
-        {/* STATISTICS */}
+        {/* =====================================
+            MY SERVICE REQUESTS
+        ===================================== */}
+
+        <motion.section
+          variants={reduceMotion ? undefined : itemVariants}
+          className="mb-6 min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+        >
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-bold text-[#09234a]">
+                My Service Requests
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-500">
+                Track requests you have sent to artisans.
+              </p>
+            </div>
+
+            <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-semibold text-orange-600">
+              {serviceRequests.length}
+            </span>
+          </div>
+
+          {requestsError && (
+            <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              {requestsError}
+            </p>
+          )}
+
+          {!requestsError && serviceRequests.length === 0 && (
+            <p className="text-sm text-slate-500">
+              You have not sent any service requests yet.
+            </p>
+          )}
+
+          <div className="space-y-3">
+            {serviceRequests.slice(0, 3).map((serviceRequest) => {
+              const partner = serviceRequest.artisan
+                ? serviceRequest.artisan.businessName
+                : serviceRequest.client?.name;
+
+              return (
+                <div
+                  key={serviceRequest.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-100 p-4"
+                >
+                  <div>
+                    <p className="font-semibold text-[#09234a]">
+                      {serviceRequest.title}
+                    </p>
+
+                    <p className="mt-1 text-sm text-slate-500">
+                      {partner || "Service provider"}
+                    </p>
+                  </div>
+
+                  <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold capitalize text-orange-600">
+                    {serviceRequest.status}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </motion.section>
+
+        {/* =====================================
+            STATISTICS
+        ===================================== */}
+
         <section className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
           {stats.map((stat) => {
             const Icon = stat.icon;
@@ -652,21 +425,27 @@ export default function CustomerDashboard() {
           })}
         </section>
 
-        {/* MAIN CONTENT GRID */}
+        {/* =====================================
+            MAIN CONTENT GRID
+        ===================================== */}
+
         <div className="mt-6 grid min-w-0 grid-cols-1 gap-6 2xl:grid-cols-[minmax(0,1fr)_300px]">
-
           {/* LEFT COLUMN */}
+
           <div className="min-w-0 space-y-6">
-
             {/* BOOKINGS AND CATEGORIES */}
-            <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
 
+            <div className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
               {/* UPCOMING BOOKINGS */}
+
               <motion.section
                 variants={reduceMotion ? undefined : itemVariants}
                 className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
               >
-                <SectionTitle title="Upcoming Bookings" to="/bookings" />
+                <SectionTitle
+                  title="Upcoming Bookings"
+                  to="/bookings"
+                />
 
                 <div className="space-y-4">
                   {bookings.map((booking) => (
@@ -707,14 +486,22 @@ export default function CustomerDashboard() {
 
                         <div className="mt-3 flex min-w-0 flex-col gap-2 text-xs leading-5 text-slate-500">
                           <span className="flex min-w-0 items-start gap-2">
-                            <CalendarDays size={14} className="mt-0.5 shrink-0" />
+                            <CalendarDays
+                              size={14}
+                              className="mt-0.5 shrink-0"
+                            />
+
                             <span className="min-w-0 break-words">
                               {booking.date} · {booking.time}
                             </span>
                           </span>
 
                           <span className="flex min-w-0 items-start gap-2">
-                            <MapPin size={14} className="mt-0.5 shrink-0" />
+                            <MapPin
+                              size={14}
+                              className="mt-0.5 shrink-0"
+                            />
+
                             <span className="min-w-0 break-words">
                               {booking.location}
                             </span>
@@ -733,8 +520,14 @@ export default function CustomerDashboard() {
                             to="/messages"
                             className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-center text-[11px] font-semibold text-white transition-colors hover:bg-orange-600"
                           >
-                            <MessageSquare size={13} className="shrink-0" />
-                            <span className="break-words">Message Vendor</span>
+                            <MessageSquare
+                              size={13}
+                              className="shrink-0"
+                            />
+
+                            <span className="break-words">
+                              Message Vendor
+                            </span>
                           </Link>
                         </div>
                       </div>
@@ -744,11 +537,15 @@ export default function CustomerDashboard() {
               </motion.section>
 
               {/* POPULAR CATEGORIES */}
+
               <motion.section
                 variants={reduceMotion ? undefined : itemVariants}
                 className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
               >
-                <SectionTitle title="Popular Categories" to="/categories" />
+                <SectionTitle
+                  title="Popular Categories"
+                  to="/categories"
+                />
 
                 <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-4">
                   {categories.map((category) => {
@@ -776,12 +573,18 @@ export default function CustomerDashboard() {
               </motion.section>
             </div>
 
-            {/* RECENT VENDORS */}
+            {/* =====================================
+                RECENT VENDORS
+            ===================================== */}
+
             <motion.section
               variants={reduceMotion ? undefined : itemVariants}
               className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
             >
-              <SectionTitle title="Recent Vendors" to="/categories" />
+              <SectionTitle
+                title="Recent Vendors"
+                to="/categories"
+              />
 
               <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-3">
                 {vendors.map((vendor) => (
@@ -831,7 +634,11 @@ export default function CustomerDashboard() {
                     </div>
 
                     <p className="mt-2 flex min-w-0 items-start gap-2 text-xs leading-5 text-slate-500">
-                      <MapPin size={13} className="mt-0.5 shrink-0" />
+                      <MapPin
+                        size={13}
+                        className="mt-0.5 shrink-0"
+                      />
+
                       <span className="min-w-0 break-words">
                         {vendor.location}
                       </span>
@@ -842,7 +649,11 @@ export default function CustomerDashboard() {
                       className="mt-3 flex w-full min-w-0 items-center justify-center gap-2 rounded-lg border border-blue-100 px-2 py-2 text-xs font-semibold text-blue-600 transition-colors hover:bg-blue-50"
                     >
                       <span>View Profile</span>
-                      <ArrowUpRight size={14} className="shrink-0" />
+
+                      <ArrowUpRight
+                        size={14}
+                        className="shrink-0"
+                      />
                     </Link>
                   </article>
                 ))}
@@ -850,7 +661,10 @@ export default function CustomerDashboard() {
             </motion.section>
           </div>
 
-          {/* QUICK ACTIONS */}
+          {/* =====================================
+              QUICK ACTIONS
+          ===================================== */}
+
           <div className="min-w-0">
             <motion.section
               variants={reduceMotion ? undefined : itemVariants}
@@ -873,7 +687,10 @@ export default function CustomerDashboard() {
                     Explore Categories
                   </span>
 
-                  <ChevronRight size={16} className="shrink-0 text-slate-400" />
+                  <ChevronRight
+                    size={16}
+                    className="shrink-0 text-slate-400"
+                  />
                 </Link>
 
                 <Link
@@ -884,7 +701,10 @@ export default function CustomerDashboard() {
                     Saved Vendors
                   </span>
 
-                  <ChevronRight size={16} className="shrink-0 text-slate-400" />
+                  <ChevronRight
+                    size={16}
+                    className="shrink-0 text-slate-400"
+                  />
                 </Link>
 
                 <Link
@@ -895,7 +715,10 @@ export default function CustomerDashboard() {
                     Billing & Payments
                   </span>
 
-                  <ChevronRight size={16} className="shrink-0 text-slate-400" />
+                  <ChevronRight
+                    size={16}
+                    className="shrink-0 text-slate-400"
+                  />
                 </Link>
               </div>
             </motion.section>

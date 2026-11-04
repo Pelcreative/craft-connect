@@ -1,1889 +1,1723 @@
-import { useEffect, useState } from "react";
+
+import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  User,
+  UserRound,
   Shield,
   Bell,
   CreditCard,
-  Lock,
-  Eye,
   ShieldCheck,
-  ChevronRight,
-  CalendarDays,
-  MapPin,
-  Phone,
   Camera,
   Pencil,
-  Save,
-  HelpCircle,
-  Megaphone,
+  Check,
+  X,
+  CalendarDays,
   MessageSquare,
+  Wallet,
   Star,
-  WalletCards,
-  CheckCircle2,
+  Megaphone,
+  Lock,
+  Eye,
+  EyeOff,
+  Smartphone,
+  Mail,
+  MapPin,
+  Phone,
+  Plus,
+  Trash2,
+  ChevronRight,
+  Save,
   KeyRound,
-  Database,
-  Ban,
-  Settings2,
+  Globe,
+  LogOut,
+  AlertCircle,
+  CheckCircle2,
 } from "lucide-react";
 
 const CustomerSettings = () => {
-  /* =========================================================
-     STATE
-  ========================================================= */
-
   const [activeSection, setActiveSection] = useState("Profile");
+  const [isEditing, setIsEditing] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [profileImage, setProfileImage] = useState(
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&h=300&fit=crop"
+  );
+  const fileInputRef = useRef(null);
 
   const [profile, setProfile] = useState({
-    fullName: "Adaeze Okafor",
+    firstName: "Adaeze",
+    lastName: "Okafor",
     email: "adaeze.okafor@gmail.com",
     phone: "+234 801 234 5678",
     location: "Lagos, Nigeria",
-    bio: "Lover of beautiful designs, great food and amazing crafts. Always excited to support local businesses!",
+    bio: "I love discovering talented local artisans and supporting small businesses.",
   });
 
   const [notifications, setNotifications] = useState({
-    bookings: true,
+    booking: true,
     messages: true,
     payments: true,
     reviews: true,
     promotions: false,
   });
 
+  const [privacy, setPrivacy] = useState({
+    profileVisibility: true,
+    showReviews: true,
+    emailUpdates: false,
+    twoFactor: true,
+  });
+
+  const [passwords, setPasswords] = useState({
+    current: "",
+    new: "",
+    confirm: "",
+  });
+
   const [showSuccess, setShowSuccess] = useState(false);
-  const [editing, setEditing] = useState(true);
-
-  const [windowWidth, setWindowWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 1200
-  );
-
-  /* =========================================================
-     RESPONSIVE
-  ========================================================= */
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  const isMobile = windowWidth <= 650;
-  const isTablet = windowWidth > 650 && windowWidth <= 1050;
-
-  /* =========================================================
-     SETTINGS MENU
-  ========================================================= */
 
   const menuItems = [
     {
-      label: "Profile",
+      name: "Profile",
       description: "Manage your personal information",
-      icon: User,
+      icon: UserRound,
     },
     {
-      label: "Security",
+      name: "Security",
       description: "Password and login settings",
       icon: Shield,
     },
     {
-      label: "Notifications",
+      name: "Notifications",
       description: "Choose what you want to be notified about",
       icon: Bell,
     },
     {
-      label: "Payment Methods",
+      name: "Payment Methods",
       description: "Manage your payment options",
       icon: CreditCard,
     },
     {
-      label: "Privacy & Safety",
+      name: "Privacy & Safety",
       description: "Control your data and account privacy",
       icon: ShieldCheck,
     },
   ];
 
-  /* =========================================================
-     STYLES
-  ========================================================= */
-
-  const styles = {
-    page: {
-      width: "100%",
-      minHeight: "100vh",
-      boxSizing: "border-box",
-      padding: isMobile
-        ? "16px 12px 30px"
-        : isTablet
-        ? "20px 16px 30px"
-        : "24px 22px 35px",
-
-      background:
-        "linear-gradient(135deg, #f8fbfe 0%, #f2f7fb 55%, #f8fbfe 100%)",
-
-      fontFamily:
-        "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-
-      color: "#102f4f",
-      overflowX: "hidden",
+  const notificationItems = [
+    {
+      key: "booking",
+      title: "Booking Updates",
+      description: "New bookings, status changes",
+      icon: CalendarDays,
     },
-
-    header: {
-      marginBottom: isMobile ? 15 : 18,
+    {
+      key: "messages",
+      title: "Messages",
+      description: "New messages from vendors",
+      icon: MessageSquare,
     },
-
-    title: {
-      margin: 0,
-      fontSize: isMobile ? 26 : 31,
-      lineHeight: 1.1,
-      fontWeight: 800,
-      letterSpacing: "-1px",
-      color: "#0c2d50",
+    {
+      key: "payments",
+      title: "Payments",
+      description: "Payment confirmations, refunds",
+      icon: Wallet,
     },
-
-    subtitle: {
-      margin: "6px 0 0",
-      fontSize: isMobile ? 12 : 13,
-      lineHeight: 1.5,
-      color: "#55708d",
+    {
+      key: "reviews",
+      title: "Review Reminders",
+      description: "Reminders to leave a review",
+      icon: Star,
     },
-
-    mainGrid: {
-      display: "grid",
-
-      gridTemplateColumns: isMobile
-        ? "1fr"
-        : isTablet
-        ? "210px minmax(0, 1fr)"
-        : "260px minmax(0, 1fr) 360px",
-
-      gap: isMobile ? 14 : 16,
-
-      alignItems: "start",
-      width: "100%",
-      boxSizing: "border-box",
+    {
+      key: "promotions",
+      title: "Promotions",
+      description: "Special offers and discounts",
+      icon: Megaphone,
     },
+  ];
 
-    card: {
-      width: "100%",
-      boxSizing: "border-box",
-      border: "1px solid #dce8f2",
-      borderRadius: 12,
-      background: "rgba(255,255,255,.96)",
-      boxShadow: "0 6px 24px rgba(20,62,95,.035)",
+  const paymentMethods = [
+    {
+      id: 1,
+      name: "Visa ending in 4242",
+      type: "Visa",
+      number: "•••• •••• •••• 4242",
+      expiry: "08/28",
+      primary: true,
     },
-
-    /* =========================================================
-       LEFT MENU
-    ========================================================= */
-
-    menuCard: {
-      padding: isMobile ? 6 : 8,
-      overflow: "hidden",
+    {
+      id: 2,
+      name: "Mastercard ending in 8821",
+      type: "Mastercard",
+      number: "•••• •••• •••• 8821",
+      expiry: "11/27",
+      primary: false,
     },
-
-    menuItem: (active) => ({
-      width: "100%",
-      display: "flex",
-      alignItems: "center",
-      gap: isMobile ? 9 : 11,
-
-      padding: isMobile
-        ? "11px 10px"
-        : "13px 11px",
-
-      border: "none",
-
-      borderLeft: active
-        ? "3px solid #ff6900"
-        : "3px solid transparent",
-
-      borderRadius: 8,
-
-      background: active
-        ? "linear-gradient(135deg, #fff5ed, #fff9f5)"
-        : "transparent",
-
-      color: active ? "#ff6900" : "#173a5c",
-
-      cursor: "pointer",
-      textAlign: "left",
-
-      transition: "all .2s ease",
-
-      boxSizing: "border-box",
-      minWidth: 0,
-    }),
-
-    menuIcon: (active) => ({
-      width: isMobile ? 36 : 38,
-      height: isMobile ? 36 : 38,
-      minWidth: isMobile ? 36 : 38,
-
-      borderRadius: "50%",
-
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-
-      background: active ? "#fff1e6" : "#f2f6fa",
-      color: active ? "#ff6900" : "#173b5e",
-    }),
-
-    menuText: {
-      minWidth: 0,
-      flex: 1,
-    },
-
-    menuTitle: {
-      margin: 0,
-      fontSize: isMobile ? 12 : 13,
-      lineHeight: 1.3,
-      fontWeight: 650,
-    },
-
-    menuDescription: {
-      margin: "4px 0 0",
-      fontSize: isMobile ? 9 : 9.5,
-      color: "#7890a7",
-      lineHeight: 1.35,
-    },
-
-    /* =========================================================
-       PROFILE
-    ========================================================= */
-
-    profileCard: {
-      padding: isMobile ? 14 : 18,
-      minWidth: 0,
-    },
-
-    cardHeader: {
-      display: "flex",
-      alignItems: "flex-start",
-      justifyContent: "space-between",
-      gap: 12,
-      marginBottom: 18,
-    },
-
-    cardHeading: {
-      margin: 0,
-      fontSize: isMobile ? 16 : 17,
-      lineHeight: 1.3,
-      fontWeight: 750,
-      color: "#143656",
-    },
-
-    cardDescription: {
-      margin: "4px 0 0",
-      fontSize: isMobile ? 9.5 : 10,
-      color: "#7a91a8",
-      lineHeight: 1.45,
-    },
-
-    editButton: {
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 6,
-
-      height: 34,
-      padding: "0 11px",
-
-      borderRadius: 8,
-      border: "1px solid #dbe6f0",
-      background: "#fff",
-
-      color: "#244c70",
-      fontSize: 9.5,
-      fontWeight: 650,
-
-      cursor: "pointer",
-      flexShrink: 0,
-    },
-
-    profileTop: {
-      display: "flex",
-      gap: 18,
-      marginBottom: 18,
-    },
-
-    avatarWrapper: {
-      position: "relative",
-      flexShrink: 0,
-    },
-
-    avatar: {
-      width: isMobile ? 82 : 105,
-      height: isMobile ? 82 : 105,
-
-      objectFit: "cover",
-      borderRadius: "50%",
-
-      display: "block",
-
-      border: "4px solid #fff",
-
-      boxShadow: "0 5px 18px rgba(20,60,90,.1)",
-    },
-
-    cameraButton: {
-      position: "absolute",
-      right: 0,
-      bottom: 0,
-
-      width: 30,
-      height: 30,
-
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-
-      borderRadius: "50%",
-      border: "2px solid #fff",
-
-      background: "#fff",
-      color: "#173d61",
-
-      cursor: "pointer",
-
-      boxShadow: "0 2px 8px rgba(0,0,0,.08)",
-    },
-
-    profileName: {
-      margin: 0,
-      fontSize: isMobile ? 18 : 19,
-      fontWeight: 750,
-      color: "#112f4e",
-    },
-
-    profileEmail: {
-      margin: "6px 0",
-      fontSize: isMobile ? 10 : 11,
-      color: "#6b849d",
-      wordBreak: "break-word",
-    },
-
-    customerBadge: {
-      display: "inline-flex",
-      alignItems: "center",
-
-      padding: "5px 11px",
-
-      borderRadius: 14,
-
-      background: "#fff1e5",
-      color: "#ff6900",
-
-      fontSize: 9,
-      fontWeight: 700,
-    },
-
-    /* =========================================================
-       INFORMATION STRIP
-    ========================================================= */
-
-    infoStrip: {
-      display: "grid",
-
-      gridTemplateColumns: isMobile
-        ? "1fr"
-        : "repeat(3, 1fr)",
-
-      border: "1px solid #e0eaf2",
-      borderRadius: 9,
-
-      background: "#f9fbfd",
-
-      marginBottom: 22,
-      overflow: "hidden",
-    },
-
-    infoItem: {
-      display: "flex",
-      alignItems: "center",
-      gap: 9,
-
-      padding: "13px 12px",
-
-      minWidth: 0,
-
-      borderRight: isMobile
-        ? "none"
-        : "1px solid #e3ebf2",
-
-      borderBottom: isMobile
-        ? "1px solid #e3ebf2"
-        : "none",
-    },
-
-    infoIcon: {
-      width: 33,
-      height: 33,
-      minWidth: 33,
-
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-
-      borderRadius: "50%",
-
-      background: "#f0f5fa",
-      color: "#284d70",
-    },
-
-    infoLabel: {
-      margin: 0,
-      fontSize: 8.5,
-      color: "#58728d",
-    },
-
-    infoValue: {
-      margin: "5px 0 0",
-      fontSize: 9.5,
-      color: "#234665",
-      fontWeight: 600,
-      wordBreak: "break-word",
-    },
-
-    /* =========================================================
-       FORM
-    ========================================================= */
-
-    sectionTitle: {
-      margin: "0 0 13px",
-      fontSize: 14,
-      color: "#173a5c",
-      fontWeight: 750,
-    },
-
-    formGrid: {
-      display: "grid",
-
-      gridTemplateColumns: isMobile
-        ? "1fr"
-        : "1fr 1fr",
-
-      gap: 15,
-    },
-
-    field: {
-      minWidth: 0,
-    },
-
-    label: {
-      display: "block",
-      marginBottom: 6,
-      fontSize: 9,
-      color: "#59738d",
-      fontWeight: 600,
-    },
-
-    input: {
-      width: "100%",
-      height: 39,
-
-      padding: "0 12px",
-
-      boxSizing: "border-box",
-
-      border: "1px solid #d8e5ef",
-      borderRadius: 8,
-
-      outline: "none",
-
-      background: "#fff",
-      color: "#234767",
-
-      fontSize: 10,
-
-      transition: "border .2s ease",
-    },
-
-    textarea: {
-      width: "100%",
-      minHeight: 88,
-
-      padding: 12,
-
-      boxSizing: "border-box",
-
-      border: "1px solid #d8e5ef",
-      borderRadius: 8,
-
-      outline: "none",
-
-      resize: "vertical",
-
-      fontFamily: "inherit",
-
-      background: "#fff",
-      color: "#234767",
-
-      fontSize: 10,
-      lineHeight: 1.5,
-    },
-
-    bioField: {
-      gridColumn: isMobile ? "auto" : "1 / -1",
-    },
-
-    charCount: {
-      textAlign: "right",
-      marginTop: 5,
-      fontSize: 8.5,
-      color: "#7d94aa",
-    },
-
-    formActions: {
-      display: "flex",
-
-      flexDirection: isMobile
-        ? "column-reverse"
-        : "row",
-
-      justifyContent: "flex-end",
-
-      gap: 9,
-
-      marginTop: 20,
-      paddingTop: 17,
-
-      borderTop: "1px solid #edf2f6",
-    },
-
-    cancelButton: {
-      height: 40,
-
-      width: isMobile ? "100%" : 110,
-
-      borderRadius: 8,
-
-      border: "1px solid #dbe6ef",
-
-      background: "#fff",
-      color: "#234968",
-
-      fontSize: 9.5,
-      fontWeight: 650,
-
-      cursor: "pointer",
-    },
-
-    saveButton: {
-      height: 40,
-
-      width: isMobile ? "100%" : "auto",
-      minWidth: isMobile ? "100%" : 180,
-
-      padding: "0 18px",
-
-      border: "none",
-      borderRadius: 8,
-
-      background: "#ff6900",
-
-      color: "#fff",
-
-      fontSize: 9.5,
-      fontWeight: 700,
-
-      cursor: "pointer",
-
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "center",
-
-      gap: 7,
-    },
-
-    /* =========================================================
-       RIGHT COLUMN
-    ========================================================= */
-
-    rightColumn: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 13,
-
-      minWidth: 0,
-      width: "100%",
-    },
-
-    rightCard: {
-      padding: 17,
-    },
-
-    rightHeader: {
-      display: "flex",
-      alignItems: "flex-start",
-      gap: 11,
-
-      marginBottom: 13,
-    },
-
-    rightHeaderIcon: {
-      color: "#173c60",
-      flexShrink: 0,
-    },
-
-    rightTitle: {
-      margin: 0,
-      fontSize: 14,
-      color: "#143656",
-      fontWeight: 750,
-      lineHeight: 1.3,
-    },
-
-    rightDescription: {
-      margin: "4px 0 0",
-      fontSize: 9,
-      color: "#7a91a8",
-      lineHeight: 1.4,
-    },
-
-    /* =========================================================
-       NOTIFICATIONS
-    ========================================================= */
-
-    notificationItem: {
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-
-      gap: 12,
-
-      padding: "11px 0",
-
-      borderBottom: "1px solid #edf2f6",
-    },
-
-    notificationLeft: {
-      display: "flex",
-      alignItems: "center",
-
-      gap: 10,
-
-      minWidth: 0,
-      flex: 1,
-    },
-
-    smallIcon: {
-      width: 36,
-      height: 36,
-      minWidth: 36,
-
-      borderRadius: "50%",
-
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-
-      background: "#f2f6fa",
-      color: "#193e62",
-    },
-
-    notificationTitle: {
-      margin: 0,
-      fontSize: 10,
-      color: "#244565",
-      fontWeight: 650,
-    },
-
-    notificationDescription: {
-      margin: "3px 0 0",
-      fontSize: 8.5,
-      color: "#7d94ab",
-      lineHeight: 1.35,
-    },
-
-    toggle: (active) => ({
-      width: 34,
-      height: 19,
-
-      minWidth: 34,
-
-      border: "none",
-      borderRadius: 20,
-
-      padding: 2,
-
-      background: active
-        ? "#ff6900"
-        : "#dce5ed",
-
-      cursor: "pointer",
-
-      display: "flex",
-      alignItems: "center",
-
-      justifyContent: active
-        ? "flex-end"
-        : "flex-start",
-    }),
-
-    toggleCircle: {
-      width: 15,
-      height: 15,
-
-      borderRadius: "50%",
-
-      background: "#fff",
-
-      boxShadow: "0 1px 3px rgba(0,0,0,.15)",
-    },
-
-    /* =========================================================
-       SECURITY
-    ========================================================= */
-
-    securityItem: {
-      display: "flex",
-      alignItems: "center",
-
-      gap: 10,
-
-      padding: "12px 0",
-
-      borderBottom: "1px solid #edf2f6",
-
-      cursor: "pointer",
-    },
-
-    securityText: {
-      flex: 1,
-      minWidth: 0,
-    },
-
-    securityTitle: {
-      margin: 0,
-      fontSize: 10,
-      color: "#244565",
-      fontWeight: 650,
-    },
-
-    securityDescription: {
-      margin: "3px 0 0",
-      fontSize: 8.5,
-      color: "#7d94ab",
-      lineHeight: 1.35,
-    },
-
-    /* =========================================================
-       QUICK ACTIONS
-    ========================================================= */
-
-    quickGrid: {
-      display: "grid",
-
-      gridTemplateColumns: "1fr 1fr",
-
-      gap: 9,
-    },
-
-    quickButton: {
-      minHeight: 58,
-
-      border: "1px solid #dce7f0",
-      borderRadius: 8,
-
-      background: "#fff",
-
-      display: "flex",
-      alignItems: "center",
-
-      gap: 8,
-
-      padding: "8px 10px",
-
-      color: "#203f5e",
-
-      fontSize: 9,
-      fontWeight: 650,
-
-      cursor: "pointer",
-
-      textAlign: "left",
-    },
-
-    /* =========================================================
-       OTHER SECTIONS
-    ========================================================= */
-
-    otherSection: {
-      minHeight: isMobile ? 280 : 330,
-
-      padding: isMobile ? 22 : 35,
-
-      display: "flex",
-      flexDirection: "column",
-
-      alignItems: "center",
-      justifyContent: "center",
-
-      textAlign: "center",
-    },
-
-    /* =========================================================
-       SUCCESS
-    ========================================================= */
-
-    success: {
-      position: "fixed",
-
-      zIndex: 100,
-
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-
-      gap: 9,
-
-      padding: "12px 17px",
-
-      borderRadius: 10,
-
-      background: "#103c2d",
-      color: "#fff",
-
-      boxShadow: "0 10px 30px rgba(0,0,0,.18)",
-
-      fontSize: 10,
-      fontWeight: 650,
-
-      boxSizing: "border-box",
-    },
+  ];
+
+  const toggleNotification = (key) => {
+    setNotifications((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
   };
 
-  /* =========================================================
-     HANDLERS
-  ========================================================= */
+  const togglePrivacy = (key) => {
+    setPrivacy((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
 
   const updateProfile = (key, value) => {
-    setProfile((previous) => ({
-      ...previous,
+    setProfile((prev) => ({
+      ...prev,
       [key]: value,
     }));
   };
 
-  const toggleNotification = (key) => {
-    setNotifications((previous) => ({
-      ...previous,
-      [key]: !previous[key],
-    }));
-  };
-
-  const saveChanges = () => {
+  const showNotification = () => {
     setShowSuccess(true);
-
-    setTimeout(() => {
-      setShowSuccess(false);
-    }, 3000);
+    setTimeout(() => setShowSuccess(false), 3000);
   };
 
-  /* =========================================================
-     PROFILE INFORMATION
-  ========================================================= */
+  const handleProfileSave = () => {
+    setIsEditing(false);
+    showNotification();
+  };
 
-  const ProfileInformation = () => (
-    <motion.section
-      key="profile"
-      style={styles.card}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.3 }}
+  const handleImageChange = (event) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      const imageUrl = URL.createObjectURL(file);
+      setProfileImage(imageUrl);
+    }
+  };
+
+  const handlePasswordSave = () => {
+    if (
+      !passwords.current ||
+      !passwords.new ||
+      passwords.new !== passwords.confirm
+    ) {
+      alert("Please check your password details.");
+      return;
+    }
+
+    if (passwords.new.length < 8) {
+      alert("Your new password must be at least 8 characters.");
+      return;
+    }
+
+    setPasswords({
+      current: "",
+      new: "",
+      confirm: "",
+    });
+
+    showNotification();
+  };
+
+  const Switch = ({ checked, onChange }) => (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={onChange}
+      className={`settings-switch ${checked ? "active" : ""}`}
     >
-      <div style={styles.profileCard}>
-
-        {/* HEADER */}
-        <div style={styles.cardHeader}>
-          <div style={{ minWidth: 0 }}>
-            <h2 style={styles.cardHeading}>
-              Profile Information
-            </h2>
-
-            <p style={styles.cardDescription}>
-              Update your personal details and profile picture.
-            </p>
-          </div>
-
-          <motion.button
-            type="button"
-            style={styles.editButton}
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => setEditing((previous) => !previous)}
-          >
-            <Pencil size={12} />
-
-            {editing ? "Editing" : "Edit"}
-          </motion.button>
-        </div>
-
-        {/* PROFILE TOP */}
-        <div
-          style={{
-            ...styles.profileTop,
-
-            flexDirection: isMobile
-              ? "column"
-              : "row",
-
-            alignItems: isMobile
-              ? "flex-start"
-              : "center",
-          }}
-        >
-          <div style={styles.avatarWrapper}>
-            <img
-              src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=300&q=90"
-              alt="Customer profile"
-              style={styles.avatar}
-            />
-
-            <button
-              type="button"
-              aria-label="Change profile photo"
-              style={styles.cameraButton}
-            >
-              <Camera size={14} />
-            </button>
-          </div>
-
-          <div style={{ minWidth: 0 }}>
-            <h3 style={styles.profileName}>
-              Adaeze Okafor
-            </h3>
-
-            <p style={styles.profileEmail}>
-              adaeze.okafor@gmail.com
-            </p>
-
-            <span style={styles.customerBadge}>
-              Customer
-            </span>
-          </div>
-        </div>
-
-        {/* INFORMATION STRIP */}
-        <div style={styles.infoStrip}>
-
-          <div style={styles.infoItem}>
-            <div style={styles.infoIcon}>
-              <Phone size={15} />
-            </div>
-
-            <div style={{ minWidth: 0 }}>
-              <p style={styles.infoLabel}>
-                Phone Number
-              </p>
-
-              <p style={styles.infoValue}>
-                +234 801 234 5678
-              </p>
-            </div>
-          </div>
-
-          <div style={styles.infoItem}>
-            <div style={styles.infoIcon}>
-              <MapPin size={15} />
-            </div>
-
-            <div style={{ minWidth: 0 }}>
-              <p style={styles.infoLabel}>
-                Location
-              </p>
-
-              <p style={styles.infoValue}>
-                Lagos, Nigeria
-              </p>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.infoItem,
-
-              borderRight: "none",
-
-              borderBottom: isMobile
-                ? "none"
-                : "none",
-            }}
-          >
-            <div style={styles.infoIcon}>
-              <CalendarDays size={15} />
-            </div>
-
-            <div style={{ minWidth: 0 }}>
-              <p style={styles.infoLabel}>
-                Member Since
-              </p>
-
-              <p style={styles.infoValue}>
-                May 2025
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* PERSONAL DETAILS */}
-        <h3 style={styles.sectionTitle}>
-          Personal Details
-        </h3>
-
-        <div style={styles.formGrid}>
-
-          {/* NAME */}
-          <div style={styles.field}>
-            <label style={styles.label}>
-              Full Name
-            </label>
-
-            <input
-              type="text"
-              value={profile.fullName}
-              disabled={!editing}
-              onChange={(event) =>
-                updateProfile(
-                  "fullName",
-                  event.target.value
-                )
-              }
-              style={{
-                ...styles.input,
-                background: editing
-                  ? "#fff"
-                  : "#f8fafc",
-              }}
-            />
-          </div>
-
-          {/* EMAIL */}
-          <div style={styles.field}>
-            <label style={styles.label}>
-              Email Address
-            </label>
-
-            <input
-              type="email"
-              value={profile.email}
-              disabled={!editing}
-              onChange={(event) =>
-                updateProfile(
-                  "email",
-                  event.target.value
-                )
-              }
-              style={{
-                ...styles.input,
-                background: editing
-                  ? "#fff"
-                  : "#f8fafc",
-              }}
-            />
-          </div>
-
-          {/* PHONE */}
-          <div style={styles.field}>
-            <label style={styles.label}>
-              Phone Number
-            </label>
-
-            <input
-              type="tel"
-              value={profile.phone}
-              disabled={!editing}
-              onChange={(event) =>
-                updateProfile(
-                  "phone",
-                  event.target.value
-                )
-              }
-              style={{
-                ...styles.input,
-                background: editing
-                  ? "#fff"
-                  : "#f8fafc",
-              }}
-            />
-          </div>
-
-          {/* LOCATION */}
-          <div style={styles.field}>
-            <label style={styles.label}>
-              Location
-            </label>
-
-            <select
-              value={profile.location}
-              disabled={!editing}
-              onChange={(event) =>
-                updateProfile(
-                  "location",
-                  event.target.value
-                )
-              }
-              style={{
-                ...styles.input,
-                background: editing
-                  ? "#fff"
-                  : "#f8fafc",
-              }}
-            >
-              <option>Lagos, Nigeria</option>
-              <option>Abuja, Nigeria</option>
-              <option>Ibadan, Nigeria</option>
-              <option>Port Harcourt, Nigeria</option>
-              <option>Kano, Nigeria</option>
-            </select>
-          </div>
-
-          {/* BIO */}
-          <div
-            style={{
-              ...styles.field,
-              ...styles.bioField,
-            }}
-          >
-            <label style={styles.label}>
-              Bio
-            </label>
-
-            <textarea
-              value={profile.bio}
-              disabled={!editing}
-              maxLength={200}
-              onChange={(event) =>
-                updateProfile(
-                  "bio",
-                  event.target.value
-                )
-              }
-              style={{
-                ...styles.textarea,
-                background: editing
-                  ? "#fff"
-                  : "#f8fafc",
-              }}
-            />
-
-            <div style={styles.charCount}>
-              {profile.bio.length}/200
-            </div>
-          </div>
-        </div>
-
-        {/* ACTION BUTTONS */}
-        <div style={styles.formActions}>
-          <motion.button
-            type="button"
-            style={styles.cancelButton}
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => setEditing(false)}
-          >
-            Cancel
-          </motion.button>
-
-          <motion.button
-            type="button"
-            style={styles.saveButton}
-            whileHover={{
-              y: -1,
-              boxShadow:
-                "0 8px 20px rgba(255,105,0,.22)",
-            }}
-            whileTap={{ scale: 0.97 }}
-            onClick={saveChanges}
-          >
-            <Save size={13} />
-            Save Changes
-          </motion.button>
-        </div>
-      </div>
-    </motion.section>
+      <span />
+    </button>
   );
 
-  /* =========================================================
-     NOTIFICATION PREFERENCES
-  ========================================================= */
-
-  const NotificationPreferences = () => {
-    const notificationItems = [
-      {
-        key: "bookings",
-        title: "Booking Updates",
-        description: "New bookings, status changes",
-        icon: CalendarDays,
-      },
-      {
-        key: "messages",
-        title: "Messages",
-        description: "New messages from vendors",
-        icon: MessageSquare,
-      },
-      {
-        key: "payments",
-        title: "Payments",
-        description: "Payment confirmations, refunds",
-        icon: WalletCards,
-      },
-      {
-        key: "reviews",
-        title: "Review Reminders",
-        description: "Reminders to leave a review",
-        icon: Star,
-      },
-      {
-        key: "promotions",
-        title: "Promotions",
-        description: "Special offers and discounts",
-        icon: Megaphone,
-      },
-    ];
-
-    return (
-      <motion.section
-        style={{
-          ...styles.card,
-          ...styles.rightCard,
-        }}
-        initial={{ opacity: 0, x: 12 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -8 }}
-        transition={{ duration: 0.3 }}
-      >
-        <div style={styles.rightHeader}>
-          <Bell
-            size={19}
-            style={styles.rightHeaderIcon}
-          />
-
-          <div>
-            <h2 style={styles.rightTitle}>
-              Notification Preferences
-            </h2>
-
-            <p style={styles.rightDescription}>
-              Choose what you want to be notified about.
-            </p>
-          </div>
-        </div>
-
-        {notificationItems.map((item, index) => {
-          const Icon = item.icon;
-          const active = notifications[item.key];
-
-          return (
-            <div
-              key={item.key}
-              style={{
-                ...styles.notificationItem,
-
-                borderBottom:
-                  index ===
-                  notificationItems.length - 1
-                    ? "none"
-                    : "1px solid #edf2f6",
-              }}
-            >
-              <div style={styles.notificationLeft}>
-                <div style={styles.smallIcon}>
-                  <Icon size={16} />
-                </div>
-
-                <div style={{ minWidth: 0 }}>
-                  <p style={styles.notificationTitle}>
-                    {item.title}
-                  </p>
-
-                  <p
-                    style={
-                      styles.notificationDescription
-                    }
-                  >
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-
-              <motion.button
-                type="button"
-                aria-label={`Toggle ${item.title}`}
-                style={styles.toggle(active)}
-                onClick={() =>
-                  toggleNotification(item.key)
-                }
-                whileTap={{ scale: 0.9 }}
-              >
-                <motion.div
-                  style={styles.toggleCircle}
-                  layout
-                  transition={{
-                    type: "spring",
-                    stiffness: 500,
-                    damping: 30,
-                  }}
-                />
-              </motion.button>
-            </div>
-          );
-        })}
-      </motion.section>
-    );
-  };
-
-  /* =========================================================
-     PRIVACY & SECURITY
-  ========================================================= */
-
-  const PrivacySecurity = () => {
-    const items = [
-      {
-        title: "Two-Factor Authentication",
-        description: "Add an extra layer of security",
-        icon: KeyRound,
-      },
-      {
-        title: "Data Privacy",
-        description: "Control how your data is used",
-        icon: Database,
-      },
-      {
-        title: "Blocked Vendors",
-        description: "Manage your blocked vendors",
-        icon: Ban,
-      },
-    ];
-
-    return (
-      <motion.section
-        style={{
-          ...styles.card,
-          ...styles.rightCard,
-        }}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-      >
-        <div style={styles.rightHeader}>
-          <Lock
-            size={18}
-            style={styles.rightHeaderIcon}
-          />
-
-          <div>
-            <h2 style={styles.rightTitle}>
-              Privacy & Security
-            </h2>
-
-            <p style={styles.rightDescription}>
-              Keep your account safe and your data private.
-            </p>
-          </div>
-        </div>
-
-        {items.map((item, index) => {
-          const Icon = item.icon;
-
-          return (
-            <motion.div
-              key={item.title}
-              style={{
-                ...styles.securityItem,
-
-                borderBottom:
-                  index === items.length - 1
-                    ? "none"
-                    : "1px solid #edf2f6",
-              }}
-              whileHover={{ x: 3 }}
-            >
-              <Icon
-                size={17}
-                color="#24496b"
-              />
-
-              <div style={styles.securityText}>
-                <p style={styles.securityTitle}>
-                  {item.title}
-                </p>
-
-                <p
-                  style={
-                    styles.securityDescription
-                  }
-                >
-                  {item.description}
-                </p>
-              </div>
-
-              <ChevronRight
-                size={15}
-                color="#7d95ac"
-              />
-            </motion.div>
-          );
-        })}
-      </motion.section>
-    );
-  };
-
-  /* =========================================================
-     QUICK ACTIONS
-  ========================================================= */
-
-  const QuickActions = () => (
-    <motion.section
-      style={{
-        ...styles.card,
-        ...styles.rightCard,
-      }}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-    >
-      <div style={styles.rightHeader}>
-        <Settings2
-          size={18}
-          style={styles.rightHeaderIcon}
-        />
-
-        <div>
-          <h2 style={styles.rightTitle}>
-            Quick Actions
-          </h2>
-
-          <p style={styles.rightDescription}>
-            Need to do something fast?
-          </p>
-        </div>
+  const SectionHeading = ({ icon: Icon, title, description }) => (
+    <div className="settings-section-heading">
+      <div className="section-heading-icon">
+        <Icon size={19} />
       </div>
 
-      <div style={styles.quickGrid}>
-        <motion.button
-          type="button"
-          style={styles.quickButton}
-          whileHover={{
-            y: -2,
-            boxShadow:
-              "0 5px 15px rgba(20,60,90,.07)",
-          }}
-          whileTap={{ scale: 0.97 }}
-        >
-          <div style={styles.smallIcon}>
-            <Lock size={15} />
-          </div>
-
-          Change Password
-        </motion.button>
-
-        <motion.button
-          type="button"
-          style={styles.quickButton}
-          whileHover={{
-            y: -2,
-            boxShadow:
-              "0 5px 15px rgba(20,60,90,.07)",
-          }}
-          whileTap={{ scale: 0.97 }}
-        >
-          <div style={styles.smallIcon}>
-            <HelpCircle size={15} />
-          </div>
-
-          Help & Support
-        </motion.button>
+      <div>
+        <h3>{title}</h3>
+        <p>{description}</p>
       </div>
-    </motion.section>
+    </div>
   );
 
-  /* =========================================================
-     OTHER SETTINGS SECTIONS
-  ========================================================= */
-
-  const OtherSection = ({
+  const ToggleRow = ({
+    icon: Icon,
     title,
     description,
-    icon: Icon,
+    checked,
+    onChange,
   }) => (
-    <motion.section
-      style={{
-        ...styles.card,
-        ...styles.otherSection,
-      }}
-      initial={{
-        opacity: 0,
-        scale: 0.98,
-      }}
-      animate={{
-        opacity: 1,
-        scale: 1,
-      }}
-      exit={{
-        opacity: 0,
-        scale: 0.98,
-      }}
-      transition={{
-        duration: 0.3,
-      }}
-    >
-      <div
-        style={{
-          width: 62,
-          height: 62,
-
-          borderRadius: "50%",
-
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-
-          background: "#fff2e8",
-          color: "#ff6900",
-
-          marginBottom: 15,
-        }}
-      >
-        <Icon size={27} />
+    <div className="toggle-row">
+      <div className="toggle-icon">
+        <Icon size={17} />
       </div>
 
-      <h2
-        style={{
-          margin: 0,
-          color: "#153856",
-          fontSize: 18,
-          lineHeight: 1.3,
-        }}
-      >
-        {title}
-      </h2>
+      <div className="toggle-copy">
+        <h4>{title}</h4>
+        <p>{description}</p>
+      </div>
 
-      <p
-        style={{
-          maxWidth: 420,
-
-          margin: "8px 0 18px",
-
-          color: "#7189a0",
-
-          fontSize: 11,
-          lineHeight: 1.6,
-        }}
-      >
-        {description}
-      </p>
-
-      <button
-        type="button"
-        style={{
-          ...styles.saveButton,
-          width: isMobile ? "100%" : "auto",
-          minWidth: isMobile ? "100%" : 170,
-        }}
-      >
-        Manage Settings
-        <ChevronRight size={14} />
-      </button>
-    </motion.section>
+      <Switch checked={checked} onChange={onChange} />
+    </div>
   );
 
-  /* =========================================================
-     RENDER
-  ========================================================= */
+  const Field = ({ label, value, onChange, placeholder, type = "text" }) => (
+    <div className="settings-field">
+      <label>{label}</label>
+      <input
+        type={type}
+        value={value}
+        disabled={!isEditing}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+      />
+    </div>
+  );
 
-  return (
-    <>
-      <motion.main
-        style={styles.page}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.35 }}
-      >
-        {/* PAGE HEADER */}
-        <motion.header
-          style={styles.header}
-          initial={{
-            opacity: 0,
-            y: -12,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-          transition={{
-            duration: 0.35,
-          }}
-        >
-          <h1 style={styles.title}>
-            Settings
-          </h1>
-
-          <p style={styles.subtitle}>
-            Manage your account, preferences and security settings.
-          </p>
-        </motion.header>
-
-        {/* SETTINGS LAYOUT */}
-        <div style={styles.mainGrid}>
-
-          {/* LEFT MENU */}
-          <motion.aside
-            style={{
-              ...styles.card,
-              ...styles.menuCard,
-            }}
-            initial={{
-              opacity: 0,
-              x: -15,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-            transition={{
-              duration: 0.35,
-            }}
-          >
-            {menuItems.map((item) => {
-              const Icon = item.icon;
-
-              const active =
-                activeSection === item.label;
-
-              return (
-                <motion.button
-                  key={item.label}
-                  type="button"
-                  style={styles.menuItem(active)}
-                  onClick={() =>
-                    setActiveSection(item.label)
-                  }
-                  whileHover={{
-                    x: active ? 0 : 2,
-                  }}
-                  whileTap={{
-                    scale: 0.98,
-                  }}
-                >
-                  <div style={styles.menuIcon(active)}>
-                    <Icon size={18} />
-                  </div>
-
-                  <div style={styles.menuText}>
-                    <p style={styles.menuTitle}>
-                      {item.label}
-                    </p>
-
-                    <p
-                      style={
-                        styles.menuDescription
-                      }
-                    >
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {isMobile && (
-                    <ChevronRight
-                      size={15}
-                      color={
-                        active
-                          ? "#ff6900"
-                          : "#8ca0b4"
-                      }
-                      style={{
-                        marginLeft: "auto",
-                        flexShrink: 0,
-                      }}
-                    />
-                  )}
-                </motion.button>
-              );
-            })}
-          </motion.aside>
-
-          {/* CENTER / MAIN CONTENT */}
-          <div
-            style={{
-              minWidth: 0,
-              width: "100%",
-            }}
-          >
-            <AnimatePresence mode="wait">
-
-              {activeSection === "Profile" && (
-                <ProfileInformation />
-              )}
-
-              {activeSection === "Security" && (
-                <OtherSection
-                  title="Security Settings"
-                  description="Protect your account with password controls, two-factor authentication and other security options."
-                  icon={ShieldCheck}
-                />
-              )}
-
-              {activeSection === "Notifications" && (
-                <NotificationPreferences />
-              )}
-
-              {activeSection === "Payment Methods" && (
-                <OtherSection
-                  title="Payment Methods"
-                  description="Manage your saved cards, payment options and preferred payment method for your bookings."
-                  icon={CreditCard}
-                />
-              )}
-
-              {activeSection === "Privacy & Safety" && (
-                <OtherSection
-                  title="Privacy & Safety"
-                  description="Manage your privacy preferences, account visibility and control how your information is handled."
-                  icon={Eye}
-                />
-              )}
-
-            </AnimatePresence>
-          </div>
-
-          {/* DESKTOP RIGHT COLUMN */}
-          {!isMobile && !isTablet && (
-            <motion.aside
-              style={styles.rightColumn}
-              initial={{
-                opacity: 0,
-                x: 15,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              transition={{
-                duration: 0.35,
-              }}
-            >
-              <NotificationPreferences />
-
-              <PrivacySecurity />
-
-              <QuickActions />
-            </motion.aside>
-          )}
+  const renderProfile = () => (
+    <motion.div
+      key="profile"
+      className="settings-card profile-card"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+    >
+      <div className="card-top">
+        <div>
+          <h2>Profile Information</h2>
+          <p>Update your personal details and profile picture.</p>
         </div>
 
-        {/* MOBILE PROFILE EXTRAS */}
-        {isMobile &&
-          activeSection === "Profile" && (
-            <motion.div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: 12,
-                marginTop: 14,
-              }}
-              initial={{
-                opacity: 0,
-                y: 10,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                duration: 0.3,
-              }}
-            >
-              <NotificationPreferences />
+        <button
+          className={`edit-button ${isEditing ? "editing" : ""}`}
+          onClick={() => setIsEditing(!isEditing)}
+        >
+          {isEditing ? <X size={14} /> : <Pencil size={14} />}
+          {isEditing ? "Cancel" : "Editing"}
+        </button>
+      </div>
 
-              <PrivacySecurity />
+      <div className="profile-preview">
+        <div className="profile-photo-wrapper">
+          <img
+            src={profileImage}
+            alt="Customer profile"
+            className="profile-photo"
+          />
 
-              <QuickActions />
-            </motion.div>
-          )}
+          <button
+            className="camera-button"
+            title="Change profile picture"
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <Camera size={16} />
+          </button>
 
-        {/* TABLET EXTRAS */}
-        {isTablet &&
-          activeSection === "Profile" && (
-            <motion.div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(2, minmax(0, 1fr))",
-                gap: 14,
-                marginTop: 14,
-              }}
-              initial={{
-                opacity: 0,
-                y: 10,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-            >
-              <NotificationPreferences />
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={handleImageChange}
+          />
+        </div>
 
-              <PrivacySecurity />
+        <div className="profile-preview-info">
+          <h3>
+            {profile.firstName} {profile.lastName}
+          </h3>
+          <p>{profile.email}</p>
+          <span className="customer-tag">Customer</span>
+        </div>
+      </div>
 
-              <div
-                style={{
-                  gridColumn: "1 / -1",
-                }}
+      <div className="profile-form">
+        <Field
+          label="First Name"
+          value={profile.firstName}
+          onChange={(v) => updateProfile("firstName", v)}
+        />
+
+        <Field
+          label="Last Name"
+          value={profile.lastName}
+          onChange={(v) => updateProfile("lastName", v)}
+        />
+
+        <Field
+          label="Email Address"
+          value={profile.email}
+          onChange={(v) => updateProfile("email", v)}
+          type="email"
+        />
+
+        <Field
+          label="Phone Number"
+          value={profile.phone}
+          onChange={(v) => updateProfile("phone", v)}
+        />
+
+        <div className="settings-field full-field">
+          <label>Location</label>
+          <div className="input-with-icon">
+            <MapPin size={15} />
+            <input
+              value={profile.location}
+              disabled={!isEditing}
+              onChange={(e) =>
+                updateProfile("location", e.target.value)
+              }
+            />
+          </div>
+        </div>
+
+        <div className="settings-field full-field">
+          <label>About Me</label>
+          <textarea
+            rows={3}
+            value={profile.bio}
+            disabled={!isEditing}
+            onChange={(e) => updateProfile("bio", e.target.value)}
+          />
+        </div>
+      </div>
+
+      {isEditing && (
+        <motion.button
+          className="primary-button save-profile"
+          onClick={handleProfileSave}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          <Save size={15} />
+          Save Changes
+        </motion.button>
+      )}
+    </motion.div>
+  );
+
+  const renderNotifications = () => (
+    <motion.div
+      key="notifications"
+      className="settings-card"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+    >
+      <SectionHeading
+        icon={Bell}
+        title="Notification Preferences"
+        description="Choose what you want to be notified about."
+      />
+
+      <div className="toggle-list">
+        {notificationItems.map((item) => (
+          <ToggleRow
+            key={item.key}
+            icon={item.icon}
+            title={item.title}
+            description={item.description}
+            checked={notifications[item.key]}
+            onChange={() => toggleNotification(item.key)}
+          />
+        ))}
+      </div>
+
+      <div className="notification-note">
+        <Bell size={15} />
+        <p>
+          You can change these preferences whenever you want.
+        </p>
+      </div>
+    </motion.div>
+  );
+
+  const renderSecurity = () => (
+    <motion.div
+      key="security"
+      className="settings-card"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+    >
+      <SectionHeading
+        icon={Lock}
+        title="Security Settings"
+        description="Protect your account and keep your information safe."
+      />
+
+      <div className="security-status">
+        <div className="security-status-icon">
+          <ShieldCheck size={23} />
+        </div>
+        <div>
+          <h4>Your account is protected</h4>
+          <p>Keep your password private and secure.</p>
+        </div>
+        <span className="status-pill">Secure</span>
+      </div>
+
+      <h4 className="subsection-title">Change Password</h4>
+
+      <div className="password-fields">
+        {[
+          { key: "current", label: "Current Password" },
+          { key: "new", label: "New Password" },
+          { key: "confirm", label: "Confirm New Password" },
+        ].map((field) => (
+          <div className="settings-field" key={field.key}>
+            <label>{field.label}</label>
+            <div className="password-input">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={passwords[field.key]}
+                placeholder={`Enter ${field.label.toLowerCase()}`}
+                onChange={(e) =>
+                  setPasswords((prev) => ({
+                    ...prev,
+                    [field.key]: e.target.value,
+                  }))
+                }
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
               >
-                <QuickActions />
-              </div>
-            </motion.div>
-          )}
-      </motion.main>
+                {showPassword ? (
+                  <EyeOff size={16} />
+                ) : (
+                  <Eye size={16} />
+                )}
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button
+        className="primary-button"
+        onClick={handlePasswordSave}
+      >
+        <KeyRound size={15} />
+        Update Password
+      </button>
+
+      <div className="security-divider" />
+
+      <ToggleRow
+        icon={Smartphone}
+        title="Two-Factor Authentication"
+        description="Add an extra layer of security to your account."
+        checked={privacy.twoFactor}
+        onChange={() => togglePrivacy("twoFactor")}
+      />
+    </motion.div>
+  );
+
+  const renderPayments = () => (
+    <motion.div
+      key="payments"
+      className="settings-card"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+    >
+      <div className="card-top">
+        <SectionHeading
+          icon={CreditCard}
+          title="Payment Methods"
+          description="Manage your saved payment options."
+        />
+
+        <button className="outline-button">
+          <Plus size={15} />
+          Add New
+        </button>
+      </div>
+
+      <div className="payment-list">
+        {paymentMethods.map((method) => (
+          <div className="payment-item" key={method.id}>
+            <div className="payment-brand">
+              <CreditCard size={23} />
+            </div>
+
+            <div className="payment-details">
+              <h4>{method.name}</h4>
+              <p>
+                {method.number} · Expires {method.expiry}
+              </p>
+              {method.primary && (
+                <span className="primary-tag">Primary Method</span>
+              )}
+            </div>
+
+            <button
+              className="icon-action"
+              aria-label="Remove payment method"
+            >
+              <Trash2 size={16} />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div className="payment-security">
+        <ShieldCheck size={18} />
+        <div>
+          <h4>Secure Payments</h4>
+          <p>
+            Your payment information is protected. Card details are
+            not displayed in full.
+          </p>
+        </div>
+      </div>
+    </motion.div>
+  );
+
+  const renderPrivacy = () => (
+    <motion.div
+      key="privacy"
+      className="settings-card"
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+    >
+      <SectionHeading
+        icon={ShieldCheck}
+        title="Privacy & Security"
+        description="Keep your account safe and your data private."
+      />
+
+      <div className="toggle-list">
+        <ToggleRow
+          icon={Eye}
+          title="Profile Visibility"
+          description="Allow vendors to see your customer profile."
+          checked={privacy.profileVisibility}
+          onChange={() => togglePrivacy("profileVisibility")}
+        />
+
+        <ToggleRow
+          icon={Star}
+          title="Show My Reviews"
+          description="Allow other users to see your reviews."
+          checked={privacy.showReviews}
+          onChange={() => togglePrivacy("showReviews")}
+        />
+
+        <ToggleRow
+          icon={Mail}
+          title="Email Updates"
+          description="Receive important account updates by email."
+          checked={privacy.emailUpdates}
+          onChange={() => togglePrivacy("emailUpdates")}
+        />
+      </div>
+
+      <div className="privacy-info">
+        <Lock size={19} />
+        <div>
+          <h4>Your privacy matters</h4>
+          <p>
+            CraftConnect uses your information to improve your
+            experience. Your personal information should only be
+            shared according to your account preferences.
+          </p>
+        </div>
+      </div>
+
+      <button className="danger-button">
+        <LogOut size={15} />
+        Deactivate Account
+      </button>
+    </motion.div>
+  );
+
+  const renderActiveSection = () => {
+    switch (activeSection) {
+      case "Profile":
+        return renderProfile();
+      case "Security":
+        return renderSecurity();
+      case "Notifications":
+        return renderNotifications();
+      case "Payment Methods":
+        return renderPayments();
+      case "Privacy & Safety":
+        return renderPrivacy();
+      default:
+        return renderProfile();
+    }
+  };
+
+  return (
+    <main className="customer-settings">
+      <style>{`
+        .customer-settings {
+          width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
+          padding: 22px 30px 40px;
+          color: #173a5a;
+          font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+          background: #f5f9fd;
+          overflow-x: hidden;
+        }
+
+        .customer-settings *,
+        .customer-settings *::before,
+        .customer-settings *::after {
+          box-sizing: border-box;
+        }
+
+        .settings-heading {
+          margin-bottom: 20px;
+        }
+
+        .settings-heading h1 {
+          margin: 0;
+          color: #092e50;
+          font-size: 27px;
+          font-weight: 800;
+          letter-spacing: -0.8px;
+        }
+
+        .settings-heading p {
+          margin: 6px 0 0;
+          color: #71879e;
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        /* Main responsive layout */
+
+        .settings-layout {
+          display: grid;
+          grid-template-columns: minmax(230px, 0.78fr) minmax(290px, 1fr) minmax(340px, 1.25fr);
+          align-items: start;
+          gap: 18px;
+          width: 100%;
+          min-width: 0;
+        }
+
+        .settings-sidebar,
+        .settings-card {
+          min-width: 0;
+          background: #ffffff;
+          border: 1px solid #dce7f1;
+          border-radius: 14px;
+          box-shadow: 0 3px 12px rgba(24, 61, 91, 0.025);
+        }
+
+        .settings-sidebar {
+          padding: 9px;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
+
+        .settings-menu-item {
+          position: relative;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+          padding: 13px 12px;
+          border: none;
+          border-radius: 10px;
+          background: transparent;
+          text-align: left;
+          cursor: pointer;
+          transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .settings-menu-item:hover {
+          background: #f6f9fc;
+          transform: translateX(2px);
+        }
+
+        .settings-menu-item.active {
+          background: linear-gradient(110deg, #fff4ec, #fff9f5);
+        }
+
+        .settings-menu-item.active::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 8px;
+          bottom: 8px;
+          width: 3px;
+          border-radius: 0 5px 5px 0;
+          background: #ff6900;
+        }
+
+        .menu-icon {
+          width: 42px;
+          height: 42px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          background: #f0f5fa;
+          color: #244f75;
+          transition: all 0.25s ease;
+        }
+
+        .settings-menu-item.active .menu-icon {
+          color: #ff6900;
+          background: #fff0e5;
+        }
+
+        .menu-copy {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .menu-copy h4 {
+          margin: 0;
+          font-size: 13px;
+          font-weight: 750;
+          color: #173b5b;
+        }
+
+        .settings-menu-item.active .menu-copy h4 {
+          color: #ff6900;
+        }
+
+        .menu-copy p {
+          margin: 5px 0 0;
+          color: #8095a9;
+          font-size: 10px;
+          line-height: 1.5;
+          overflow-wrap: anywhere;
+        }
+
+        .settings-card {
+          padding: 19px;
+        }
+
+        .card-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 12px;
+          margin-bottom: 20px;
+          min-width: 0;
+        }
+
+        .card-top > div:first-child {
+          min-width: 0;
+        }
+
+        .card-top h2 {
+          margin: 0;
+          font-size: 19px;
+          line-height: 1.35;
+          font-weight: 800;
+          color: #123858;
+        }
+
+        .card-top p {
+          margin: 5px 0 0;
+          color: #7890a8;
+          font-size: 11px;
+          line-height: 1.6;
+        }
+
+        .edit-button,
+        .outline-button {
+          flex-shrink: 0;
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          gap: 6px;
+          min-height: 37px;
+          padding: 0 11px;
+          border: 1px solid #d9e6f1;
+          border-radius: 9px;
+          background: #fff;
+          color: #234d70;
+          font-size: 10px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .edit-button:hover,
+        .outline-button:hover {
+          border-color: #ff6900;
+          color: #ff6900;
+        }
+
+        .edit-button.editing {
+          color: #d65c00;
+          border-color: #ffd6bd;
+          background: #fff7f1;
+        }
+
+        /* Profile */
+
+        .profile-preview {
+          display: flex;
+          align-items: center;
+          gap: 17px;
+          padding: 12px 0 20px;
+          margin-bottom: 19px;
+          border-bottom: 1px solid #edf2f6;
+          min-width: 0;
+        }
+
+        .profile-photo-wrapper {
+          position: relative;
+          flex-shrink: 0;
+        }
+
+        .profile-photo {
+          width: 100px;
+          height: 100px;
+          display: block;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 4px solid #ffffff;
+          box-shadow: 0 5px 20px rgba(22, 57, 87, 0.14);
+        }
+
+        .camera-button {
+          position: absolute;
+          right: 0;
+          bottom: 2px;
+          width: 33px;
+          height: 33px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: 3px solid #ffffff;
+          border-radius: 50%;
+          background: #ffffff;
+          color: #194b76;
+          box-shadow: 0 3px 9px rgba(0,0,0,0.08);
+          cursor: pointer;
+        }
+
+        .profile-preview-info {
+          min-width: 0;
+        }
+
+        .profile-preview-info h3 {
+          margin: 0;
+          color: #102f4c;
+          font-size: 19px;
+          line-height: 1.4;
+          font-weight: 800;
+          overflow-wrap: anywhere;
+        }
+
+        .profile-preview-info p {
+          margin: 5px 0 9px;
+          font-size: 11px;
+          color: #7890a8;
+          overflow-wrap: anywhere;
+        }
+
+        .customer-tag,
+        .primary-tag {
+          display: inline-flex;
+          align-items: center;
+          padding: 5px 10px;
+          border-radius: 20px;
+          background: #fff1e7;
+          color: #f36b0b;
+          font-size: 9px;
+          font-weight: 750;
+        }
+
+        .profile-form {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px 12px;
+        }
+
+        .settings-field {
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        .settings-field label {
+          font-size: 10px;
+          color: #526f8a;
+          font-weight: 700;
+        }
+
+        .settings-field input,
+        .settings-field textarea {
+          width: 100%;
+          min-width: 0;
+          padding: 11px 10px;
+          border: 1px solid #dfe8f0;
+          border-radius: 8px;
+          outline: none;
+          background: #f9fbfd;
+          color: #234763;
+          font-family: inherit;
+          font-size: 11px;
+          transition: border 0.2s ease, background 0.2s ease;
+        }
+
+        .settings-field input:focus,
+        .settings-field textarea:focus {
+          border-color: #ff9a54;
+          background: #fff;
+        }
+
+        .settings-field input:disabled,
+        .settings-field textarea:disabled {
+          color: #617d96;
+          background: #f8fafc;
+          opacity: 1;
+          cursor: default;
+        }
+
+        .settings-field textarea {
+          resize: vertical;
+          line-height: 1.6;
+        }
+
+        .full-field {
+          grid-column: 1 / -1;
+        }
+
+        .input-with-icon {
+          position: relative;
+        }
+
+        .input-with-icon > svg {
+          position: absolute;
+          left: 11px;
+          top: 50%;
+          transform: translateY(-50%);
+          color: #8299ad;
+          pointer-events: none;
+        }
+
+        .input-with-icon input {
+          padding-left: 34px;
+        }
+
+        .primary-button {
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          gap: 8px;
+          min-height: 41px;
+          padding: 0 17px;
+          margin-top: 17px;
+          border: none;
+          border-radius: 9px;
+          background: linear-gradient(135deg, #ff780f, #ff6200);
+          color: white;
+          font-family: inherit;
+          font-size: 11px;
+          font-weight: 750;
+          cursor: pointer;
+          box-shadow: 0 5px 13px rgba(255, 105, 0, 0.15);
+          transition: all 0.25s ease;
+        }
+
+        .primary-button:hover {
+          box-shadow: 0 7px 18px rgba(255, 105, 0, 0.25);
+          transform: translateY(-2px);
+        }
+
+        .save-profile {
+          width: 100%;
+        }
+
+        /* Section heading */
+
+        .settings-section-heading {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+          margin-bottom: 17px;
+        }
+
+        .section-heading-icon {
+          width: 39px;
+          height: 39px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          color: #194b76;
+          background: #f1f6fa;
+        }
+
+        .settings-section-heading h3 {
+          margin: 0;
+          font-size: 15px;
+          font-weight: 800;
+          color: #153b5c;
+        }
+
+        .settings-section-heading p {
+          margin: 4px 0 0;
+          color: #8297aa;
+          font-size: 10px;
+          line-height: 1.5;
+        }
+
+        /* Toggles */
+
+        .toggle-list {
+          width: 100%;
+        }
+
+        .toggle-row {
+          display: flex;
+          align-items: center;
+          gap: 11px;
+          min-width: 0;
+          padding: 12px 0;
+          border-bottom: 1px solid #edf2f6;
+        }
+
+        .toggle-row:last-child {
+          border-bottom: none;
+        }
+
+        .toggle-icon {
+          width: 39px;
+          height: 39px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          background: #f0f5fa;
+          color: #315d80;
+        }
+
+        .toggle-copy {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .toggle-copy h4 {
+          margin: 0;
+          font-size: 11px;
+          font-weight: 750;
+          color: #254866;
+        }
+
+        .toggle-copy p {
+          margin: 4px 0 0;
+          font-size: 9px;
+          line-height: 1.5;
+          color: #8599ad;
+        }
+
+        .settings-switch {
+          position: relative;
+          flex-shrink: 0;
+          width: 38px;
+          height: 21px;
+          padding: 0;
+          border: none;
+          border-radius: 20px;
+          background: #dce5ed;
+          cursor: pointer;
+          transition: background 0.25s ease;
+        }
+
+        .settings-switch span {
+          position: absolute;
+          top: 3px;
+          left: 3px;
+          width: 15px;
+          height: 15px;
+          border-radius: 50%;
+          background: #fff;
+          box-shadow: 0 1px 3px rgba(0,0,0,.13);
+          transition: transform 0.25s ease;
+        }
+
+        .settings-switch.active {
+          background: #ff6900;
+        }
+
+        .settings-switch.active span {
+          transform: translateX(17px);
+        }
+
+        .notification-note {
+          display: flex;
+          align-items: flex-start;
+          gap: 9px;
+          margin-top: 16px;
+          padding: 12px;
+          border-radius: 9px;
+          background: #f5f9fc;
+          color: #55738e;
+        }
+
+        .notification-note svg {
+          flex-shrink: 0;
+        }
+
+        .notification-note p {
+          margin: 0;
+          font-size: 9px;
+          line-height: 1.6;
+        }
+
+        /* Security */
+
+        .security-status {
+          display: flex;
+          align-items: center;
+          gap: 11px;
+          padding: 13px;
+          border: 1px solid #d8f0e4;
+          border-radius: 10px;
+          background: #f3fbf7;
+        }
+
+        .security-status-icon {
+          width: 40px;
+          height: 40px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          background: #e0f5e9;
+          color: #1b9b63;
+        }
+
+        .security-status h4,
+        .payment-security h4,
+        .privacy-info h4 {
+          margin: 0;
+          font-size: 11px;
+          color: #214762;
+          font-weight: 750;
+        }
+
+        .security-status p,
+        .payment-security p,
+        .privacy-info p {
+          margin: 4px 0 0;
+          color: #7d94a8;
+          font-size: 9px;
+          line-height: 1.6;
+        }
+
+        .status-pill {
+          margin-left: auto;
+          padding: 5px 9px;
+          border-radius: 15px;
+          background: #dff6e9;
+          color: #178c58;
+          font-size: 9px;
+          font-weight: 750;
+        }
+
+        .subsection-title {
+          margin: 23px 0 12px;
+          font-size: 12px;
+          color: #234662;
+        }
+
+        .password-fields {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .password-input {
+          position: relative;
+          display: flex;
+          align-items: center;
+        }
+
+        .password-input input {
+          padding-right: 42px;
+        }
+
+        .password-input button {
+          position: absolute;
+          right: 10px;
+          display: flex;
+          align-items: center;
+          border: none;
+          background: transparent;
+          color: #7790a7;
+          cursor: pointer;
+        }
+
+        .security-divider {
+          height: 1px;
+          margin: 20px 0 5px;
+          background: #edf2f6;
+        }
+
+        /* Payments */
+
+        .payment-list {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .payment-item {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          min-width: 0;
+          padding: 14px;
+          border: 1px solid #e1eaf2;
+          border-radius: 11px;
+          transition: border 0.2s ease;
+        }
+
+        .payment-item:hover {
+          border-color: #ffbd94;
+        }
+
+        .payment-brand {
+          width: 45px;
+          height: 45px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 9px;
+          background: #f0f5fa;
+          color: #244d72;
+        }
+
+        .payment-details {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .payment-details h4 {
+          margin: 0;
+          font-size: 11px;
+          color: #234662;
+        }
+
+        .payment-details p {
+          margin: 5px 0 7px;
+          font-size: 9px;
+          color: #8095a8;
+          overflow-wrap: anywhere;
+        }
+
+        .icon-action {
+          width: 32px;
+          height: 32px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: none;
+          border-radius: 8px;
+          background: #fff3ed;
+          color: #e66b32;
+          cursor: pointer;
+        }
+
+        .payment-security,
+        .privacy-info {
+          display: flex;
+          align-items: flex-start;
+          gap: 11px;
+          margin-top: 19px;
+          padding: 14px;
+          border-radius: 10px;
+          background: #f3f8fc;
+          color: #2d668c;
+        }
+
+        .payment-security > svg,
+        .privacy-info > svg {
+          flex-shrink: 0;
+        }
+
+        /* Privacy */
+
+        .danger-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          margin-top: 20px;
+          min-height: 39px;
+          padding: 0 13px;
+          border: 1px solid #f5d6d2;
+          border-radius: 8px;
+          background: #fff7f6;
+          color: #c64b40;
+          font-size: 10px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .danger-button:hover {
+          background: #ffefed;
+        }
+
+        /* Notification message */
+
+        .settings-toast {
+          position: fixed;
+          right: 25px;
+          bottom: 25px;
+          z-index: 9999;
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          padding: 13px 18px;
+          border: 1px solid #d3eddf;
+          border-radius: 10px;
+          background: #f0fbf4;
+          color: #178a55;
+          box-shadow: 0 8px 25px rgba(20, 50, 70, 0.12);
+          font-size: 12px;
+          font-weight: 650;
+        }
+
+        /* Responsive breakpoints */
+
+        @media (max-width: 1250px) {
+          .customer-settings {
+            padding-left: 22px;
+            padding-right: 22px;
+          }
+
+          .settings-layout {
+            grid-template-columns: minmax(210px, 0.8fr) minmax(0, 1.2fr);
+            gap: 15px;
+          }
+
+          .settings-sidebar {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+          }
+
+          .profile-card {
+            grid-column: 2;
+          }
+
+          .settings-layout > .settings-card:last-child {
+            grid-column: 2;
+          }
+        }
+
+        @media (max-width: 850px) {
+          .settings-layout {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          .settings-sidebar,
+          .profile-card,
+          .settings-layout > .settings-card:last-child {
+            grid-column: 1;
+            grid-row: auto;
+          }
+
+          .settings-sidebar {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .settings-menu-item {
+            padding: 10px;
+          }
+
+          .menu-copy p {
+            font-size: 9px;
+          }
+        }
+
+        @media (max-width: 550px) {
+          .customer-settings {
+            padding: 17px 12px 30px;
+          }
+
+          .settings-heading h1 {
+            font-size: 23px;
+          }
+
+          .settings-heading p {
+            font-size: 11px;
+          }
+
+          .settings-card {
+            padding: 14px;
+          }
+
+          .settings-sidebar {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          .settings-menu-item {
+            padding: 9px 11px;
+          }
+
+          .menu-icon {
+            width: 37px;
+            height: 37px;
+          }
+
+          .menu-copy h4 {
+            font-size: 12px;
+          }
+
+          .card-top h2 {
+            font-size: 16px;
+          }
+
+          .profile-preview {
+            gap: 12px;
+          }
+
+          .profile-photo {
+            width: 78px;
+            height: 78px;
+          }
+
+          .profile-preview-info h3 {
+            font-size: 16px;
+          }
+
+          .profile-form {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          .full-field {
+            grid-column: auto;
+          }
+
+          .toggle-row {
+            gap: 9px;
+          }
+
+          .toggle-icon {
+            width: 35px;
+            height: 35px;
+          }
+
+          .toggle-copy h4 {
+            font-size: 10px;
+          }
+
+          .toggle-copy p {
+            font-size: 8px;
+          }
+
+          .card-top {
+            flex-wrap: wrap;
+          }
+
+          .settings-toast {
+            left: 12px;
+            right: 12px;
+            bottom: 15px;
+            justify-content: center;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .customer-settings *,
+          .customer-settings *::before,
+          .customer-settings *::after {
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
+
+      {/* PAGE HEADER */}
+
+      <motion.div
+        className="settings-heading"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        <h1>Account Settings</h1>
+        <p>
+          Manage your account, preferences and security settings.
+        </p>
+      </motion.div>
+
+      {/* SETTINGS LAYOUT */}
+
+      <div className="settings-layout">
+        {/* SETTINGS NAVIGATION */}
+
+        <motion.aside
+          className="settings-sidebar"
+          initial={{ opacity: 0, x: -15 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          {menuItems.map((item, index) => {
+            const Icon = item.icon;
+            const active = activeSection === item.name;
+
+            return (
+              <motion.button
+                key={item.name}
+                className={`settings-menu-item ${
+                  active ? "active" : ""
+                }`}
+                onClick={() => setActiveSection(item.name)}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.06 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <div className="menu-icon">
+                  <Icon size={19} />
+                </div>
+
+                <div className="menu-copy">
+                  <h4>{item.name}</h4>
+                  <p>{item.description}</p>
+                </div>
+
+                <ChevronRight
+                  size={15}
+                  color={active ? "#ff6900" : "#a3b4c3"}
+                />
+              </motion.button>
+            );
+          })}
+        </motion.aside>
+
+        {/* ACTIVE SETTINGS CONTENT */}
+
+        <AnimatePresence mode="wait">
+          {renderActiveSection()}
+        </AnimatePresence>
+
+        {/* RIGHT SIDE NOTIFICATIONS */}
+
+        <motion.div
+          className="settings-card"
+          initial={{ opacity: 0, x: 15 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <SectionHeading
+            icon={Bell}
+            title="Notification Preferences"
+            description="Choose what you want to be notified about."
+          />
+
+          <div className="toggle-list">
+            {notificationItems.map((item) => (
+              <ToggleRow
+                key={item.key}
+                icon={item.icon}
+                title={item.title}
+                description={item.description}
+                checked={notifications[item.key]}
+                onChange={() => toggleNotification(item.key)}
+              />
+            ))}
+          </div>
+
+          <div className="notification-note">
+            <CheckCircle2 size={15} />
+            <p>
+              Your notification preferences are available whenever
+              you need to update them.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* RIGHT SIDE PRIVACY CARD */}
+
+        <motion.div
+          className="settings-card"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <SectionHeading
+            icon={Lock}
+            title="Privacy & Security"
+            description="Keep your account safe and your data private."
+          />
+
+          <ToggleRow
+            icon={Eye}
+            title="Profile Visibility"
+            description="Allow vendors to view your profile."
+            checked={privacy.profileVisibility}
+            onChange={() => togglePrivacy("profileVisibility")}
+          />
+
+          <ToggleRow
+            icon={Star}
+            title="Public Reviews"
+            description="Allow others to see your reviews."
+            checked={privacy.showReviews}
+            onChange={() => togglePrivacy("showReviews")}
+          />
+
+          <div className="privacy-info">
+            <ShieldCheck size={19} />
+            <div>
+              <h4>Your data is important</h4>
+              <p>
+                Manage your privacy preferences and keep your
+                CraftConnect account protected.
+              </p>
+            </div>
+          </div>
+
+          <button
+            className="outline-button"
+            style={{ marginTop: 15 }}
+            onClick={() => setActiveSection("Privacy & Safety")}
+          >
+            Manage Privacy
+            <ChevronRight size={14} />
+          </button>
+        </motion.div>
+      </div>
 
       {/* SUCCESS MESSAGE */}
+
       <AnimatePresence>
         {showSuccess && (
           <motion.div
-            style={{
-              ...styles.success,
-
-              left: isMobile
-                ? 14
-                : "auto",
-
-              right: isMobile
-                ? 14
-                : 20,
-
-              bottom: isMobile
-                ? 14
-                : 20,
-            }}
-            initial={{
-              opacity: 0,
-              y: 20,
-              scale: 0.95,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: 20,
-              scale: 0.95,
-            }}
+            className="settings-toast"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
           >
-            <CheckCircle2 size={16} />
-
-            Changes saved successfully.
+            <CheckCircle2 size={18} />
+            Changes saved successfully!
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+    </main>
   );
 };
 

@@ -22,9 +22,9 @@ import {
   Palette,
   Utensils,
   Sparkles,
-  ArrowUpRight,
+  
   ArrowRight,
-  BarChart3,
+  
   Upload,
 } from "lucide-react";
 

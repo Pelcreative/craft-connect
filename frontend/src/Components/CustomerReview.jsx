@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+
+import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Star,
@@ -16,201 +17,118 @@ import {
   Sparkles,
 } from "lucide-react";
 
+const reviews = [
+  {
+    id: 1,
+    vendor: "Zainab's Fashion Hub",
+    service: "Fashion Designer & Tailor",
+    rating: 5,
+    date: "May 28, 2025",
+    image:
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=90",
+    text:
+      "Absolutely amazing work! Zainab delivered exactly what I wanted. The fit was perfect and the quality is top-notch. I'll definitely be coming back for more.",
+    tags: ["Quality Work", "Professional", "Timely Delivery"],
+    verified: true,
+  },
+  {
+    id: 2,
+    vendor: "Tolu Events & Decor",
+    service: "Event Photographer",
+    rating: 4.7,
+    date: "May 20, 2025",
+    image:
+      "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=90",
+    text:
+      "The event photos were beautiful and captured every special moment. Very professional and easy to work with. Highly recommend!",
+    tags: ["Professional", "Creative", "Great Communication"],
+    verified: true,
+  },
+  {
+    id: 3,
+    vendor: "Emeka's Photography",
+    service: "Portrait Photographer",
+    rating: 4.9,
+    date: "May 15, 2025",
+    image:
+      "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=90",
+    text:
+      "Amazing shots! The photographer was patient, creative and delivered beyond expectations. The pictures came out beautifully.",
+    tags: ["Creative", "Professional", "On Time"],
+    verified: true,
+  },
+  {
+    id: 4,
+    vendor: "Chinonso's Catering",
+    service: "Catering Services",
+    rating: 4.8,
+    date: "May 10, 2025",
+    image:
+      "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=500&q=90",
+    text:
+      "The food was delicious and well presented. Our guests loved it! Great service and very punctual. Would book again.",
+    tags: ["Delicious Food", "Punctual", "Excellent Service"],
+    verified: true,
+  },
+  {
+    id: 5,
+    vendor: "Glory's Interior Decor",
+    service: "Interior Decorator",
+    rating: 4.6,
+    date: "May 6, 2025",
+    image:
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=90",
+    text:
+      "Glory transformed our living room completely. The attention to detail was excellent and everything looked beautiful.",
+    tags: ["Beautiful Design", "Creative", "Professional"],
+    verified: true,
+  },
+  {
+    id: 6,
+    vendor: "Yemi's Hair Studio",
+    service: "Hair Stylist",
+    rating: 4.5,
+    date: "April 29, 2025",
+    image:
+      "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=90",
+    text:
+      "Very neat work and friendly service. My hairstyle came out exactly how I wanted it.",
+    tags: ["Neat Work", "Friendly", "Great Service"],
+    verified: true,
+  },
+];
+
+const ratingBreakdown = [
+  { rating: 5, count: 92, percentage: 92 },
+  { rating: 4, count: 18, percentage: 18 },
+  { rating: 3, count: 8, percentage: 8 },
+  { rating: 2, count: 4, percentage: 4 },
+  { rating: 1, count: 2, percentage: 2 },
+];
+
+const breakdown = [
+  { title: "Quality of Service", rating: "4.8", icon: Users },
+  { title: "Communication", rating: "4.7", icon: MessageSquare },
+  { title: "Timeliness", rating: "4.6", icon: Clock3 },
+  { title: "Value for Money", rating: "4.5", icon: ShieldCheck },
+];
+
 const CustomerReview = () => {
-  /* =========================================================
-     RESPONSIVE SCREEN
-  ========================================================= */
-
-  const [screenWidth, setScreenWidth] = useState(
-    typeof window !== "undefined" ? window.innerWidth : 1200
-  );
-
-  useEffect(() => {
-    const handleResize = () => {
-      setScreenWidth(window.innerWidth);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  const isMobile = screenWidth <= 700;
-  const isTablet = screenWidth <= 1050;
-
-  /* =========================================================
-     STATES
-  ========================================================= */
-
   const [activeTab, setActiveTab] = useState("All Reviews");
   const [search, setSearch] = useState("");
   const [showFilter, setShowFilter] = useState(false);
   const [filterRating, setFilterRating] = useState("All Ratings");
-
   const [showWriteReview, setShowWriteReview] = useState(false);
   const [selectedRating, setSelectedRating] = useState(0);
   const [reviewText, setReviewText] = useState("");
 
-  /* =========================================================
-     REVIEW DATA
-  ========================================================= */
-
-  const reviews = [
-    {
-      id: 1,
-      vendor: "Zainab's Fashion Hub",
-      service: "Fashion Designer & Tailor",
-      rating: 5.0,
-      date: "May 28, 2025",
-      image:
-        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=90",
-      text:
-        "Absolutely amazing work! Zainab delivered exactly what I wanted. The fit was perfect and the quality is top-notch. I'll definitely be coming back for more.",
-      tags: ["Quality Work", "Professional", "Timely Delivery"],
-      verified: true,
-    },
-
-    {
-      id: 2,
-      vendor: "Tolu Events & Decor",
-      service: "Event Photographer",
-      rating: 4.7,
-      date: "May 20, 2025",
-      image:
-        "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=90",
-      text:
-        "The event photos were beautiful and captured every special moment. Very professional and easy to work with. Highly recommend!",
-      tags: ["Professional", "Creative", "Great Communication"],
-      verified: true,
-    },
-
-    {
-      id: 3,
-      vendor: "Emeka's Photography",
-      service: "Portrait Photographer",
-      rating: 4.9,
-      date: "May 15, 2025",
-      image:
-        "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=90",
-      text:
-        "Amazing shots! The photographer was patient, creative and delivered beyond expectations. The pictures came out beautifully.",
-      tags: ["Creative", "Professional", "On Time"],
-      verified: true,
-    },
-
-    {
-      id: 4,
-      vendor: "Chinonso's Catering",
-      service: "Catering Services",
-      rating: 4.8,
-      date: "May 10, 2025",
-      image:
-        "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=500&q=90",
-      text:
-        "The food was delicious and well presented. Our guests loved it! Great service and very punctual. Would book again.",
-      tags: ["Delicious Food", "Punctual", "Excellent Service"],
-      verified: true,
-    },
-
-    {
-      id: 5,
-      vendor: "Glory's Interior Decor",
-      service: "Interior Decorator",
-      rating: 4.6,
-      date: "May 6, 2025",
-      image:
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=90",
-      text:
-        "Glory transformed our living room completely. The attention to detail was excellent and everything looked beautiful.",
-      tags: ["Beautiful Design", "Creative", "Professional"],
-      verified: true,
-    },
-
-    {
-      id: 6,
-      vendor: "Yemi's Hair Studio",
-      service: "Hair Stylist",
-      rating: 4.5,
-      date: "April 29, 2025",
-      image:
-        "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=90",
-      text:
-        "Very neat work and friendly service. My hairstyle came out exactly how I wanted it.",
-      tags: ["Neat Work", "Friendly", "Great Service"],
-      verified: true,
-    },
-  ];
-
-  /* =========================================================
-     RATING BREAKDOWN
-  ========================================================= */
-
-  const ratingBreakdown = [
-    {
-      rating: 5,
-      count: 92,
-      percentage: 92,
-    },
-    {
-      rating: 4,
-      count: 18,
-      percentage: 18,
-    },
-    {
-      rating: 3,
-      count: 8,
-      percentage: 8,
-    },
-    {
-      rating: 2,
-      count: 4,
-      percentage: 4,
-    },
-    {
-      rating: 1,
-      count: 2,
-      percentage: 2,
-    },
-  ];
-
-  /* =========================================================
-     REVIEW BREAKDOWN
-  ========================================================= */
-
-  const breakdown = [
-    {
-      title: "Quality of Service",
-      rating: "4.8",
-      icon: Users,
-    },
-    {
-      title: "Communication",
-      rating: "4.7",
-      icon: MessageSquare,
-    },
-    {
-      title: "Timeliness",
-      rating: "4.6",
-      icon: Clock3,
-    },
-    {
-      title: "Value for Money",
-      rating: "4.5",
-      icon: ShieldCheck,
-    },
-  ];
-
-  /* =========================================================
-     FILTER REVIEWS
-  ========================================================= */
+  const [reviewsList, setReviewsList] = useState(reviews);
 
   const filteredReviews = useMemo(() => {
-    let result = [...reviews];
+    let result = [...reviewsList];
 
     if (activeTab === "My Reviews") {
-      result = reviews.slice(0, 2);
+      result = result.slice(0, 2);
     }
 
     if (activeTab === "Pending") {
@@ -218,89 +136,99 @@ const CustomerReview = () => {
     }
 
     if (search.trim()) {
-      const query = search.trim().toLowerCase();
+      const query = search.toLowerCase().trim();
 
-      result = result.filter((review) => {
-        return (
+      result = result.filter(
+        (review) =>
           review.vendor.toLowerCase().includes(query) ||
           review.service.toLowerCase().includes(query) ||
           review.text.toLowerCase().includes(query) ||
-          review.tags.some((tag) => tag.toLowerCase().includes(query))
-        );
-      });
+          review.tags.some((tag) =>
+            tag.toLowerCase().includes(query)
+          )
+      );
     }
 
     if (filterRating !== "All Ratings") {
       const selected = Number(filterRating.split(" ")[0]);
 
-      result = result.filter((review) => review.rating >= selected);
+      result = result.filter(
+        (review) => review.rating >= selected
+      );
     }
 
     return result;
-  }, [activeTab, search, filterRating]);
+  }, [activeTab, search, filterRating, reviewsList]);
 
-  /* =========================================================
-     STYLES
-  ========================================================= */
-
+  // Main styling
   const styles = {
     page: {
       width: "100%",
       minHeight: "100vh",
-      padding: isMobile ? "14px" : "20px",
+      padding: "24px",
       boxSizing: "border-box",
-      background: "linear-gradient(135deg, #f8fbfe 0%, #f2f7fb 100%)",
+      background: "linear-gradient(135deg, #f8fbfe, #f2f7fb)",
       fontFamily:
         "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       color: "#102f4f",
+      overflowX: "hidden",
     },
 
     header: {
-      marginBottom: 15,
+      marginBottom: 20,
     },
 
     title: {
       margin: 0,
-      fontSize: isMobile ? 25 : 30,
+      fontSize: "clamp(25px, 3vw, 32px)",
       fontWeight: 800,
       letterSpacing: "-1px",
       color: "#092b4d",
     },
 
     subtitle: {
-      margin: "4px 0 0",
-      fontSize: 12,
+      margin: "7px 0 0",
+      fontSize: 13,
       color: "#5d7893",
+      lineHeight: 1.6,
     },
 
+    // TOP SECTION
+    // Summary and breakdown are independent columns.
     topLayout: {
       display: "grid",
-      gridTemplateColumns: isTablet
-        ? "1fr"
-        : "minmax(0, 1fr) 300px",
-      gap: 13,
+      gridTemplateColumns:
+        "minmax(0, 1.7fr) minmax(260px, 1fr)",
+      gap: 16,
+      alignItems: "stretch",
+      width: "100%",
+      minWidth: 0,
+    },
+
+    // FIXED SUMMARY CARD
+    // Two columns on the first row and a full-width
+    // Write Review card on the second row.
+    summaryCard: {
+      minWidth: 0,
+      width: "100%",
+      padding: 16,
+      borderRadius: 14,
+      border: "1px solid #dce8f2",
+      background: "#ffffff",
+      display: "grid",
+      gridTemplateColumns: "minmax(0, 190px) minmax(0, 1fr)",
+      gridTemplateRows: "auto auto",
+      gap: 14,
+      boxSizing: "border-box",
       alignItems: "stretch",
     },
 
-    summaryCard: {
-      minWidth: 0,
-      padding: isMobile ? 12 : 14,
-      borderRadius: 11,
-      border: "1px solid #e0eaf2",
-      background: "#ffffff",
-      display: "grid",
-      gridTemplateColumns: isMobile
-        ? "1fr"
-        : "190px minmax(200px, 1fr) 1fr",
-      gap: 12,
-      boxSizing: "border-box",
-    },
-
     scoreBox: {
-      minHeight: 125,
-      padding: 13,
+      minWidth: 0,
+      minHeight: 155,
+      padding: 15,
       boxSizing: "border-box",
-      borderRadius: 9,
+      borderRadius: 11,
       background: "linear-gradient(145deg, #fffaf6, #fffdfb)",
       border: "1px solid #f3ebe4",
       display: "flex",
@@ -310,7 +238,7 @@ const CustomerReview = () => {
 
     score: {
       margin: 0,
-      fontSize: isMobile ? 42 : 46,
+      fontSize: 48,
       lineHeight: 1,
       fontWeight: 500,
       color: "#050505",
@@ -319,78 +247,76 @@ const CustomerReview = () => {
     stars: {
       display: "flex",
       alignItems: "center",
-      gap: 2,
-    },
-
-    star: {
-      color: "#ffad00",
-      fill: "#ffad00",
+      gap: 3,
     },
 
     scoreText: {
-      margin: "7px 0 0",
-      fontSize: 10,
+      margin: "9px 0 0",
+      fontSize: 11,
       color: "#334d66",
     },
 
     bars: {
+      minWidth: 0,
       display: "flex",
       flexDirection: "column",
       justifyContent: "center",
-      gap: 7,
-      padding: isMobile ? "4px 0" : 8,
+      gap: 11,
+      padding: "10px 5px",
     },
 
     barRow: {
       display: "grid",
-      gridTemplateColumns: "25px minmax(70px, 1fr) 25px",
+      gridTemplateColumns: "29px minmax(0, 1fr) 25px",
       alignItems: "center",
-      gap: 7,
+      gap: 8,
+      minWidth: 0,
     },
 
     barLabel: {
       display: "flex",
       alignItems: "center",
       justifyContent: "flex-end",
-      gap: 2,
-      fontSize: 10,
+      gap: 3,
+      fontSize: 11,
       color: "#1b3b59",
       fontWeight: 600,
     },
 
     barBackground: {
-      height: 9,
+      height: 10,
       overflow: "hidden",
       borderRadius: 10,
       background: "#e9f0f6",
     },
 
-    barFill: (percentage) => ({
-      height: "100%",
-      width: `${percentage}%`,
-      borderRadius: 10,
-      background: "linear-gradient(90deg, #ff6900, #ff720f)",
-    }),
-
     barCount: {
-      fontSize: 9,
+      fontSize: 10,
       color: "#193b5d",
       fontWeight: 600,
     },
 
+    // IMPORTANT OVERLAP FIX:
+    // Write review occupies the entire summary card width.
     writeBox: {
+      gridColumn: "1 / -1",
+      width: "100%",
+      minWidth: 0,
       minHeight: 125,
-      padding: 13,
-      borderRadius: 9,
+      padding: "18px 20px",
+      borderRadius: 11,
       background: "linear-gradient(135deg, #f5f9fd, #edf5fb)",
       display: "flex",
       alignItems: "center",
-      gap: 11,
+      justifyContent: "flex-start",
+      gap: 16,
+      boxSizing: "border-box",
+      overflow: "hidden",
     },
 
     writeIcon: {
-      width: 49,
-      height: 49,
+      width: 55,
+      height: 55,
       flexShrink: 0,
       borderRadius: "50%",
       display: "flex",
@@ -400,18 +326,23 @@ const CustomerReview = () => {
       color: "#ff6900",
     },
 
+    writeContent: {
+      flex: 1,
+      minWidth: 0,
+    },
+
     writeTitle: {
       margin: 0,
-      fontSize: 12,
-      lineHeight: 1.35,
+      fontSize: 15,
+      lineHeight: 1.5,
       color: "#153654",
       fontWeight: 750,
     },
 
     writeDescription: {
-      margin: "4px 0 9px",
-      fontSize: 9,
-      lineHeight: 1.45,
+      margin: "5px 0 10px",
+      fontSize: 11,
+      lineHeight: 1.6,
       color: "#67819a",
     },
 
@@ -419,35 +350,42 @@ const CustomerReview = () => {
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
-      gap: 6,
-      height: 36,
-      padding: "0 15px",
+      gap: 7,
+      minHeight: 39,
+      padding: "0 17px",
       border: "none",
       borderRadius: 9,
       background: "#ff6900",
       color: "#ffffff",
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: 750,
       cursor: "pointer",
+      whiteSpace: "nowrap",
+      flexShrink: 0,
     },
 
+    // BREAKDOWN
     breakdownCard: {
-      padding: 14,
-      borderRadius: 11,
+      minWidth: 0,
+      width: "100%",
+      padding: 18,
+      borderRadius: 13,
       border: "1px solid #dfe9f2",
       background: "#ffffff",
+      boxSizing: "border-box",
     },
 
     cardHeader: {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      marginBottom: 12,
+      marginBottom: 17,
+      gap: 8,
     },
 
     cardTitle: {
       margin: 0,
-      fontSize: 15,
+      fontSize: 17,
       color: "#163654",
       fontWeight: 750,
     },
@@ -456,22 +394,23 @@ const CustomerReview = () => {
       border: "none",
       background: "transparent",
       color: "#1264b1",
-      fontSize: 9,
+      fontSize: 10,
       cursor: "pointer",
       fontWeight: 600,
     },
 
     breakdownRow: {
       display: "grid",
-      gridTemplateColumns: "36px minmax(0, 1fr) 25px",
+      gridTemplateColumns: "39px minmax(0, 1fr) 29px",
       alignItems: "center",
-      gap: 9,
-      marginBottom: 9,
+      gap: 10,
+      marginBottom: 12,
+      minWidth: 0,
     },
 
     breakdownIcon: {
-      width: 34,
-      height: 34,
+      width: 37,
+      height: 37,
       borderRadius: "50%",
       display: "flex",
       alignItems: "center",
@@ -481,58 +420,51 @@ const CustomerReview = () => {
     },
 
     breakdownName: {
-      marginBottom: 4,
-      fontSize: 9,
+      marginBottom: 6,
+      fontSize: 10,
       color: "#244762",
     },
 
     breakdownBarBackground: {
-      height: 7,
+      height: 8,
       borderRadius: 10,
       overflow: "hidden",
       background: "#eaf1f7",
     },
 
-    breakdownBar: (rating) => ({
-      height: "100%",
-      width: `${Number(rating) * 20}%`,
-      borderRadius: 10,
-      background: "#ff6900",
-    }),
-
     breakdownRating: {
-      fontSize: 9,
+      fontSize: 10,
       color: "#234563",
       fontWeight: 650,
       textAlign: "right",
     },
 
+    // REVIEWS SECTION
     contentLayout: {
       display: "grid",
-      gridTemplateColumns: isTablet
-        ? "1fr"
-        : "minmax(0, 1fr) 300px",
-      gap: 13,
-      marginTop: 13,
+      gridTemplateColumns: "minmax(0, 1fr) minmax(260px, 300px)",
+      gap: 16,
+      marginTop: 18,
       alignItems: "start",
+      minWidth: 0,
     },
 
     reviewsPanel: {
       minWidth: 0,
-      borderRadius: 11,
+      borderRadius: 13,
       border: "1px solid #dfe9f2",
       background: "#ffffff",
       overflow: "hidden",
     },
 
     tabsToolbar: {
-      minHeight: 58,
-      padding: "8px 11px",
+      minHeight: 65,
+      padding: "12px 14px",
       boxSizing: "border-box",
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      gap: 8,
+      gap: 12,
       flexWrap: "wrap",
       borderBottom: "1px solid #edf2f6",
     },
@@ -540,21 +472,21 @@ const CustomerReview = () => {
     tabs: {
       display: "flex",
       alignItems: "center",
-      gap: 5,
+      gap: 6,
       overflowX: "auto",
-      maxWidth: isMobile ? "100%" : "auto",
+      maxWidth: "100%",
     },
 
     tab: (active) => ({
       flexShrink: 0,
-      height: 34,
-      padding: "0 13px",
+      height: 36,
+      padding: "0 14px",
       border: "1px solid",
       borderColor: active ? "#ff6900" : "#dfe9f2",
-      borderRadius: 18,
+      borderRadius: 20,
       background: active ? "#ff6900" : "#ffffff",
       color: active ? "#ffffff" : "#3b5c78",
-      fontSize: 9,
+      fontSize: 10,
       fontWeight: active ? 700 : 550,
       cursor: "pointer",
     }),
@@ -562,21 +494,23 @@ const CustomerReview = () => {
     searchArea: {
       display: "flex",
       alignItems: "center",
-      gap: 6,
-      marginLeft: "auto",
+      gap: 8,
+      minWidth: 0,
     },
 
     searchBox: {
-      width: isMobile ? 145 : 185,
-      height: 35,
+      width: 185,
+      maxWidth: "100%",
+      height: 37,
       display: "flex",
       alignItems: "center",
       gap: 7,
-      padding: "0 9px",
+      padding: "0 10px",
       border: "1px solid #dce7f0",
       borderRadius: 8,
       background: "#ffffff",
       boxSizing: "border-box",
+      minWidth: 0,
     },
 
     input: {
@@ -585,47 +519,48 @@ const CustomerReview = () => {
       border: "none",
       outline: "none",
       background: "transparent",
-      fontSize: 9,
+      fontSize: 10,
       color: "#264965",
     },
 
     filterButton: {
-      height: 35,
+      height: 37,
       display: "flex",
       alignItems: "center",
-      gap: 5,
-      padding: "0 10px",
+      gap: 6,
+      padding: "0 11px",
       border: "1px solid #dce7f0",
       borderRadius: 8,
       background: "#ffffff",
       color: "#264965",
-      fontSize: 9,
+      fontSize: 10,
       fontWeight: 600,
       cursor: "pointer",
     },
 
     reviewList: {
-      padding: isMobile ? 9 : 11,
+      padding: 13,
       display: "flex",
       flexDirection: "column",
-      gap: 7,
+      gap: 11,
+      minWidth: 0,
     },
 
     reviewCard: {
       display: "grid",
-      gridTemplateColumns: isMobile
-        ? "1fr"
-        : "104px minmax(0, 1fr) 20px",
-      gap: 12,
-      padding: 11,
+      gridTemplateColumns: "105px minmax(0, 1fr) 20px",
+      gap: 13,
+      padding: 12,
       border: "1px solid #dce8f1",
-      borderRadius: 9,
+      borderRadius: 10,
       background: "#ffffff",
+      minWidth: 0,
+      boxSizing: "border-box",
     },
 
     reviewImage: {
-      width: isMobile ? "100%" : 104,
-      height: isMobile ? 155 : 104,
+      width: "100%",
+      height: 105,
       objectFit: "cover",
       borderRadius: 8,
       display: "block",
@@ -637,57 +572,51 @@ const CustomerReview = () => {
 
     reviewVendor: {
       margin: 0,
-      fontSize: 12,
+      fontSize: 13,
       color: "#103252",
       fontWeight: 750,
+      overflowWrap: "anywhere",
     },
 
     reviewService: {
-      margin: "2px 0 5px",
-      fontSize: 9,
+      margin: "4px 0 7px",
+      fontSize: 10,
       color: "#66809a",
     },
 
     reviewMeta: {
       display: "flex",
       alignItems: "center",
-      gap: 7,
+      gap: 8,
       flexWrap: "wrap",
     },
 
-    ratingMeta: {
-      display: "flex",
-      alignItems: "center",
-      gap: 1,
-      color: "#ffad00",
-    },
-
     reviewDate: {
-      paddingLeft: 7,
+      paddingLeft: 8,
       borderLeft: "1px solid #d8e3eb",
       color: "#66809a",
       fontSize: 9,
     },
 
     reviewText: {
-      margin: "7px 0",
+      margin: "9px 0",
       color: "#607a94",
-      fontSize: 9.5,
-      lineHeight: 1.45,
+      fontSize: 10,
+      lineHeight: 1.7,
     },
 
     reviewTags: {
       display: "flex",
       flexWrap: "wrap",
-      gap: 5,
+      gap: 6,
     },
 
     reviewTag: {
-      padding: "5px 7px",
+      padding: "5px 8px",
       borderRadius: 12,
       background: "#edf5fb",
       color: "#23609a",
-      fontSize: 8,
+      fontSize: 9,
       fontWeight: 550,
     },
 
@@ -704,25 +633,29 @@ const CustomerReview = () => {
       whiteSpace: "nowrap",
     },
 
+    // RECENT REVIEWS
     recentCard: {
-      padding: 13,
-      borderRadius: 11,
+      minWidth: 0,
+      padding: 15,
+      borderRadius: 12,
       border: "1px solid #dfe9f2",
       background: "#ffffff",
+      boxSizing: "border-box",
     },
 
     recentItem: {
       display: "grid",
-      gridTemplateColumns: "58px minmax(0, 1fr) 15px",
+      gridTemplateColumns: "53px minmax(0, 1fr) 15px",
       alignItems: "center",
-      gap: 8,
-      padding: "9px 0",
+      gap: 9,
+      padding: "11px 0",
       borderBottom: "1px solid #edf2f6",
+      minWidth: 0,
     },
 
     recentImage: {
-      width: 55,
-      height: 55,
+      width: 53,
+      height: 53,
       objectFit: "cover",
       borderRadius: "50%",
     },
@@ -732,11 +665,12 @@ const CustomerReview = () => {
       fontSize: 10,
       fontWeight: 750,
       color: "#123453",
+      overflowWrap: "anywhere",
     },
 
     recentService: {
-      margin: "3px 0",
-      fontSize: 8,
+      margin: "4px 0",
+      fontSize: 9,
       color: "#6c849b",
     },
 
@@ -744,43 +678,24 @@ const CustomerReview = () => {
       display: "flex",
       alignItems: "center",
       gap: 5,
-      fontSize: 8,
+      fontSize: 9,
       color: "#69829a",
-    },
-
-    miniStars: {
-      display: "flex",
-      alignItems: "center",
-      gap: 1,
-      color: "#ffad00",
-    },
-
-    recentArrow: {
-      color: "#7290a9",
+      flexWrap: "wrap",
     },
 
     recentWrite: {
-      marginTop: 11,
+      marginTop: 14,
       padding: 13,
       borderRadius: 10,
       background: "linear-gradient(135deg, #fff5ec, #fff0e4)",
       display: "flex",
       alignItems: "center",
-      gap: 10,
+      gap: 11,
+      minWidth: 0,
+      boxSizing: "border-box",
     },
 
-    recentWriteIcon: {
-      width: 55,
-      height: 55,
-      flexShrink: 0,
-      borderRadius: "50%",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      background: "#ffe6d1",
-      color: "#ff6900",
-    },
-
+    // MODAL
     modalOverlay: {
       position: "fixed",
       inset: 0,
@@ -789,16 +704,18 @@ const CustomerReview = () => {
       alignItems: "center",
       justifyContent: "center",
       padding: 16,
-      background: "rgba(5, 26, 45, .52)",
+      background: "rgba(5, 26, 45, .55)",
       backdropFilter: "blur(4px)",
     },
 
     modal: {
       width: "100%",
       maxWidth: 480,
-      padding: 20,
+      maxHeight: "90vh",
+      overflowY: "auto",
+      padding: 22,
       boxSizing: "border-box",
-      borderRadius: 14,
+      borderRadius: 15,
       background: "#ffffff",
       boxShadow: "0 25px 70px rgba(0,0,0,.22)",
     },
@@ -807,18 +724,18 @@ const CustomerReview = () => {
       display: "flex",
       alignItems: "center",
       justifyContent: "space-between",
-      marginBottom: 17,
+      marginBottom: 18,
     },
 
     modalTitle: {
       margin: 0,
-      fontSize: 19,
+      fontSize: 20,
       color: "#123453",
     },
 
     closeButton: {
-      width: 32,
-      height: 32,
+      width: 34,
+      height: 34,
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
@@ -832,248 +749,765 @@ const CustomerReview = () => {
     ratingSelector: {
       display: "flex",
       justifyContent: "center",
-      gap: 7,
-      margin: "15px 0",
+      gap: 8,
+      margin: "16px 0",
     },
-
-    ratingStarButton: (active) => ({
-      border: "none",
-      background: "transparent",
-      color: active ? "#ffad00" : "#c7d3dd",
-      cursor: "pointer",
-      padding: 3,
-    }),
 
     textarea: {
       width: "100%",
       minHeight: 120,
-      padding: 12,
+      padding: 13,
       boxSizing: "border-box",
       border: "1px solid #dbe6ef",
       borderRadius: 9,
       resize: "vertical",
       outline: "none",
       fontFamily: "inherit",
-      fontSize: 11,
+      fontSize: 12,
       color: "#274963",
     },
 
     modalActions: {
       display: "flex",
       justifyContent: "flex-end",
-      gap: 8,
-      marginTop: 12,
+      gap: 9,
+      marginTop: 14,
     },
 
     cancelButton: {
-      height: 38,
-      padding: "0 15px",
+      height: 39,
+      padding: "0 16px",
       border: "1px solid #dbe6ef",
       borderRadius: 8,
       background: "#ffffff",
       color: "#49677f",
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: 650,
       cursor: "pointer",
     },
   };
 
-  /* =========================================================
-     STAR COMPONENT
-  ========================================================= */
-
-  const Stars = ({ rating = 5, size = 13 }) => {
-    return (
-      <div style={styles.stars}>
-        {[1, 2, 3, 4, 5].map((number) => {
-          const full = rating >= number;
-
-          return (
-            <Star
-              key={number}
-              size={size}
-              style={{
-                ...styles.star,
-                color: full ? "#ffad00" : "#cdd8e1",
-                fill: full ? "#ffad00" : "#cdd8e1",
-              }}
-            />
-          );
-        })}
-      </div>
-    );
-  };
-
-  /* =========================================================
-     REVIEW CARD
-  ========================================================= */
-
-  const ReviewCard = ({ review }) => {
-    return (
-      <motion.article
-        layout
-        initial={{
-          opacity: 0,
-          y: 20,
-        }}
-        animate={{
-          opacity: 1,
-          y: 0,
-        }}
-        exit={{
-          opacity: 0,
-          y: -10,
-        }}
-        whileHover={{
-          y: -2,
-          boxShadow: "0 8px 24px rgba(16,49,77,.07)",
-        }}
-        transition={{
-          duration: 0.3,
-        }}
-        style={styles.reviewCard}
-      >
-        <img
-          src={review.image}
-          alt={review.vendor}
-          style={styles.reviewImage}
-          loading="lazy"
+  // Star component
+  const Stars = ({ rating = 5, size = 14 }) => (
+    <div style={styles.stars}>
+      {[1, 2, 3, 4, 5].map((number) => (
+        <Star
+          key={number}
+          size={size}
+          color={rating >= number ? "#ffad00" : "#cdd8e1"}
+          fill={rating >= number ? "#ffad00" : "#cdd8e1"}
         />
+      ))}
+    </div>
+  );
 
-        <div style={styles.reviewContent}>
-          <h3 style={styles.reviewVendor}>{review.vendor}</h3>
+  // Review card
+  const ReviewCard = ({ review }) => (
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -10 }}
+      whileHover={{
+        y: -2,
+        boxShadow: "0 8px 24px rgba(16,49,77,.07)",
+      }}
+      transition={{ duration: 0.3 }}
+      style={styles.reviewCard}
+    >
+      <img
+        src={review.image}
+        alt={review.vendor}
+        style={styles.reviewImage}
+        loading="lazy"
+      />
 
-          <p style={styles.reviewService}>{review.service}</p>
+      <div style={styles.reviewContent}>
+        <h3 style={styles.reviewVendor}>{review.vendor}</h3>
 
-          <div style={styles.reviewMeta}>
-            <div style={styles.ratingMeta}>
-              <Stars rating={review.rating} size={11} />
-            </div>
+        <p style={styles.reviewService}>{review.service}</p>
 
-            <span
-              style={{
-                color: "#244661",
-                fontSize: 9,
-                fontWeight: 650,
-              }}
-            >
-              {review.rating}
-            </span>
+        <div style={styles.reviewMeta}>
+          <Stars rating={review.rating} size={11} />
 
-            <span style={styles.reviewDate}>{review.date}</span>
-          </div>
+          <span style={{ color: "#244661", fontSize: 10, fontWeight: 650 }}>
+            {review.rating}
+          </span>
 
-          <p style={styles.reviewText}>{review.text}</p>
-
-          <div style={styles.reviewTags}>
-            {review.tags.map((tag) => (
-              <span key={tag} style={styles.reviewTag}>
-                {tag}
-              </span>
-            ))}
-          </div>
+          <span style={styles.reviewDate}>{review.date}</span>
         </div>
 
-        <div
+        <p style={styles.reviewText}>{review.text}</p>
+
+        <div style={styles.reviewTags}>
+          {review.tags.map((tag) => (
+            <span key={tag} style={styles.reviewTag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-end",
+          gap: 8,
+        }}
+      >
+        {review.verified && (
+          <span style={styles.verifiedBadge}>
+            <CheckCircle2 size={10} />
+            Verified
+          </span>
+        )}
+
+        <button
+          type="button"
+          aria-label={`More options for ${review.vendor}`}
           style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-end",
-            gap: 8,
+            border: "none",
+            background: "transparent",
+            color: "#1d496d",
+            cursor: "pointer",
           }}
         >
-          {review.verified && (
-            <span style={styles.verifiedBadge}>
-              <CheckCircle2 size={10} />
-              Verified Buyer
-            </span>
-          )}
+          <MoreVertical size={17} />
+        </button>
+      </div>
+    </motion.article>
+  );
 
-          <motion.button
-            type="button"
-            aria-label={`More options for ${review.vendor}`}
-            whileHover={{
-              scale: 1.1,
-            }}
-            whileTap={{
-              scale: 0.9,
-            }}
-            style={{
-              border: "none",
-              background: "transparent",
-              color: "#1d496d",
-              cursor: "pointer",
-            }}
-          >
-            <MoreVertical size={16} />
-          </motion.button>
-        </div>
-      </motion.article>
-    );
-  };
+  // Submit review
+  const handleSubmit = () => {
+    if (selectedRating === 0 || !reviewText.trim()) return;
 
-  /* =========================================================
-     WRITE REVIEW MODAL
-  ========================================================= */
-
-  const WriteReviewModal = () => {
-    const handleSubmit = () => {
-      if (selectedRating === 0 || !reviewText.trim()) {
-        return;
-      }
-
-      setReviewText("");
-      setSelectedRating(0);
-      setShowWriteReview(false);
+    const newReview = {
+      id: Date.now(),
+      vendor: "Your New Review",
+      service: "Customer Review",
+      rating: selectedRating,
+      date: new Date().toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      }),
+      image:
+        "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=500&q=90",
+      text: reviewText.trim(),
+      tags: ["New Review"],
+      verified: false,
     };
 
-    return (
+    setReviewsList((previous) => [newReview, ...previous]);
+    setReviewText("");
+    setSelectedRating(0);
+    setShowWriteReview(false);
+    setActiveTab("All Reviews");
+  };
+
+  return (
+    <>
+      <style>{`
+        * {
+          box-sizing: border-box;
+        }
+
+        .customer-review-page {
+          width: 100%;
+          min-width: 0;
+        }
+
+        .customer-review-page button {
+          font-family: inherit;
+        }
+
+        .customer-review-page button:focus-visible,
+        .customer-review-page input:focus-visible,
+        .customer-review-page textarea:focus-visible {
+          outline: 2px solid #ff6900;
+          outline-offset: 3px;
+        }
+
+        @media (max-width: 1100px) {
+          .review-top-layout {
+            grid-template-columns: minmax(0, 1fr) !important;
+          }
+
+          .review-content-layout {
+            grid-template-columns: minmax(0, 1fr) !important;
+          }
+        }
+
+        @media (max-width: 700px) {
+          .customer-review-page {
+            padding: 16px !important;
+          }
+
+          .review-summary-card {
+            grid-template-columns: minmax(0, 1fr) !important;
+          }
+
+          .review-summary-card .review-write-box {
+            grid-column: 1 !important;
+          }
+
+          .review-summary-card .review-score-box {
+            min-height: 135px !important;
+          }
+
+          .review-write-box {
+            padding: 15px !important;
+            gap: 12px !important;
+            align-items: flex-start !important;
+            flex-wrap: wrap;
+          }
+
+          .review-write-box .review-write-content {
+            flex: 1 1 180px !important;
+          }
+
+          .review-tabs-toolbar {
+            align-items: flex-start !important;
+            flex-direction: column !important;
+          }
+
+          .review-search-area {
+            width: 100%;
+          }
+
+          .review-search-area .review-search-box {
+            flex: 1;
+            width: auto !important;
+          }
+
+          .review-card-item {
+            grid-template-columns: minmax(0, 1fr) !important;
+          }
+
+          .review-card-item .review-card-image {
+            width: 100% !important;
+            height: 180px !important;
+          }
+
+          .review-card-item .review-card-actions {
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          *,
+          *::before,
+          *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
+
+      <motion.main
+        className="customer-review-page"
+        style={styles.page}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.45 }}
+      >
+        {/* HEADER */}
+        <motion.header
+          style={styles.header}
+          initial={{ opacity: 0, y: -15 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <h1 style={styles.title}>Vendor Reviews</h1>
+
+          <p style={styles.subtitle}>
+            Share your experience and help others find the best local artisans.
+          </p>
+        </motion.header>
+
+        {/* TOP SECTION */}
+        <div className="review-top-layout" style={styles.topLayout}>
+
+          {/* RATING SUMMARY */}
+          <motion.section
+            className="review-summary-card"
+            style={styles.summaryCard}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* SCORE */}
+            <div
+              className="review-score-box"
+              style={styles.scoreBox}
+            >
+              <h2 style={styles.score}>4.8</h2>
+
+              <div style={{ marginTop: 10 }}>
+                <Stars rating={4.8} size={23} />
+              </div>
+
+              <p style={styles.scoreText}>
+                Based on 124 reviews
+              </p>
+            </div>
+
+            {/* RATING BARS */}
+            <div style={styles.bars}>
+              {ratingBreakdown.map((item) => (
+                <div key={item.rating} style={styles.barRow}>
+                  <span style={styles.barLabel}>
+                    {item.rating}
+                    <Star
+                      size={11}
+                      fill="#ffad00"
+                      color="#ffad00"
+                    />
+                  </span>
+
+                  <div style={styles.barBackground}>
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${item.percentage}%` }}
+                      transition={{
+                        duration: 0.8,
+                        delay: item.rating * 0.08,
+                      }}
+                      style={{
+                        height: "100%",
+                        borderRadius: 10,
+                        background: "#ff6900",
+                      }}
+                    />
+                  </div>
+
+                  <span style={styles.barCount}>
+                    {item.count}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* FULL WIDTH WRITE REVIEW CARD */}
+            <div
+              className="review-write-box"
+              style={styles.writeBox}
+            >
+              <div style={styles.writeIcon}>
+                <Star size={27} fill="#ff6900" />
+              </div>
+
+              <div
+                className="review-write-content"
+                style={styles.writeContent}
+              >
+                <h3 style={styles.writeTitle}>
+                  Your feedback helps small businesses grow!
+                </h3>
+
+                <p style={styles.writeDescription}>
+                  Take a moment to share your experience and help
+                  other customers find trusted local artisans.
+                </p>
+              </div>
+
+              <motion.button
+                type="button"
+                style={styles.orangeButton}
+                onClick={() => setShowWriteReview(true)}
+                whileHover={{
+                  scale: 1.04,
+                  boxShadow: "0 8px 20px rgba(255,105,0,.22)",
+                }}
+                whileTap={{ scale: 0.96 }}
+              >
+                Write a Review
+                <ArrowRight size={14} />
+              </motion.button>
+            </div>
+          </motion.section>
+
+          {/* REVIEW BREAKDOWN */}
+          <motion.section
+            style={styles.breakdownCard}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div style={styles.cardHeader}>
+              <h2 style={styles.cardTitle}>
+                Review Breakdown
+              </h2>
+
+              <button
+                type="button"
+                style={styles.viewAll}
+                onClick={() => {
+                  setActiveTab("All Reviews");
+                  setFilterRating("All Ratings");
+                  setSearch("");
+                }}
+              >
+                View All
+              </button>
+            </div>
+
+            {breakdown.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={item.title}
+                  style={styles.breakdownRow}
+                >
+                  <div style={styles.breakdownIcon}>
+                    <Icon size={18} />
+                  </div>
+
+                  <div style={{ minWidth: 0 }}>
+                    <div style={styles.breakdownName}>
+                      {item.title}
+                    </div>
+
+                    <div style={styles.breakdownBarBackground}>
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{
+                          width: `${Number(item.rating) * 20}%`,
+                        }}
+                        transition={{ duration: 0.8 }}
+                        style={{
+                          height: "100%",
+                          borderRadius: 10,
+                          background: "#ff6900",
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <span style={styles.breakdownRating}>
+                    {item.rating}
+                  </span>
+                </div>
+              );
+            })}
+          </motion.section>
+        </div>
+
+        {/* REVIEWS AND RECENT REVIEWS */}
+        <div
+          className="review-content-layout"
+          style={styles.contentLayout}
+        >
+          {/* REVIEWS PANEL */}
+          <section style={styles.reviewsPanel}>
+
+            {/* TOOLBAR */}
+            <div
+              className="review-tabs-toolbar"
+              style={styles.tabsToolbar}
+            >
+              <div style={styles.tabs}>
+                {[
+                  "All Reviews",
+                  "My Reviews",
+                  "Pending",
+                ].map((tab) => {
+                  const active = activeTab === tab;
+
+                  return (
+                    <motion.button
+                      type="button"
+                      key={tab}
+                      style={styles.tab(active)}
+                      onClick={() => setActiveTab(tab)}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      {tab}
+                      {tab === "All Reviews" && " (124)"}
+                      {tab === "My Reviews" && " (6)"}
+                      {tab === "Pending" && " (2)"}
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              <div
+                className="review-search-area"
+                style={styles.searchArea}
+              >
+                <div
+                  className="review-search-box"
+                  style={styles.searchBox}
+                >
+                  <Search size={15} color="#6d879e" />
+
+                  <input
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    placeholder="Search vendors..."
+                    style={styles.input}
+                  />
+                </div>
+
+                <motion.button
+                  type="button"
+                  style={styles.filterButton}
+                  onClick={() => setShowFilter((previous) => !previous)}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <SlidersHorizontal size={14} />
+                  Filter
+                </motion.button>
+              </div>
+            </div>
+
+            {/* FILTER */}
+            <AnimatePresence>
+              {showFilter && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  style={{
+                    overflow: "hidden",
+                    borderBottom: "1px solid #edf2f6",
+                  }}
+                >
+                  <div
+                    style={{
+                      padding: "12px 14px",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 8,
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {[
+                      "All Ratings",
+                      "5 and above",
+                      "4 and above",
+                      "3 and above",
+                    ].map((filter) => (
+                      <button
+                        type="button"
+                        key={filter}
+                        onClick={() => setFilterRating(filter)}
+                        style={{
+                          padding: "8px 12px",
+                          border: "1px solid",
+                          borderColor:
+                            filterRating === filter
+                              ? "#ff6900"
+                              : "#dce7f0",
+                          borderRadius: 18,
+                          background:
+                            filterRating === filter
+                              ? "#fff1e8"
+                              : "#ffffff",
+                          color:
+                            filterRating === filter
+                              ? "#ff6900"
+                              : "#49677f",
+                          fontSize: 10,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {filter}
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* REVIEW LIST */}
+            <motion.div style={styles.reviewList} layout>
+              <AnimatePresence mode="popLayout">
+                {filteredReviews.length > 0 ? (
+                  filteredReviews.map((review) => (
+                    <div
+                      className="review-card-item"
+                      key={review.id}
+                    >
+                      <ReviewCard review={review} />
+                    </div>
+                  ))
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    style={{
+                      padding: 45,
+                      textAlign: "center",
+                    }}
+                  >
+                    <MessageSquare
+                      size={40}
+                      color="#afc0cf"
+                    />
+
+                    <h3
+                      style={{
+                        margin: "10px 0 4px",
+                        fontSize: 16,
+                        color: "#294963",
+                      }}
+                    >
+                      No reviews found
+                    </h3>
+
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: 11,
+                        color: "#758da3",
+                      }}
+                    >
+                      Try another search or filter.
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </section>
+
+          {/* RECENT REVIEWS */}
+          <section style={styles.recentCard}>
+            <div style={styles.cardHeader}>
+              <h2 style={styles.cardTitle}>
+                Recent Reviews
+              </h2>
+            </div>
+
+            {reviewsList.slice(0, 4).map((review) => (
+              <motion.div
+                key={review.id}
+                style={styles.recentItem}
+                whileHover={{ x: 3 }}
+              >
+                <img
+                  src={review.image}
+                  alt={review.vendor}
+                  style={styles.recentImage}
+                  loading="lazy"
+                />
+
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={styles.recentVendor}>
+                    {review.vendor}
+                  </h3>
+
+                  <p style={styles.recentService}>
+                    {review.service}
+                  </p>
+
+                  <div style={styles.recentMeta}>
+                    <Star
+                      size={11}
+                      fill="#ffad00"
+                      color="#ffad00"
+                    />
+
+                    <strong style={{ color: "#284964" }}>
+                      {review.rating}
+                    </strong>
+
+                    <span>•</span>
+                    <span>{review.date}</span>
+                  </div>
+                </div>
+
+                <ChevronRight
+                  size={16}
+                  color="#7290a9"
+                />
+              </motion.div>
+            ))}
+
+            {/* WRITE REVIEW CARD */}
+            <div style={styles.recentWrite}>
+              <div style={styles.writeIcon}>
+                <MessageSquare size={23} />
+              </div>
+
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    padding: "5px 8px",
+                    marginBottom: 7,
+                    borderRadius: 10,
+                    background: "#ffe5d3",
+                    color: "#ff6900",
+                    fontSize: 9,
+                    fontWeight: 700,
+                  }}
+                >
+                  <Sparkles size={11} />
+                  Loved your experience?
+                </div>
+
+                <p
+                  style={{
+                    margin: "0 0 10px",
+                    fontSize: 10,
+                    lineHeight: 1.6,
+                    color: "#536d84",
+                  }}
+                >
+                  Leave a review and help others make the right choice.
+                </p>
+
+                <motion.button
+                  type="button"
+                  style={styles.orangeButton}
+                  onClick={() => setShowWriteReview(true)}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.96 }}
+                >
+                  Write a Review
+                  <ArrowRight size={13} />
+                </motion.button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </motion.main>
+
+      {/* WRITE REVIEW MODAL */}
       <AnimatePresence>
         {showWriteReview && (
           <motion.div
             style={styles.modalOverlay}
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={() => setShowWriteReview(false)}
           >
             <motion.div
               style={styles.modal}
-              initial={{
-                opacity: 0,
-                scale: 0.92,
-                y: 20,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0.92,
-                y: 20,
-              }}
-              transition={{
-                type: "spring",
-                damping: 22,
-              }}
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 20 }}
+              transition={{ type: "spring", damping: 22 }}
               onClick={(event) => event.stopPropagation()}
             >
               <div style={styles.modalHeader}>
                 <div>
-                  <h2 style={styles.modalTitle}>Write a Review</h2>
+                  <h2 style={styles.modalTitle}>
+                    Write a Review
+                  </h2>
 
                   <p
                     style={{
-                      margin: "4px 0 0",
-                      fontSize: 10,
+                      margin: "5px 0 0",
+                      fontSize: 11,
                       color: "#71889e",
                     }}
                   >
@@ -1087,7 +1521,7 @@ const CustomerReview = () => {
                   style={styles.closeButton}
                   onClick={() => setShowWriteReview(false)}
                 >
-                  <X size={17} />
+                  <X size={18} />
                 </button>
               </div>
 
@@ -1095,7 +1529,7 @@ const CustomerReview = () => {
                 <p
                   style={{
                     margin: 0,
-                    fontSize: 11,
+                    fontSize: 12,
                     color: "#48657d",
                     fontWeight: 600,
                   }}
@@ -1108,22 +1542,23 @@ const CustomerReview = () => {
                     <motion.button
                       type="button"
                       key={number}
-                      aria-label={`Rate ${number} star${
-                        number > 1 ? "s" : ""
-                      }`}
-                      style={styles.ratingStarButton(
-                        selectedRating >= number
-                      )}
+                      aria-label={`Rate ${number} stars`}
+                      style={{
+                        border: "none",
+                        background: "transparent",
+                        color:
+                          selectedRating >= number
+                            ? "#ffad00"
+                            : "#c7d3dd",
+                        cursor: "pointer",
+                        padding: 3,
+                      }}
                       onClick={() => setSelectedRating(number)}
-                      whileHover={{
-                        scale: 1.15,
-                      }}
-                      whileTap={{
-                        scale: 0.9,
-                      }}
+                      whileHover={{ scale: 1.15 }}
+                      whileTap={{ scale: 0.9 }}
                     >
                       <Star
-                        size={27}
+                        size={29}
                         fill={
                           selectedRating >= number
                             ? "#ffad00"
@@ -1147,7 +1582,7 @@ const CustomerReview = () => {
                   style={{
                     margin: "7px 0 0",
                     color: "#d95d00",
-                    fontSize: 9,
+                    fontSize: 10,
                   }}
                 >
                   Please select a rating.
@@ -1179,574 +1614,17 @@ const CustomerReview = () => {
                   disabled={
                     selectedRating === 0 || !reviewText.trim()
                   }
-                  whileHover={
-                    selectedRating > 0 && reviewText.trim()
-                      ? {
-                          boxShadow:
-                            "0 7px 18px rgba(255,105,0,.25)",
-                        }
-                      : {}
-                  }
-                  whileTap={
-                    selectedRating > 0 && reviewText.trim()
-                      ? {
-                          scale: 0.96,
-                        }
-                      : {}
-                  }
+                  whileTap={{ scale: 0.96 }}
                   onClick={handleSubmit}
                 >
                   Submit Review
-                  <ArrowRight size={13} />
+                  <ArrowRight size={14} />
                 </motion.button>
               </div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
-    );
-  };
-
-  /* =========================================================
-     MAIN UI
-  ========================================================= */
-
-  return (
-    <>
-      <motion.main
-        style={styles.page}
-        initial={{
-          opacity: 0,
-        }}
-        animate={{
-          opacity: 1,
-        }}
-        transition={{
-          duration: 0.45,
-        }}
-      >
-        {/* HEADER */}
-
-        <motion.header
-          style={styles.header}
-          initial={{
-            opacity: 0,
-            y: -15,
-          }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
-        >
-          <h1 style={styles.title}>Vendor Reviews</h1>
-
-          <p style={styles.subtitle}>
-            Share your experience and help others find the best local
-            artisans.
-          </p>
-        </motion.header>
-
-        {/* =====================================================
-            TOP SECTION
-        ===================================================== */}
-
-        <div style={styles.topLayout}>
-          {/* SUMMARY */}
-
-          <motion.section
-            style={styles.summaryCard}
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-          >
-            {/* SCORE */}
-
-            <div style={styles.scoreBox}>
-              <h2 style={styles.score}>4.8</h2>
-
-              <div style={{ marginTop: 8 }}>
-                <Stars rating={4.8} size={22} />
-              </div>
-
-              <p style={styles.scoreText}>Based on 124 reviews</p>
-            </div>
-
-            {/* RATING BARS */}
-
-            <div style={styles.bars}>
-              {ratingBreakdown.map((item) => (
-                <div key={item.rating} style={styles.barRow}>
-                  <span style={styles.barLabel}>
-                    {item.rating}
-
-                    <Star
-                      size={10}
-                      fill="#ffad00"
-                      color="#ffad00"
-                    />
-                  </span>
-
-                  <div style={styles.barBackground}>
-                    <motion.div
-                      style={styles.barFill(item.percentage)}
-                      initial={{
-                        width: 0,
-                      }}
-                      animate={{
-                        width: `${item.percentage}%`,
-                      }}
-                      transition={{
-                        duration: 0.7,
-                        delay: item.rating * 0.08,
-                      }}
-                    />
-                  </div>
-
-                  <span style={styles.barCount}>{item.count}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* WRITE REVIEW */}
-
-            <div style={styles.writeBox}>
-              <div style={styles.writeIcon}>
-                <Star size={25} fill="#ff6900" />
-              </div>
-
-              <div>
-                <h3 style={styles.writeTitle}>
-                  Your feedback helps
-                  <br />
-                  small businesses grow!
-                </h3>
-
-                <p style={styles.writeDescription}>
-                  Take a moment to share your experience.
-                </p>
-
-                <motion.button
-                  type="button"
-                  style={styles.orangeButton}
-                  onClick={() => setShowWriteReview(true)}
-                  whileHover={{
-                    scale: 1.03,
-                    boxShadow:
-                      "0 8px 20px rgba(255,105,0,.22)",
-                  }}
-                  whileTap={{
-                    scale: 0.97,
-                  }}
-                >
-                  Write a Review
-                  <ArrowRight size={12} />
-                </motion.button>
-              </div>
-            </div>
-          </motion.section>
-
-          {/* REVIEW BREAKDOWN */}
-
-          <motion.section
-            style={styles.breakdownCard}
-            initial={{
-              opacity: 0,
-              x: 20,
-            }}
-            animate={{
-              opacity: 1,
-              x: 0,
-            }}
-          >
-            <div style={styles.cardHeader}>
-              <h2 style={styles.cardTitle}>Review Breakdown</h2>
-
-              <button
-                type="button"
-                style={styles.viewAll}
-                onClick={() => {
-                  setActiveTab("All Reviews");
-                  setFilterRating("All Ratings");
-                  setSearch("");
-                }}
-              >
-                View All
-              </button>
-            </div>
-
-            {breakdown.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <div
-                  key={item.title}
-                  style={styles.breakdownRow}
-                >
-                  <div style={styles.breakdownIcon}>
-                    <Icon size={16} />
-                  </div>
-
-                  <div>
-                    <div style={styles.breakdownName}>
-                      {item.title}
-                    </div>
-
-                    <div
-                      style={styles.breakdownBarBackground}
-                    >
-                      <motion.div
-                        style={styles.breakdownBar(item.rating)}
-                        initial={{
-                          width: 0,
-                        }}
-                        animate={{
-                          width: `${
-                            Number(item.rating) * 20
-                          }%`,
-                        }}
-                        transition={{
-                          duration: 0.8,
-                        }}
-                      />
-                    </div>
-                  </div>
-
-                  <span style={styles.breakdownRating}>
-                    {item.rating}
-                  </span>
-                </div>
-              );
-            })}
-          </motion.section>
-        </div>
-
-        {/* =====================================================
-            REVIEWS + RECENT REVIEWS
-        ===================================================== */}
-
-        <div style={styles.contentLayout}>
-          {/* REVIEWS */}
-
-          <section style={styles.reviewsPanel}>
-            {/* TOOLBAR */}
-
-            <div style={styles.tabsToolbar}>
-              <div style={styles.tabs}>
-                {[
-                  "All Reviews",
-                  "My Reviews",
-                  "Pending",
-                ].map((tab) => {
-                  const active = activeTab === tab;
-
-                  return (
-                    <motion.button
-                      type="button"
-                      key={tab}
-                      style={styles.tab(active)}
-                      onClick={() => setActiveTab(tab)}
-                      whileTap={{
-                        scale: 0.95,
-                      }}
-                    >
-                      {tab}
-
-                      {tab === "All Reviews" && " (124)"}
-                      {tab === "My Reviews" && " (6)"}
-                      {tab === "Pending" && " (2)"}
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              <div style={styles.searchArea}>
-                <div style={styles.searchBox}>
-                  <Search
-                    size={14}
-                    color="#6d879e"
-                  />
-
-                  <input
-                    value={search}
-                    onChange={(event) =>
-                      setSearch(event.target.value)
-                    }
-                    placeholder="Search vendors..."
-                    style={styles.input}
-                  />
-                </div>
-
-                <motion.button
-                  type="button"
-                  style={styles.filterButton}
-                  onClick={() =>
-                    setShowFilter((previous) => !previous)
-                  }
-                  whileTap={{
-                    scale: 0.95,
-                  }}
-                >
-                  <SlidersHorizontal size={13} />
-
-                  {!isMobile && "Filter"}
-                </motion.button>
-              </div>
-            </div>
-
-            {/* FILTER */}
-
-            <AnimatePresence>
-              {showFilter && (
-                <motion.div
-                  initial={{
-                    height: 0,
-                    opacity: 0,
-                  }}
-                  animate={{
-                    height: "auto",
-                    opacity: 1,
-                  }}
-                  exit={{
-                    height: 0,
-                    opacity: 0,
-                  }}
-                  style={{
-                    overflow: "hidden",
-                    borderBottom: "1px solid #edf2f6",
-                  }}
-                >
-                  <div
-                    style={{
-                      padding: "10px 12px",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 7,
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    {[
-                      "All Ratings",
-                      "5 and above",
-                      "4 and above",
-                      "3 and above",
-                    ].map((filter) => (
-                      <button
-                        type="button"
-                        key={filter}
-                        onClick={() =>
-                          setFilterRating(filter)
-                        }
-                        style={{
-                          padding: "7px 10px",
-                          border: "1px solid",
-                          borderColor:
-                            filterRating === filter
-                              ? "#ff6900"
-                              : "#dce7f0",
-                          borderRadius: 16,
-                          background:
-                            filterRating === filter
-                              ? "#fff1e8"
-                              : "#ffffff",
-                          color:
-                            filterRating === filter
-                              ? "#ff6900"
-                              : "#49677f",
-                          fontSize: 8,
-                          cursor: "pointer",
-                        }}
-                      >
-                        {filter}
-                      </button>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* REVIEW LIST */}
-
-            <motion.div style={styles.reviewList} layout>
-              <AnimatePresence mode="popLayout">
-                {filteredReviews.length > 0 ? (
-                  filteredReviews.map((review) => (
-                    <ReviewCard
-                      key={review.id}
-                      review={review}
-                    />
-                  ))
-                ) : (
-                  <motion.div
-                    initial={{
-                      opacity: 0,
-                    }}
-                    animate={{
-                      opacity: 1,
-                    }}
-                    style={{
-                      padding: 45,
-                      textAlign: "center",
-                    }}
-                  >
-                    <MessageSquare
-                      size={40}
-                      color="#afc0cf"
-                    />
-
-                    <h3
-                      style={{
-                        margin: "10px 0 4px",
-                        fontSize: 15,
-                        color: "#294963",
-                      }}
-                    >
-                      No reviews found
-                    </h3>
-
-                    <p
-                      style={{
-                        margin: 0,
-                        fontSize: 10,
-                        color: "#758da3",
-                      }}
-                    >
-                      Try another search or filter.
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          </section>
-
-          {/* RECENT REVIEWS */}
-
-          <section style={styles.recentCard}>
-            <div style={styles.cardHeader}>
-              <h2 style={styles.cardTitle}>
-                Recent Reviews
-              </h2>
-            </div>
-
-            {reviews.slice(0, 4).map((review) => (
-              <motion.div
-                key={review.id}
-                style={styles.recentItem}
-                whileHover={{
-                  x: 3,
-                }}
-              >
-                <img
-                  src={review.image}
-                  alt={review.vendor}
-                  style={styles.recentImage}
-                  loading="lazy"
-                />
-
-                <div style={{ minWidth: 0 }}>
-                  <h3 style={styles.recentVendor}>
-                    {review.vendor}
-                  </h3>
-
-                  <p style={styles.recentService}>
-                    {review.service}
-                  </p>
-
-                  <div style={styles.recentMeta}>
-                    <div style={styles.miniStars}>
-                      <Star
-                        size={10}
-                        fill="#ffad00"
-                        color="#ffad00"
-                      />
-
-                      <strong
-                        style={{
-                          color: "#284964",
-                        }}
-                      >
-                        {review.rating}
-                      </strong>
-                    </div>
-
-                    <span>•</span>
-
-                    <span>{review.date}</span>
-                  </div>
-                </div>
-
-                <ChevronRight
-                  size={16}
-                  style={styles.recentArrow}
-                />
-              </motion.div>
-            ))}
-
-            {/* WRITE REVIEW CARD */}
-
-            <div style={styles.recentWrite}>
-              <div style={styles.recentWriteIcon}>
-                <MessageSquare size={27} />
-              </div>
-
-              <div>
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 4,
-                    padding: "4px 7px",
-                    marginBottom: 5,
-                    borderRadius: 10,
-                    background: "#ffe5d3",
-                    color: "#ff6900",
-                    fontSize: 8,
-                    fontWeight: 700,
-                  }}
-                >
-                  <Sparkles size={9} />
-                  Loved your experience?
-                </div>
-
-                <p
-                  style={{
-                    margin: "0 0 9px",
-                    fontSize: 9,
-                    lineHeight: 1.45,
-                    color: "#536d84",
-                  }}
-                >
-                  Leave a review and help others make the right
-                  choice.
-                </p>
-
-                <motion.button
-                  type="button"
-                  style={styles.orangeButton}
-                  onClick={() => setShowWriteReview(true)}
-                  whileHover={{
-                    scale: 1.03,
-                  }}
-                  whileTap={{
-                    scale: 0.96,
-                  }}
-                >
-                  Write a Review
-                  <ArrowRight size={12} />
-                </motion.button>
-              </div>
-            </div>
-          </section>
-        </div>
-      </motion.main>
-
-      {/* WRITE REVIEW MODAL */}
-
-      <WriteReviewModal />
     </>
   );
 };

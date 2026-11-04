@@ -23,8 +23,11 @@ import {
   ArrowRight,
   Crown,
   CreditCard,
-  Bell,
 } from "lucide-react";
+
+// --------------------------------------------------
+// DASHBOARD DATA
+// --------------------------------------------------
 
 const bookings = [
   {
@@ -161,9 +164,17 @@ const stats = [
   },
 ];
 
+// --------------------------------------------------
+// ANIMATION VARIANTS
+// --------------------------------------------------
+
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" },
+  },
 };
 
 const stagger = {
@@ -173,6 +184,10 @@ const stagger = {
     transition: { staggerChildren: 0.08 },
   },
 };
+
+// --------------------------------------------------
+// SECTION HEADING
+// --------------------------------------------------
 
 function SectionHeading({ title, link = "/vendor/bookings" }) {
   const navigate = useNavigate();
@@ -184,13 +199,17 @@ function SectionHeading({ title, link = "/vendor/bookings" }) {
       <button
         type="button"
         onClick={() => navigate(link)}
-        className="shrink-0 text-xs font-semibold text-blue-600 hover:text-orange-500"
+        className="shrink-0 text-xs font-semibold text-blue-600 transition hover:text-orange-500"
       >
         View All
       </button>
     </div>
   );
 }
+
+// --------------------------------------------------
+// STAT CARD
+// --------------------------------------------------
 
 function StatCard({ item }) {
   const Icon = item.icon;
@@ -202,7 +221,9 @@ function StatCard({ item }) {
       className="rounded-2xl border border-blue-50 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="mb-3 flex items-center gap-3">
-        <span className={`flex h-11 w-11 items-center justify-center rounded-full ${item.color}`}>
+        <span
+          className={`flex h-11 w-11 items-center justify-center rounded-full ${item.color}`}
+        >
           <Icon size={22} />
         </span>
 
@@ -224,6 +245,10 @@ function StatCard({ item }) {
   );
 }
 
+// --------------------------------------------------
+// RECENT BOOKINGS
+// --------------------------------------------------
+
 function RecentBookings() {
   const navigate = useNavigate();
 
@@ -243,8 +268,8 @@ function RecentBookings() {
             <img
               src={booking.image}
               alt={booking.name}
-              className="h-16 w-16 shrink-0 rounded-xl object-cover"
               loading="lazy"
+              className="h-16 w-16 shrink-0 rounded-xl object-cover"
             />
 
             <div className="min-w-0 flex-1">
@@ -282,8 +307,10 @@ function RecentBookings() {
 
               <button
                 type="button"
-                onClick={() => navigate(`/vendor/bookings/${booking.id}`)}
-                className="rounded-lg border border-blue-100 px-3 py-2 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                onClick={() =>
+                  navigate(`/vendor/bookings/${booking.id}`)
+                }
+                className="rounded-lg border border-blue-100 px-3 py-2 text-xs font-medium text-blue-600 transition hover:bg-blue-50"
               >
                 View Details
               </button>
@@ -294,6 +321,10 @@ function RecentBookings() {
     </motion.section>
   );
 }
+
+// --------------------------------------------------
+// POPULAR CATEGORIES
+// --------------------------------------------------
 
 function PopularCategories() {
   const navigate = useNavigate();
@@ -320,7 +351,9 @@ function PopularCategories() {
               transition={{ delay: index * 0.04 }}
               className="flex flex-col items-center gap-2 text-center"
             >
-              <span className={`flex h-12 w-12 items-center justify-center rounded-full ${category.color}`}>
+              <span
+                className={`flex h-12 w-12 items-center justify-center rounded-full ${category.color}`}
+              >
                 <Icon size={23} />
               </span>
 
@@ -335,21 +368,33 @@ function PopularCategories() {
   );
 }
 
+// --------------------------------------------------
+// RECENT ACTIVITY
+// --------------------------------------------------
+
 function RecentActivity() {
   return (
     <motion.section
       variants={fadeUp}
       className="rounded-2xl border border-blue-50 bg-white p-4 shadow-sm sm:p-5"
     >
-      <SectionHeading title="Recent Activity" link="/vendor/notifications" />
+      <SectionHeading
+        title="Recent Activity"
+        link="/vendor/notifications"
+      />
 
       <div className="divide-y divide-slate-100">
         {activities.map((activity) => {
           const Icon = activity.icon;
 
           return (
-            <div key={activity.title} className="flex gap-3 py-4 first:pt-0 last:pb-0">
-              <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${activity.color}`}>
+            <div
+              key={activity.title}
+              className="flex gap-3 py-4 first:pt-0 last:pb-0"
+            >
+              <span
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${activity.color}`}
+              >
                 <Icon size={20} />
               </span>
 
@@ -375,6 +420,10 @@ function RecentActivity() {
     </motion.section>
   );
 }
+
+// --------------------------------------------------
+// RECENT VENDORS
+// --------------------------------------------------
 
 function RecentVendors() {
   const navigate = useNavigate();
@@ -406,7 +455,11 @@ function RecentVendors() {
               </p>
 
               <div className="mt-2 flex items-center gap-1 text-xs text-slate-600">
-                <Star size={13} fill="#f59e0b" className="text-amber-500" />
+                <Star
+                  size={13}
+                  fill="#f59e0b"
+                  className="text-amber-500"
+                />
                 {vendor.rating} ({vendor.reviews})
               </div>
 
@@ -418,7 +471,7 @@ function RecentVendors() {
               <button
                 type="button"
                 onClick={() => navigate("/vendor/messages")}
-                className="mt-2 flex items-center gap-1 rounded-lg border border-blue-100 px-3 py-1.5 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                className="mt-2 flex items-center gap-1 rounded-lg border border-blue-100 px-3 py-1.5 text-xs font-medium text-blue-600 transition hover:bg-blue-50"
               >
                 <MessageSquare size={12} />
                 Message
@@ -430,6 +483,10 @@ function RecentVendors() {
     </motion.section>
   );
 }
+
+// --------------------------------------------------
+// ACTIVITY OVERVIEW
+// --------------------------------------------------
 
 function ActivityOverview() {
   const bars = [25, 45, 42, 55, 47, 62, 85];
@@ -456,7 +513,6 @@ function ActivityOverview() {
       </div>
 
       <div className="grid gap-7 lg:grid-cols-2">
-        {/* Booking chart */}
         <div>
           <h3 className="mb-4 text-sm font-semibold text-[#092a61]">
             Bookings
@@ -471,7 +527,10 @@ function ActivityOverview() {
                 <motion.div
                   initial={{ height: 0 }}
                   animate={{ height: `${height}%` }}
-                  transition={{ duration: 0.7, delay: index * 0.07 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: index * 0.07,
+                  }}
                   className="w-full rounded-t-md bg-gradient-to-t from-orange-500 to-orange-300"
                 />
               </div>
@@ -479,13 +538,14 @@ function ActivityOverview() {
           </div>
 
           <div className="mt-2 flex justify-between text-[10px] text-slate-400">
-            {["May 22", "23", "24", "25", "26", "27", "28"].map((day) => (
-              <span key={day}>{day}</span>
-            ))}
+            {["May 22", "23", "24", "25", "26", "27", "28"].map(
+              (day) => (
+                <span key={day}>{day}</span>
+              )
+            )}
           </div>
         </div>
 
-        {/* Category chart */}
         <div>
           <h3 className="mb-4 text-sm font-semibold text-[#092a61]">
             Service Categories
@@ -515,7 +575,10 @@ function ActivityOverview() {
                 ["Decorations", "12%", "bg-purple-500"],
                 ["Others", "8%", "bg-blue-200"],
               ].map(([name, value, color]) => (
-                <div key={name} className="flex items-center gap-2 text-xs">
+                <div
+                  key={name}
+                  className="flex items-center gap-2 text-xs"
+                >
                   <span className={`h-2.5 w-2.5 rounded-full ${color}`} />
                   <span className="flex-1 text-slate-500">{name}</span>
                   <strong className="text-emerald-500">{value}</strong>
@@ -528,6 +591,10 @@ function ActivityOverview() {
     </motion.section>
   );
 }
+
+// --------------------------------------------------
+// SUPPORT BANNER
+// --------------------------------------------------
 
 function SupportBanner() {
   const navigate = useNavigate();
@@ -563,6 +630,10 @@ function SupportBanner() {
   );
 }
 
+// --------------------------------------------------
+// MAIN VENDOR DASHBOARD
+// --------------------------------------------------
+
 export default function VendorDashboard() {
   return (
     <motion.div
@@ -592,12 +663,12 @@ export default function VendorDashboard() {
           </div>
         </div>
 
-        <div className="absolute inset-y-0 right-0 hidden w-[35%] bg-cover bg-center opacity-90 md:block"
+        <div
+          className="absolute inset-y-0 right-0 hidden w-[35%] bg-cover bg-center opacity-90 md:block"
           style={{
             backgroundImage:
               "url('https://images.unsplash.com/photo-1590736969955-71cc94901144?w=900&q=85')",
-            maskImage:
-              "linear-gradient(to right, transparent, black 35%)",
+            maskImage: "linear-gradient(to right, transparent, black 35%)",
           }}
         />
       </motion.section>
