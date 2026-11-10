@@ -41,6 +41,20 @@ import VendorAnalysis from "./Components/VendorAnalysis";
 import VendorSetting from "./Components/VendorSetting";
 import VendorLogout from "./Components/VendorLogout";
 
+// Admin dashboard components
+import AdminLayout from "./Components/AdminLayout";
+import AdminDashboard from "./Components/AdminDashboard";
+import AdminCustomer from "./Components/AdminCustomer";
+import AdminVendor from "./Components/AdminVendor";
+import AdminBooking from "./Components/AdminBooking";
+import AdminLogout from "./Components/AdminLogout";
+import AdminPayment from "./Components/AdminPayment";
+import AdminCategories from "./Components/AdminCategories";
+import AdminDispute from "./Components/AdminDispute";
+import AdminReport from "./Components/AdminReport";
+import AdminAnalytics from "./Components/AdminAnalytics";
+import AdminSettings from "./Components/AdminSettings";
+
 function App() {
   return (
     <BrowserRouter>
@@ -166,6 +180,20 @@ function App() {
 
         </Route>
 
+        {/* ADMIN PORTAL */}
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/customers" element={<AdminCustomer />} />
+          <Route path="/admin/vendors" element={<AdminVendor />} />
+          <Route path="/admin/bookings" element={<AdminBooking />} />
+          <Route path="/admin/payments" element={<AdminPayment />} />
+          <Route path="/admin/categories" element={<AdminCategories />} />
+          <Route path="/admin/disputes" element={<AdminDispute />} />
+          <Route path="/admin/logout" element={<AdminLogout />} />
+          <Route path="/admin/reports" element={<AdminReport />} />
+          <Route path="/admin/analytics" element={<AdminAnalytics />} />
+          <Route path="/admin/settings" element={<AdminSettings />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );

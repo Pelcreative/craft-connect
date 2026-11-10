@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   UserRound,
@@ -9,7 +9,6 @@ import {
   ShieldCheck,
   Camera,
   Pencil,
-  Check,
   X,
   CalendarDays,
   MessageSquare,
@@ -22,17 +21,60 @@ import {
   Smartphone,
   Mail,
   MapPin,
-  Phone,
   Plus,
   Trash2,
   ChevronRight,
   Save,
   KeyRound,
-  Globe,
   LogOut,
-  AlertCircle,
   CheckCircle2,
 } from "lucide-react";
+
+const Switch = ({ checked, onChange }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={checked}
+    onClick={onChange}
+    className={`settings-switch ${checked ? "active" : ""}`}
+  >
+    <span />
+  </button>
+);
+
+const SectionHeading = ({ icon: Icon, title, description }) => (
+  <div className="settings-section-heading">
+    <div className="section-heading-icon">
+      <Icon size={19} />
+    </div>
+
+    <div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+    </div>
+  </div>
+);
+
+const ToggleRow = ({
+  icon: Icon,
+  title,
+  description,
+  checked,
+  onChange,
+}) => (
+  <div className="toggle-row">
+    <div className="toggle-icon">
+      <Icon size={17} />
+    </div>
+
+    <div className="toggle-copy">
+      <h4>{title}</h4>
+      <p>{description}</p>
+    </div>
+
+    <Switch checked={checked} onChange={onChange} />
+  </div>
+);
 
 const CustomerSettings = () => {
   const [activeSection, setActiveSection] = useState("Profile");
@@ -218,52 +260,6 @@ const CustomerSettings = () => {
 
     showNotification();
   };
-
-  const Switch = ({ checked, onChange }) => (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={onChange}
-      className={`settings-switch ${checked ? "active" : ""}`}
-    >
-      <span />
-    </button>
-  );
-
-  const SectionHeading = ({ icon: Icon, title, description }) => (
-    <div className="settings-section-heading">
-      <div className="section-heading-icon">
-        <Icon size={19} />
-      </div>
-
-      <div>
-        <h3>{title}</h3>
-        <p>{description}</p>
-      </div>
-    </div>
-  );
-
-  const ToggleRow = ({
-    icon: Icon,
-    title,
-    description,
-    checked,
-    onChange,
-  }) => (
-    <div className="toggle-row">
-      <div className="toggle-icon">
-        <Icon size={17} />
-      </div>
-
-      <div className="toggle-copy">
-        <h4>{title}</h4>
-        <p>{description}</p>
-      </div>
-
-      <Switch checked={checked} onChange={onChange} />
-    </div>
-  );
 
   const Field = ({ label, value, onChange, placeholder, type = "text" }) => (
     <div className="settings-field">

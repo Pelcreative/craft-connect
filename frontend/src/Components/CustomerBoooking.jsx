@@ -5,7 +5,6 @@ import {
   Search,
   CalendarDays,
   MapPin,
-  MoreVertical,
   ArrowLeft,
   Star,
   MessageSquare,

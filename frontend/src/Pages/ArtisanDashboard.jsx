@@ -11,7 +11,6 @@ const ArtisanDashboard = () => {
   const [updatingId, setUpdatingId] = useState("");
 
   const loadRequests = () => {
-    setError("");
     getMyServiceRequests().then(setRequests).catch((requestError) => setError(requestError.message));
   };
 

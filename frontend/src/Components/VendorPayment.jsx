@@ -19,7 +19,6 @@ import {
   Download,
   Settings,
   FileText,
-  Clock,
   Search,
   X,
   Check,
@@ -1648,7 +1647,7 @@ function VendorPayment() {
 
       {/* STATISTICS */}
       <div className="vp-stats">
-        {stats.map((stat, index) => {
+        {stats.map((stat) => {
           const Icon = stat.icon;
 
           return (

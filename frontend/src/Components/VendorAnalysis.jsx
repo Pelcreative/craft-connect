@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
 import {
@@ -25,13 +25,10 @@ import {
   Area,
   AreaChart,
   Bar,
-  BarChart,
   CartesianGrid,
   Cell,
   ComposedChart,
-  Legend,
   Line,
-  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -375,7 +372,7 @@ export default function VendorAnalysis() {
     []
   );
 
-  const CustomTooltip = ({ active, payload, label }) => {
+  const renderCustomTooltip = ({ active, payload, label }) => {
     if (!active || !payload?.length) return null;
 
     return (
@@ -579,7 +576,7 @@ export default function VendorAnalysis() {
                           }
                         />
 
-                        <Tooltip content={<CustomTooltip />} />
+                        <Tooltip content={renderCustomTooltip} />
 
                         <Area
                           type="monotone"
@@ -815,7 +812,7 @@ export default function VendorAnalysis() {
                         tickLine={false}
                       />
 
-                      <Tooltip content={<CustomTooltip />} />
+                      <Tooltip content={renderCustomTooltip} />
 
                       <Bar
                         dataKey="newCustomers"

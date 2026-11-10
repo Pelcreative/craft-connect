@@ -9,6 +9,12 @@ import VendorNavbar from "./VendorNavbar";
 export default function VendorLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
+  const [previousPathname, setPreviousPathname] = useState(location.pathname);
+
+  if (location.pathname !== previousPathname) {
+    setPreviousPathname(location.pathname);
+    setIsSidebarOpen(false);
+  }
 
   // Open mobile sidebar
   const openSidebar = useCallback(() => {
@@ -24,11 +30,6 @@ export default function VendorLayout() {
   const toggleSidebar = useCallback(() => {
     setIsSidebarOpen((previous) => !previous);
   }, []);
-
-  // Close sidebar whenever the route changes
-  useEffect(() => {
-    setIsSidebarOpen(false);
-  }, [location.pathname]);
 
   // Close sidebar when switching to desktop screen size
   useEffect(() => {
