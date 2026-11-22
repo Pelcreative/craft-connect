@@ -1,5 +1,5 @@
 
-import  { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Users,
@@ -505,10 +505,11 @@ export default function VendorCustomer() {
     1,
     Math.ceil(filteredCustomers.length / pageSize)
   );
+  const visiblePage = Math.min(currentPage, totalPages);
 
   const paginatedCustomers = filteredCustomers.slice(
-    (currentPage - 1) * pageSize,
-    currentPage * pageSize
+    (visiblePage - 1) * pageSize,
+    visiblePage * pageSize
   );
 
   const counts = useMemo(() => {
@@ -522,13 +523,6 @@ export default function VendorCustomer() {
   }, [customers]);
 
   const recentCustomers = customers.slice(0, 4);
-
-  // Keep the current page valid after deleting or filtering customers.
-  useEffect(() => {
-    if (currentPage > totalPages) {
-      setCurrentPage(totalPages);
-    }
-  }, [currentPage, totalPages]);
 
   // ============================================
   // MODAL HANDLERS
@@ -1176,10 +1170,10 @@ export default function VendorCustomer() {
               Showing{" "}
               {filteredCustomers.length === 0
                 ? 0
-                : (currentPage - 1) * pageSize + 1}
+                : (visiblePage - 1) * pageSize + 1}
               {" - "}
               {Math.min(
-                currentPage * pageSize,
+                visiblePage * pageSize,
                 filteredCustomers.length
               )}{" "}
               of {filteredCustomers.length} customers
@@ -1187,7 +1181,7 @@ export default function VendorCustomer() {
 
             <div className="flex items-center gap-2">
               <button
-                disabled={currentPage === 1}
+                disabled={visiblePage === 1}
                 onClick={() =>
                   setCurrentPage((page) => Math.max(1, page - 1))
                 }
@@ -1207,7 +1201,7 @@ export default function VendorCustomer() {
                     key={page}
                     onClick={() => setCurrentPage(page)}
                     className={`w-9 h-9 rounded-xl text-xs font-semibold transition ${
-                      currentPage === page
+                      visiblePage === page
                         ? "bg-orange-600 text-white shadow-md"
                         : "border border-blue-100 text-blue-700 hover:bg-blue-50"
                     }`}
@@ -1217,7 +1211,7 @@ export default function VendorCustomer() {
                 ))}
 
               <button
-                disabled={currentPage === totalPages}
+                disabled={visiblePage === totalPages}
                 onClick={() =>
                   setCurrentPage((page) =>
                     Math.min(totalPages, page + 1)

@@ -113,6 +113,19 @@ const breakdown = [
   { title: "Value for Money", rating: "4.5", icon: ShieldCheck },
 ];
 
+const Stars = ({ rating = 5, size = 14, style }) => (
+  <div style={style}>
+    {[1, 2, 3, 4, 5].map((number) => (
+      <Star
+        key={number}
+        size={size}
+        color={rating >= number ? "#ffad00" : "#cdd8e1"}
+        fill={rating >= number ? "#ffad00" : "#cdd8e1"}
+      />
+    ))}
+  </div>
+);
+
 const CustomerReview = () => {
   const [activeTab, setActiveTab] = useState("All Reviews");
   const [search, setSearch] = useState("");
@@ -787,20 +800,6 @@ const CustomerReview = () => {
     },
   };
 
-  // Star component
-  const Stars = ({ rating = 5, size = 14 }) => (
-    <div style={styles.stars}>
-      {[1, 2, 3, 4, 5].map((number) => (
-        <Star
-          key={number}
-          size={size}
-          color={rating >= number ? "#ffad00" : "#cdd8e1"}
-          fill={rating >= number ? "#ffad00" : "#cdd8e1"}
-        />
-      ))}
-    </div>
-  );
-
   // Review card
   const ReviewCard = ({ review }) => (
     <motion.article
@@ -828,7 +827,7 @@ const CustomerReview = () => {
         <p style={styles.reviewService}>{review.service}</p>
 
         <div style={styles.reviewMeta}>
-          <Stars rating={review.rating} size={11} />
+          <Stars rating={review.rating} size={11} style={styles.stars} />
 
           <span style={{ color: "#244661", fontSize: 10, fontWeight: 650 }}>
             {review.rating}
@@ -1047,7 +1046,7 @@ const CustomerReview = () => {
               <h2 style={styles.score}>4.8</h2>
 
               <div style={{ marginTop: 10 }}>
-                <Stars rating={4.8} size={23} />
+                <Stars rating={4.8} size={23} style={styles.stars} />
               </div>
 
               <p style={styles.scoreText}>

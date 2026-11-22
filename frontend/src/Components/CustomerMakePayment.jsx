@@ -951,26 +951,26 @@ const CustomerMakePayment = () => {
                   padding: "10px",
                 }}
               >
-                <StepItem
-                  number="1"
-                  title="Payment Method"
-                  subtitle="Choose how you want to pay"
-                  active={paymentStatus !== "success"}
-                />
+                {StepItem({
+                  number: "1",
+                  title: "Payment Method",
+                  subtitle: "Choose how you want to pay",
+                  active: paymentStatus !== "success",
+                })}
 
-                <StepItem
-                  number="2"
-                  title="Review & Confirm"
-                  subtitle="Check your details"
-                  active={false}
-                />
+                {StepItem({
+                  number: "2",
+                  title: "Review & Confirm",
+                  subtitle: "Check your details",
+                  active: false,
+                })}
 
-                <StepItem
-                  number="3"
-                  title="Payment Complete"
-                  subtitle="Get your booking confirmation"
-                  active={paymentStatus === "success"}
-                />
+                {StepItem({
+                  number: "3",
+                  title: "Payment Complete",
+                  subtitle: "Get your booking confirmation",
+                  active: paymentStatus === "success",
+                })}
               </div>
 
               {/* Security card */}
@@ -1090,26 +1090,26 @@ const CustomerMakePayment = () => {
                 </h2>
 
                 <div className="payment-method-grid">
-                  <PaymentMethod
-                    id="card"
-                    title="Card Payment"
-                    subtitle="Debit / Credit Card"
-                    icon={CreditCard}
-                  />
+                  {PaymentMethod({
+                    id: "card",
+                    title: "Card Payment",
+                    subtitle: "Debit / Credit Card",
+                    icon: CreditCard,
+                  })}
 
-                  <PaymentMethod
-                    id="bank"
-                    title="Bank Transfer"
-                    subtitle="Direct Bank Transfer"
-                    icon={Building2}
-                  />
+                  {PaymentMethod({
+                    id: "bank",
+                    title: "Bank Transfer",
+                    subtitle: "Direct Bank Transfer",
+                    icon: Building2,
+                  })}
 
-                  <PaymentMethod
-                    id="ussd"
-                    title="USSD"
-                    subtitle="Pay with USSD"
-                    icon={Smartphone}
-                  />
+                  {PaymentMethod({
+                    id: "ussd",
+                    title: "USSD",
+                    subtitle: "Pay with USSD",
+                    icon: Smartphone,
+                  })}
                 </div>
               </section>
 
@@ -1231,35 +1231,35 @@ const CustomerMakePayment = () => {
                       className="payment-field-grid"
                       style={{ marginBottom: "15px" }}
                     >
-                      <Field
-                        label="Expiry Date"
-                        name="expiry"
-                        value={formData.expiry}
-                        onChange={handleChange}
-                        placeholder="MM / YY"
-                        error={errors.expiry}
-                      />
+                      {Field({
+                        label: "Expiry Date",
+                        name: "expiry",
+                        value: formData.expiry,
+                        onChange: handleChange,
+                        placeholder: "MM / YY",
+                        error: errors.expiry,
+                      })}
 
-                      <Field
-                        label="CVV"
-                        name="cvv"
-                        value={formData.cvv}
-                        onChange={handleChange}
-                        placeholder="123"
-                        type="password"
-                        error={errors.cvv}
-                      />
+                      {Field({
+                        label: "CVV",
+                        name: "cvv",
+                        value: formData.cvv,
+                        onChange: handleChange,
+                        placeholder: "123",
+                        type: "password",
+                        error: errors.cvv,
+                      })}
                     </div>
 
                     <div style={{ marginBottom: "15px" }}>
-                      <Field
-                        label="Cardholder Name"
-                        name="cardholder"
-                        value={formData.cardholder}
-                        onChange={handleChange}
-                        placeholder="Enter cardholder name"
-                        error={errors.cardholder}
-                      />
+                      {Field({
+                        label: "Cardholder Name",
+                        name: "cardholder",
+                        value: formData.cardholder,
+                        onChange: handleChange,
+                        placeholder: "Enter cardholder name",
+                        error: errors.cardholder,
+                      })}
                     </div>
                   </motion.div>
                 )}
@@ -1544,28 +1544,28 @@ const CustomerMakePayment = () => {
               </h2>
 
               <div style={{ marginBottom: "14px" }}>
-                <Field
-                  label="Address"
-                  name="address"
-                  value={formData.address}
-                  onChange={handleChange}
-                  placeholder="Enter your address"
-                  error={errors.address}
-                />
+                {Field({
+                  label: "Address",
+                  name: "address",
+                  value: formData.address,
+                  onChange: handleChange,
+                  placeholder: "Enter your address",
+                  error: errors.address,
+                })}
               </div>
 
               <div
                 className="payment-field-grid"
                 style={{ marginBottom: "14px" }}
               >
-                <Field
-                  label="City"
-                  name="city"
-                  value={formData.city}
-                  onChange={handleChange}
-                  placeholder="Lagos"
-                  error={errors.city}
-                />
+                {Field({
+                  label: "City",
+                  name: "city",
+                  value: formData.city,
+                  onChange: handleChange,
+                  placeholder: "Lagos",
+                  error: errors.city,
+                })}
 
                 <div style={{ minWidth: 0 }}>
                   <label style={labelStyle}>State</label>
@@ -1615,14 +1615,14 @@ const CustomerMakePayment = () => {
                   marginBottom: "5px",
                 }}
               >
-                <Field
-                  label="Postal Code"
-                  name="postalCode"
-                  value={formData.postalCode}
-                  onChange={handleChange}
-                  placeholder="100001"
-                  error={errors.postalCode}
-                />
+                {Field({
+                  label: "Postal Code",
+                  name: "postalCode",
+                  value: formData.postalCode,
+                  onChange: handleChange,
+                  placeholder: "100001",
+                  error: errors.postalCode,
+                })}
               </div>
 
               {/* ===========================================
@@ -1731,7 +1731,7 @@ const CustomerMakePayment = () => {
                 transition={{ delay: 0.15 }}
                 className="payment-summary-column"
               >
-                <BookingSummary />
+                {BookingSummary({})}
 
                 {/* Help card */}
 
@@ -1824,7 +1824,7 @@ const CustomerMakePayment = () => {
               animate={{ opacity: 1, y: 0 }}
               style={{ marginTop: "15px", width: "100%" }}
             >
-              <BookingSummary compact />
+              {BookingSummary({ compact: true })}
             </motion.div>
           )}
 
@@ -1838,7 +1838,7 @@ const CustomerMakePayment = () => {
               animate={{ opacity: 1, y: 0 }}
               style={{ marginTop: "0", width: "100%" }}
             >
-              <BookingSummary compact />
+              {BookingSummary({ compact: true })}
             </motion.div>
           )}
         </div>

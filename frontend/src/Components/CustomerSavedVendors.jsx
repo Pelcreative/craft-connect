@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -221,113 +221,71 @@ const CustomerSavedVendors = () => {
      FILTER VENDORS
   ========================================================= */
 
-  const filteredVendors = useMemo(() => {
-    let result = vendors.filter((vendor) =>
-      favorites.includes(vendor.id)
+  let filteredVendors = vendors.filter((vendor) =>
+    favorites.includes(vendor.id)
+  );
+
+  if (activeCategory !== "All Saved") {
+    filteredVendors = filteredVendors.filter(
+      (vendor) => vendor.category === activeCategory
     );
+  }
 
-    /* CATEGORY */
+  if (search.trim()) {
+    const query = search.trim().toLowerCase();
+    filteredVendors = filteredVendors.filter((vendor) =>
+      vendor.name.toLowerCase().includes(query) ||
+      vendor.service.toLowerCase().includes(query) ||
+      vendor.category.toLowerCase().includes(query) ||
+      vendor.city.toLowerCase().includes(query) ||
+      vendor.tags.some((tag) => tag.toLowerCase().includes(query))
+    );
+  }
 
-    if (activeCategory !== "All Saved") {
-      result = result.filter(
-        (vendor) => vendor.category === activeCategory
-      );
-    }
+  if (filterSearch.trim()) {
+    const query = filterSearch.trim().toLowerCase();
+    filteredVendors = filteredVendors.filter((vendor) =>
+      vendor.name.toLowerCase().includes(query) ||
+      vendor.service.toLowerCase().includes(query) ||
+      vendor.category.toLowerCase().includes(query)
+    );
+  }
 
-    /* MAIN SEARCH */
+  if (location !== "All Locations") {
+    filteredVendors = filteredVendors.filter(
+      (vendor) => vendor.city === location
+    );
+  }
 
-    if (search.trim()) {
-      const query = search.trim().toLowerCase();
+  if (serviceCategory !== "All Categories") {
+    filteredVendors = filteredVendors.filter(
+      (vendor) => vendor.category === serviceCategory
+    );
+  }
 
-      result = result.filter((vendor) => {
-        return (
-          vendor.name.toLowerCase().includes(query) ||
-          vendor.service.toLowerCase().includes(query) ||
-          vendor.category.toLowerCase().includes(query) ||
-          vendor.city.toLowerCase().includes(query) ||
-          vendor.tags.some((tag) =>
-            tag.toLowerCase().includes(query)
-          )
-        );
-      });
-    }
+  if (rating === "4.5+ and above") {
+    filteredVendors = filteredVendors.filter(
+      (vendor) => vendor.rating >= 4.5
+    );
+  } else if (rating === "4+ and above") {
+    filteredVendors = filteredVendors.filter(
+      (vendor) => vendor.rating >= 4
+    );
+  }
 
-    /* FILTER SEARCH */
+  if (verifiedOnly) {
+    filteredVendors = filteredVendors.filter(
+      (vendor) => vendor.verified
+    );
+  }
 
-    if (filterSearch.trim()) {
-      const query = filterSearch.trim().toLowerCase();
+  if (sortBy === "Highest Rated") {
+    filteredVendors.sort((a, b) => b.rating - a.rating);
+  }
 
-      result = result.filter((vendor) => {
-        return (
-          vendor.name.toLowerCase().includes(query) ||
-          vendor.service.toLowerCase().includes(query) ||
-          vendor.category.toLowerCase().includes(query)
-        );
-      });
-    }
-
-    /* LOCATION */
-
-    if (location !== "All Locations") {
-      result = result.filter(
-        (vendor) => vendor.city === location
-      );
-    }
-
-    /* SERVICE CATEGORY */
-
-    if (serviceCategory !== "All Categories") {
-      result = result.filter(
-        (vendor) => vendor.category === serviceCategory
-      );
-    }
-
-    /* RATING */
-
-    if (rating === "4.5+ and above") {
-      result = result.filter(
-        (vendor) => vendor.rating >= 4.5
-      );
-    } else if (rating === "4+ and above") {
-      result = result.filter(
-        (vendor) => vendor.rating >= 4
-      );
-    }
-
-    /* VERIFIED */
-
-    if (verifiedOnly) {
-      result = result.filter(
-        (vendor) => vendor.verified
-      );
-    }
-
-    /* SORT */
-
-    if (sortBy === "Highest Rated") {
-      result.sort((a, b) => b.rating - a.rating);
-    }
-
-    if (sortBy === "Most Reviewed") {
-      result.sort((a, b) => b.reviews - a.reviews);
-    }
-
-    if (sortBy === "Most Saved") {
-      result.sort((a, b) => b.reviews - a.reviews);
-    }
-
-    return result;
-  }, [
-    activeCategory,
-    search,
-    filterSearch,
-    location,
-    serviceCategory,
-    rating,
-    verifiedOnly,
-    sortBy,
-    favorites,
-  ]);
+  if (sortBy === "Most Reviewed" || sortBy === "Most Saved") {
+    filteredVendors.sort((a, b) => b.reviews - a.reviews);
+  }
 
   /* =========================================================
      FAVORITES
@@ -784,6 +742,7 @@ const CustomerSavedVendors = () => {
 
     return (
       <motion.article
+        key={vendor.id}
         layout
         variants={cardVariants}
         initial="hidden"
@@ -1364,12 +1323,7 @@ const CustomerSavedVendors = () => {
                 initial="hidden"
                 animate="visible"
               >
-                {filteredVendors.map((vendor) => (
-                  <VendorCard
-                    key={vendor.id}
-                    vendor={vendor}
-                  />
-                ))}
+                {filteredVendors.map((vendor) => VendorCard({ vendor }))}
               </motion.div>
             ) : (
               <motion.div
@@ -1418,7 +1372,7 @@ const CustomerSavedVendors = () => {
 
         {/* DESKTOP FILTER */}
 
-        {!isTablet && <FilterPanel />}
+        {!isTablet && FilterPanel()}
       </div>
 
       {/* =====================================================
@@ -1533,7 +1487,7 @@ const CustomerSavedVendors = () => {
 
               {/* FILTER CONTENT */}
 
-              <FilterPanel />
+              {FilterPanel()}
 
               {/* APPLY */}
 

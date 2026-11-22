@@ -7,9 +7,9 @@ import {
   Camera, Mail, Phone, MapPin, Eye, EyeOff,
   Save, Moon, Sun, Globe, Clock, FileText,
   UserRoundCheck, Download, Shield, Star,
-  MessageCircle, Smartphone, Monitor, Check,
-  CheckCircle2, AlertCircle, Upload, KeyRound,
-  Trash2, LogOut, CircleHelp, ArrowUpRight,
+  MessageCircle, Smartphone, Monitor,
+  CheckCircle2, Upload, KeyRound,
+  Trash2, ArrowUpRight,
   Settings2, Sparkles, Wallet, Building2,
   CalendarDays, BadgeCheck, X, ChevronDown
 } from "lucide-react";
@@ -1029,14 +1029,14 @@ export default function VendorSetting() {
   // ------------------------------------------------
 
   const tabContent = {
-    profile: <ProfileSettings />,
-    security: <SecuritySettings />,
-    notifications: <NotificationsSettings />,
-    business: <BusinessSettings />,
-    payments: <PaymentsSettings />,
-    privacy: <PrivacySettings />,
-    appearance: <AppearanceSettings />,
-    support: <SupportSettings />,
+    profile: ProfileSettings,
+    security: SecuritySettings,
+    notifications: NotificationsSettings,
+    business: BusinessSettings,
+    payments: PaymentsSettings,
+    privacy: PrivacySettings,
+    appearance: AppearanceSettings,
+    support: SupportSettings,
   };
 
   // ------------------------------------------------
@@ -2064,7 +2064,7 @@ export default function VendorSetting() {
 
         {/* SETTINGS NAVIGATION */}
         <aside className="vs-nav-card">
-          {settingTabs.map((tab, index) => {
+          {settingTabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
 
@@ -2095,7 +2095,7 @@ export default function VendorSetting() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22 }}
             >
-              {tabContent[activeTab]}
+              {tabContent[activeTab]()}
             </motion.div>
           </AnimatePresence>
         </main>

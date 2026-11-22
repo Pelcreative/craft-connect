@@ -1454,7 +1454,7 @@ export default function VendorMessage() {
                   <span>May 28, 2025</span>
                 </div>
 
-                {activeChat.messages.map((msg, index) => (
+                {activeChat.messages.map((msg) => (
                   <div
                     key={msg.id}
                     className={`vm-message-row ${msg.sender}`}

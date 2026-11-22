@@ -24,8 +24,6 @@ const Artisans = () => {
 
   useEffect(() => {
     let active = true;
-    setIsLoading(true);
-    setError("");
 
     getArtisans({ search, city, category })
       .then((data) => {
@@ -44,6 +42,8 @@ const Artisans = () => {
   }, [search, city, category]);
 
   const updateFilter = (key, value) => {
+    setIsLoading(true);
+    setError("");
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value);
     else next.delete(key);

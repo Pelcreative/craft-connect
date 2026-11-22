@@ -10,19 +10,14 @@ import { verifyEmail } from "../api/auth.js";
 
 const VerifyEmail = () => {
   const [searchParams] = useSearchParams();
+  const token = searchParams.get("token");
   const [status, setStatus] = useState("loading");
   const [message, setMessage] = useState(
     "We are verifying your email address.",
   );
 
   useEffect(() => {
-    const token = searchParams.get("token");
-
-    if (!token) {
-      setStatus("error");
-      setMessage("This verification link is missing its token.");
-      return;
-    }
+    if (!token) return;
 
     verifyEmail(token)
       .then((data) => {
@@ -33,15 +28,19 @@ const VerifyEmail = () => {
         setStatus("error");
         setMessage(error.message);
       });
-  }, [searchParams]);
+  }, [token]);
 
-  const isSuccess = status === "success";
-  const isError = status === "error";
+  const currentStatus = token ? status : "error";
+  const currentMessage = token
+    ? message
+    : "This verification link is missing its token.";
+  const isSuccess = currentStatus === "success";
+  const isError = currentStatus === "error";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FFF9F4] px-4">
       <section className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-[0_20px_60px_rgba(7,23,45,0.10)]">
-        {status === "loading" && (
+        {currentStatus === "loading" && (
           <FiLoader
             className="mx-auto animate-spin text-[#F36B16]"
             size={42}
@@ -67,7 +66,7 @@ const VerifyEmail = () => {
         </h1>
 
         <p className="mt-3 text-sm leading-6 text-gray-600">
-          {message}
+          {currentMessage}
         </p>
 
         {isSuccess && (
