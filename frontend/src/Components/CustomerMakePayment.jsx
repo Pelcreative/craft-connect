@@ -1327,7 +1327,7 @@ const CustomerMakePayment = () => {
                               color: colors.navy,
                             }}
                           >
-                            CraftConnect Escrow Account
+                            <span className="text-orange-500">CRAFTINET</span> Escrow Account
                           </div>
 
                           <div
@@ -1344,7 +1344,7 @@ const CustomerMakePayment = () => {
 
                       {[
                         ["Bank", "Access Bank"],
-                        ["Account Name", "CraftConnect Limited"],
+                        ["Account Name", "CRAFTINET Limited"],
                         ["Account Number", "0123456789"],
                       ].map(([label, value]) => (
                         <div

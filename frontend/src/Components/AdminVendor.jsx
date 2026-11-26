@@ -278,7 +278,7 @@ export default function AdminVendor() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "craftconnect-vendors.csv";
+    link.download = "craftinet-vendors.csv";
     link.click();
 
     URL.revokeObjectURL(url);

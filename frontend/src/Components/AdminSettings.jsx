@@ -74,9 +74,9 @@ const settingsNavigation = [
 // ==========================================
 
 const initialSettings = {
-  platformName: "CraftConnect",
+  platformName: "CRAFTINET",
   tagline: "Connect. Book. Grow.",
-  supportEmail: "support@craftconnect.com",
+  supportEmail: "support@craftinet.com",
   supportPhone: "+234 801 234 5678",
 
   platformStatus: true,
@@ -215,7 +215,10 @@ const InputField = ({
         type={type}
         value={value}
         onChange={onChange}
-        style={styles.input}
+        style={{
+          ...styles.input,
+          ...(label === "Platform Name" ? { color: "#f97316", fontWeight: 700 } : {}),
+        }}
       />
     </div>
   </div>
@@ -647,9 +650,9 @@ const SystemTools = () => {
 
     if (tool.action === "Report") {
       const report = [
-        "CraftConnect Platform Report",
+        "CRAFTINET Platform Report",
         `Generated: ${new Date().toLocaleString()}`,
-        "Platform: CraftConnect",
+        "Platform: CRAFTINET",
         "Status: Active",
         "Report generated from Admin Settings.",
       ].join("\n");
@@ -659,7 +662,7 @@ const SystemTools = () => {
       const anchor = document.createElement("a");
 
       anchor.href = url;
-      anchor.download = "craftconnect-platform-report.txt";
+      anchor.download = "craftinet-platform-report.txt";
       anchor.click();
 
       URL.revokeObjectURL(url);
@@ -825,7 +828,7 @@ const AdditionalSettings = ({ activeTab, settings, updateSetting }) => {
           <h3>Protect Your Platform Data</h3>
           <p>
             Create and manage database backups to protect important
-            CraftConnect information.
+            <span className="text-orange-500">CRAFTINET</span> information.
           </p>
           <p style={styles.backendNotice}>
             Backup and restore operations require backend integration.

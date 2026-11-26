@@ -290,7 +290,7 @@ export default function AdminBooking() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "craftconnect-bookings.csv";
+    link.download = "craftinet-bookings.csv";
     link.click();
 
     URL.revokeObjectURL(url);

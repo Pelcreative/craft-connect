@@ -46,7 +46,7 @@ const Footer = () => {
             viewport={{ once: true }}
           >
             <div className="text-2xl font-extrabold text-[#0a192f]">
-              Craft<span className="text-orange-500">Connect</span>
+              <span className="text-orange-500">CRAFTINET</span>
             </div>
 
             <p className="mt-4 max-w-xs text-sm leading-6 text-gray-500">
@@ -95,7 +95,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="flex flex-col gap-4 py-5 text-xs text-gray-500 md:flex-row md:items-center md:justify-between">
           <p>
-             © {new Date().getFullYear()} CraftConnect. All rights reserved.
+             © {new Date().getFullYear()} <span className="text-orange-500">CRAFTINET</span>. All rights reserved.
           </p>
 
           <div className="flex gap-5">

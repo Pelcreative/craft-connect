@@ -270,7 +270,7 @@ function AdminCategories() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "craftconnect-categories.csv";
+    link.download = "craftinet-categories.csv";
     link.click();
 
     URL.revokeObjectURL(url);
@@ -997,7 +997,7 @@ function AdminCategories() {
           <h1>Categories Management</h1>
 
           <p>
-            Organize and manage all service categories on CraftConnect.
+            Organize and manage all service categories on <span className="text-orange-500">CRAFTINET</span>.
           </p>
         </div>
       </motion.div>

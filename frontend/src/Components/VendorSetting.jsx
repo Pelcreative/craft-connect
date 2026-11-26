@@ -874,7 +874,12 @@ export default function VendorSetting() {
       <SettingsCard>
         <SectionHeading
           title="Appearance"
-          subtitle="Personalize how your CraftConnect dashboard looks."
+          subtitle={
+            <>
+              Personalize how your{" "}
+              <span className="text-orange-500">CRAFTINET</span> dashboard looks.
+            </>
+          }
           icon={Palette}
         />
 
@@ -970,7 +975,12 @@ export default function VendorSetting() {
       <SettingsCard>
         <SectionHeading
           title="Help & Support"
-          subtitle="We're here to help you get the most out of CraftConnect."
+          subtitle={
+            <>
+              We're here to help you get the most out of{" "}
+              <span className="text-orange-500">CRAFTINET</span>.
+            </>
+          }
           icon={Headset}
         />
 

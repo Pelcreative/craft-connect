@@ -70,7 +70,7 @@ const GettingStarted = () => {
             </p>
 
             <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
-              Start your CraftConnect journey.
+              Start your <span className="text-orange-500">CRAFTINET</span> journey.
             </h2>
 
             <p className="mt-3 max-w-lg text-sm leading-6 text-white/60">

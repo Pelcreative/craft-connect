@@ -185,7 +185,7 @@ const AdminReport = () => {
   // Export CSV report
   const downloadCSV = (reportName) => {
     const csvRows = [
-      ["CraftConnect - " + reportName],
+      ["CRAFTINET - " + reportName],
       ["Report Date", new Date().toLocaleDateString()],
       [],
       ["Service", "Revenue", "Growth"],

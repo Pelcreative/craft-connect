@@ -47,7 +47,7 @@ const VendorHero = () => {
 
           {/* Description */}
           <p className="mt-6 max-w-lg text-base leading-7 text-slate-500">
-            Join CraftConnect and put your services in front of customers
+            Join <span className="text-orange-500">CRAFTINET</span> and put your services in front of customers
             looking for talented professionals like you.
           </p>
 

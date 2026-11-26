@@ -863,7 +863,7 @@ const AdminDashboard = () => {
         {/* FOOTER */}
         <footer className="flex flex-col items-center justify-between gap-2 border-t border-orange-100 py-5 text-xs text-gray-400 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} CraftConnect. All rights reserved.
+            © {new Date().getFullYear()} <span className="text-orange-500">CRAFTINET</span>. All rights reserved.
           </p>
 
           <p>Admin Dashboard</p>
