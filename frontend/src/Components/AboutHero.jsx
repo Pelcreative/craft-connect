@@ -59,7 +59,7 @@ const AboutHero = () => {
             <span className="h-2 w-2 rounded-full bg-orange-500" />
 
             <span className="text-xs font-bold uppercase tracking-[0.12em] text-orange-500">
-              About CraftConnect
+              About <span className="text-orange-500">CRAFTINET</span>
             </span>
           </motion.div>
 
@@ -73,7 +73,7 @@ const AboutHero = () => {
 
           {/* Description */}
           <p className="mt-6 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
-            CraftConnect is a marketplace designed to make finding,
+            <span className="text-orange-500">CRAFTINET</span> is a marketplace designed to make finding,
             booking and working with talented local artisans easier,
             safer and more convenient.
           </p>
@@ -162,7 +162,7 @@ const AboutHero = () => {
           >
             <motion.img
               src={Hero}
-              alt="CraftConnect artisan"
+              alt="CRAFTINET artisan"
               className="h-[330px] w-full object-cover sm:h-[420px] lg:h-[460px]"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.5 }}

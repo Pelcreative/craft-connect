@@ -83,7 +83,7 @@ const WhyJoin = () => {
           </h2>
 
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-            CraftConnect gives independent professionals a dedicated place
+            <span className="text-orange-500">CRAFTINET</span> gives independent professionals a dedicated place
             to present their work and manage customer relationships.
           </p>
         </motion.div>

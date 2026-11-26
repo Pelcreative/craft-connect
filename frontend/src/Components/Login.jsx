@@ -121,13 +121,13 @@ const Login = () => {
                 <div className="w-10 h-10 bg-[#F36B16] rounded-xl flex items-center justify-center">
                   <img
                               src={Logo}
-                              alt="CraftConnect Logo"
+                              alt="CRAFTINET Logo"
                               className="h-8 w-8 rounded-full object-cover"
                             />
                 </div>
 
                 <span className="text-2xl font-bold text-white">
-                  Craft<span className="text-[#F36B16]">Connect</span>
+                  <span className="text-orange-500">CRAFTINET</span>
                 </span>
               </Link>
 
@@ -196,9 +196,7 @@ const Login = () => {
                 to="/"
                 className="text-2xl font-bold text-[#07172D]"
               >
-                Craft<span className="text-[#F36B16]">
-                  Connect
-                </span>
+                <span className="text-orange-500">CRAFTINET</span>
               </Link>
             </div>
 
@@ -214,7 +212,7 @@ const Login = () => {
                 </h2>
 
                 <p className="text-gray-500 mt-2">
-                  Login to continue to your CraftConnect account.
+                  Login to continue to your <span className="text-orange-500">CRAFTINET</span> account.
                 </p>
               </div>
 

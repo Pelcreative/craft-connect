@@ -80,7 +80,7 @@ const CategoriesHero = () => {
         >
           <img
             src={model}
-            alt="CraftConnect categories"
+            alt="CRAFTINET categories"
             className="h-full w-full object-cover object-center"
           />
 

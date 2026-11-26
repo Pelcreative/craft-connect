@@ -64,12 +64,12 @@ const AdminSidebar = ({ isOpen, closeSidebar }) => {
           >
            <img
               src={Logo}
-              alt="CraftConnect Logo"
+              alt="CRAFTINET Logo"
               className="h-13 w-12 shrink-0 rounded-full bg-white object-contain p-1"
             />
 
             <span className="text-xl font-extrabold tracking-tight text-white">
-              Craft<span className="text-orange-400">Connect</span>
+              <span className="text-orange-400">CRAFTINET</span>
             </span>
           </NavLink>
 

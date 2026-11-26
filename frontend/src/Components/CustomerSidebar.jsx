@@ -131,13 +131,13 @@ export default function CustomerSidebar({ isOpen, setIsOpen }) {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500 text-xl font-black shadow-lg shadow-orange-500/20">
               <img
                 src={Logo}
-                alt="CraftConnect Logo"
+                alt="CRAFTINET Logo"
                 className="h-8 w-8 rounded-full object-cover"
               />
             </div>
 
             <span className="text-xl font-bold tracking-tight">
-              Craft<span className="text-orange-500">Connect</span>
+              <span className="text-orange-500">CRAFTINET</span>
             </span>
           </NavLink>
 

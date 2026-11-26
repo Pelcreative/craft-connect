@@ -149,12 +149,12 @@ export default function VendorSidebar({
           >
             <img
               src={Logo}
-              alt="CraftConnect Logo"
+              alt="CRAFTINET Logo"
               className="h-10 w-10 shrink-0 rounded-full bg-white object-contain p-1"
             />
 
             <span className="whitespace-nowrap text-lg font-bold tracking-tight">
-              Craft<span className="text-orange-500">Connect</span>
+              <span className="text-orange-500">CRAFTINET</span>
             </span>
           </NavLink>
 

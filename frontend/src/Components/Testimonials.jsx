@@ -7,7 +7,9 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80",
     review:
-      "CraftConnect helped me find the best cake maker for my wedding. The cake was beyond amazing!",
+      <>
+        <span className="text-orange-500">CRAFTINET</span> helped me find the best cake maker for my wedding. The cake was beyond amazing!
+      </>,
   },
   {
     name: "Tunde O.",
@@ -21,7 +23,10 @@ const testimonials = [
     image:
       "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&q=80",
     review:
-      "Professional service and excellent customer support. I will definitely use CraftConnect again.",
+      <>
+        Professional service and excellent customer support. I will definitely use{" "}
+        <span className="text-orange-500">CRAFTINET</span> again.
+      </>,
   },
 ];
 

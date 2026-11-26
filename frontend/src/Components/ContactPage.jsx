@@ -64,7 +64,7 @@ const ContactPage = () => {
 
             <h1 className="text-4xl font-extrabold tracking-tight text-[#07172D] sm:text-5xl lg:text-[52px] leading-[1.1]">
               Let’s talk about{" "}
-              <span className="text-[#F36B16]">CraftConnect.</span>
+              <span className="text-[#F36B16]"><span className="text-orange-500">CRAFTINET</span>.</span>
             </h1>
 
             <p className="mt-4 max-w-lg text-base text-slate-500 leading-relaxed">
@@ -141,7 +141,7 @@ const ContactPage = () => {
                   </div>
                   <div>
                     <p className="text-xs text-slate-400 font-medium">Email Us</p>
-                    <p className="text-sm font-bold text-white mt-0.5">craftconnect2026@gmail.com</p>
+                    <p className="text-sm font-bold text-white mt-0.5">craftinet2026@gmail.com</p>
                   </div>
                 </div>
 
@@ -188,7 +188,7 @@ const ContactPage = () => {
                 <div className="flex items-center gap-3">
                   <div className="text-2xl">👷‍♂️</div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">Looking to Join CraftConnect?</h4>
+                    <h4 className="text-sm font-bold text-white">Looking to Join <span className="text-orange-500">CRAFTINET</span>?</h4>
                     <p className="text-xs text-slate-300 mt-1 leading-normal">
                       If you&apos;re an artisan or service professional, you can register your business and start building your profile.
                     </p>

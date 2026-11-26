@@ -620,7 +620,7 @@ const CustomerSettings = () => {
         <div>
           <h4>Your privacy matters</h4>
           <p>
-            CraftConnect uses your information to improve your
+            <span className="text-orange-500">CRAFTINET</span> uses your information to improve your
             experience. Your personal information should only be
             shared according to your account preferences.
           </p>
@@ -1682,7 +1682,7 @@ const CustomerSettings = () => {
               <h4>Your data is important</h4>
               <p>
                 Manage your privacy preferences and keep your
-                CraftConnect account protected.
+                <span className="text-orange-500">CRAFTINET</span> account protected.
               </p>
             </div>
           </div>

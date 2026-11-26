@@ -99,22 +99,20 @@ const Register = () => {
                 <div className="w-10 h-10 bg-[#F36B16] rounded-xl flex items-center justify-center">
                   <img
                       src={Logo}
-                    alt="CraftConnect Logo"
+                    alt="CRAFTINET Logo"
                    className="h-8 w-8 rounded-full object-cover"
                                               />
                 </div>
 
                 <span className="text-2xl font-bold text-white">
-                  Craft<span className="text-[#F36B16]">
-                    Connect
-                  </span>
+                  <span className="text-orange-500">CRAFTINET</span>
                 </span>
               </Link>
 
               <div className="mt-24">
 
                 <p className="text-[#F36B16] font-semibold mb-3">
-                  JOIN CRAFTCONNECT
+                  JOIN <span className="text-orange-500">CRAFTINET</span>
                 </p>
 
                 <h1 className="text-4xl xl:text-5xl font-bold text-white leading-tight">
@@ -179,9 +177,7 @@ const Register = () => {
                 to="/"
                 className="text-2xl font-bold text-[#07172D]"
               >
-                Craft<span className="text-[#F36B16]">
-                  Connect
-                </span>
+                <span className="text-orange-500">CRAFTINET</span>
               </Link>
             </div>
 

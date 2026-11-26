@@ -45,10 +45,10 @@ async function sendVerificationEmail(user: {
   const { error } = await resend.emails.send({
     from: env.EMAIL_FROM,
     to: [user.email],
-    subject: "Verify your CraftConnect email",
+    subject: "Verify your CRAFTINET email",
     html: `
       <h1>Verify your email</h1>
-      <p>Click the link below to activate your CraftConnect account.</p>
+      <p>Click the link below to activate your CRAFTINET account.</p>
       <p>
         <a href="${verificationUrl}">
           Verify my email

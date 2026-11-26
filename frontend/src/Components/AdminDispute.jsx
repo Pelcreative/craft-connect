@@ -483,7 +483,7 @@ function AdminDispute() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "craftconnect-disputes.csv";
+    link.download = "craftinet-disputes.csv";
     link.click();
 
     URL.revokeObjectURL(url);
@@ -1870,7 +1870,7 @@ function AdminDispute() {
 
               <button
                 onClick={() =>
-                  window.open("mailto:support@craftconnect.com")
+                  window.open("mailto:support@craftinet.com")
                 }
               >
                 Contact Support →

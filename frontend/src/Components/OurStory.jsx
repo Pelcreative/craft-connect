@@ -82,7 +82,7 @@ const OurStory = () => {
                 </p>
 
                 <p>
-                  CraftConnect brings these professionals into one
+                  <span className="text-orange-500">CRAFTINET</span> brings these professionals into one
                   organised marketplace where customers can discover
                   their work, compare services, make bookings and
                   communicate directly.
@@ -124,7 +124,7 @@ const OurStory = () => {
 
               <p className="mt-4 text-xs leading-5 text-slate-400">
                 We believe talented local professionals deserve
-                visibility and growth opportunities. CraftConnect
+                visibility and growth opportunities. <span className="text-orange-500">CRAFTINET</span>
                 is built to create a simple bridge between people
                 who need great work and the professionals ready
                 to deliver it.

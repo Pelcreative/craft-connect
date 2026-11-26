@@ -59,7 +59,7 @@ const AboutCTA = () => {
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/60">
             Explore talented professionals around you or join
-            CraftConnect and start showcasing your skills.
+            <span className="text-orange-500">CRAFTINET</span> and start showcasing your skills.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

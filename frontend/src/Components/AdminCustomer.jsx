@@ -542,7 +542,7 @@ const AdminCustomer = () => {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "craftconnect-customers.csv";
+    link.download = "craftinet-customers.csv";
 
     document.body.appendChild(link);
     link.click();
@@ -2227,7 +2227,7 @@ const AdminCustomer = () => {
                   margin: "4px 0 0",
                 }}
               >
-                More customers are joining CraftConnect.
+                More customers are joining <span className="text-orange-500">CRAFTINET</span>.
               </p>
             </div>
           </div>

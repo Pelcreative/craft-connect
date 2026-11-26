@@ -356,7 +356,7 @@ export default function VendorAnalysis() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = "craftconnect-vendor-analysis.csv";
+    link.download = "craftinet-vendor-analysis.csv";
 
     document.body.appendChild(link);
     link.click();
@@ -946,7 +946,7 @@ export default function VendorAnalysis() {
 
                 <p className="mt-2 max-w-[250px] text-xs leading-5 text-blue-100">
                   Unlock more insights, attract more customers, and increase
-                  your revenue with CraftConnect.
+                  your revenue with <span className="text-orange-500">CRAFTINET</span>.
                 </p>
 
                 <button
@@ -1043,7 +1043,7 @@ export default function VendorAnalysis() {
         {/* FOOTER */}
 
         <div className="flex flex-col justify-between gap-2 border-t border-blue-100 py-4 text-xs text-slate-400 sm:flex-row">
-          <p>© 2025 CraftConnect. All rights reserved.</p>
+          <p>© 2025 <span className="text-orange-500">CRAFTINET</span>. All rights reserved.</p>
           <p>Vendor Analytics Dashboard</p>
         </div>
       </div>

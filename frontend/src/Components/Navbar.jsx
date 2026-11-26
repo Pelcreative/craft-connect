@@ -36,13 +36,13 @@ const Navbar = () => {
           <Link to="/" className="flex items-center gap-2">
             <motion.img
               src={Logo}
-              alt="CraftConnect Logo"
+              alt="CRAFTINET Logo"
               className="h-12 w-12 rounded-full object-cover shadow-sm"
               whileHover={{ rotate: 5 }}
               transition={{ type: "spring", stiffness: 300 }}
             />
             <span className="text-xl font-bold tracking-tight text-slate-900">
-              Craft<span className="text-orange-500">Connect</span>
+              <span className="text-orange-500">CRAFTINET</span>
             </span>
           </Link>
         </motion.div>
