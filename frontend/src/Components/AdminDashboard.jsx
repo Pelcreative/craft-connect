@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import {
@@ -19,6 +19,7 @@ import {
 //   CheckCircle2,
 //   CircleAlert,
 } from "lucide-react";
+import { getAdminDashboard } from "../api/admin";
 
 // ==========================================
 // DASHBOARD DATA
@@ -776,6 +777,21 @@ const ActivityChart = () => {
 
 const AdminDashboard = () => {
   const [dateRange, setDateRange] = useState("Last 7 days");
+  const [summary, setSummary] = useState(null);
+  const [summaryError, setSummaryError] = useState("");
+
+  useEffect(() => {
+    getAdminDashboard().then(setSummary).catch((error) => setSummaryError(error.message));
+  }, []);
+
+  const liveStats = summary
+    ? [
+      { ...stats[0], title: "Service Requests", value: String(summary.totalRequests) },
+      { ...stats[1], title: "Total Artisans", value: String(summary.totalArtisans) },
+      { ...stats[2], title: "Total Users", value: String(summary.totalUsers) },
+      { ...stats[3], title: "Pending Requests", value: String(summary.pendingRequests) },
+    ]
+    : stats;
 
   return (
     <div className="min-h-screen bg-[#fff8f2]">
@@ -817,6 +833,12 @@ const AdminDashboard = () => {
           </label>
         </motion.div>
 
+        {summaryError && (
+          <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
+            {summaryError}
+          </p>
+        )}
+
         {/* STATISTICS CARDS */}
         <motion.section
           variants={containerVariants}
@@ -824,7 +846,7 @@ const AdminDashboard = () => {
           animate="visible"
           className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4"
         >
-          {stats.map((item, index) => (
+          {liveStats.map((item, index) => (
             <StatCard
               key={`${item.title}-${index}`}
               item={item}

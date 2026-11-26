@@ -52,7 +52,13 @@ const Login = () => {
       storage.setItem("accessToken", token);
       storage.setItem("currentUser", JSON.stringify(user));
 
-      navigate(user.role === "artisan" ? "/artisan/dashboard" : "/dashboard");
+      navigate(
+        user.role === "admin"
+          ? "/admin"
+          : user.role === "artisan"
+            ? "/artisan/dashboard"
+            : "/dashboard",
+      );
     } catch (error) {
       setLoginError(error.message);
     } finally {

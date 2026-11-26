@@ -54,6 +54,7 @@ import AdminDispute from "./Components/AdminDispute";
 import AdminReport from "./Components/AdminReport";
 import AdminAnalytics from "./Components/AdminAnalytics";
 import AdminSettings from "./Components/AdminSettings";
+import AdminGuard from "./Components/AdminGuard";
 
 function App() {
   return (
@@ -181,18 +182,20 @@ function App() {
         </Route>
 
         {/* ADMIN PORTAL */}
-        <Route element={<AdminLayout />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/customers" element={<AdminCustomer />} />
-          <Route path="/admin/vendors" element={<AdminVendor />} />
-          <Route path="/admin/bookings" element={<AdminBooking />} />
-          <Route path="/admin/payments" element={<AdminPayment />} />
-          <Route path="/admin/categories" element={<AdminCategories />} />
-          <Route path="/admin/disputes" element={<AdminDispute />} />
-          <Route path="/admin/logout" element={<AdminLogout />} />
-          <Route path="/admin/reports" element={<AdminReport />} />
-          <Route path="/admin/analytics" element={<AdminAnalytics />} />
-          <Route path="/admin/settings" element={<AdminSettings />} />
+        <Route element={<AdminGuard />}>
+          <Route element={<AdminLayout />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/customers" element={<AdminCustomer />} />
+            <Route path="/admin/vendors" element={<AdminVendor />} />
+            <Route path="/admin/bookings" element={<AdminBooking />} />
+            <Route path="/admin/payments" element={<AdminPayment />} />
+            <Route path="/admin/categories" element={<AdminCategories />} />
+            <Route path="/admin/disputes" element={<AdminDispute />} />
+            <Route path="/admin/logout" element={<AdminLogout />} />
+            <Route path="/admin/reports" element={<AdminReport />} />
+            <Route path="/admin/analytics" element={<AdminAnalytics />} />
+            <Route path="/admin/settings" element={<AdminSettings />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
