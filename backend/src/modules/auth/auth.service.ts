@@ -4,7 +4,7 @@ import argon2 from "argon2";
 import { eq } from "drizzle-orm";
 import jwt from "jsonwebtoken";
 
-import { resend } from "../../config/email.js";
+import { mailer } from "../../config/email.js";
 import { env } from "../../config/env.js";
 import { db } from "../../db/index.js";
 import {
@@ -42,23 +42,24 @@ async function sendVerificationEmail(user: {
   const verificationUrl =
     `${env.APP_URL}/verify-email?token=${rawToken}`;
 
-  const { error } = await resend.emails.send({
-    from: env.EMAIL_FROM,
-    to: [user.email],
-    subject: "Verify your CRAFTINET email",
-    html: `
-      <h1>Verify your email</h1>
-      <p>Click the link below to activate your CRAFTINET account.</p>
-      <p>
-        <a href="${verificationUrl}">
-          Verify my email
-        </a>
-      </p>
-      <p>This link expires in 24 hours.</p>
-    `,
-  });
-
-  if (error) {
+  try {
+    await mailer.sendMail({
+      from: env.EMAIL_FROM,
+      to: user.email,
+      subject: "Verify your CRAFTINET email",
+      html: `
+        <h1>Verify your email</h1>
+        <p>Click the link below to activate your CRAFTINET account.</p>
+        <p>
+          <a href="${verificationUrl}">
+            Verify my email
+          </a>
+        </p>
+        <p>This link expires in 24 hours.</p>
+      `,
+    });
+  } catch (error) {
+    console.error("Verification email delivery failed.", error);
     throw new AppError(
       502,
       "We could not send the verification email. Please try again.",

@@ -8,9 +8,12 @@ const environmentSchema = z.object({
   CLIENT_URL: z.string().url().default("http://localhost:3000"),
   DATABASE_URL: z.string().url(),
   JWT_SECRET: z.string().min(32),
-  RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.string().min(1),
   APP_URL: z.string().url(),
+  SMTP_HOST: z.string().min(1),
+  SMTP_PORT: z.coerce.number().int().min(1).max(65535),
+  SMTP_USER: z.string().email(),
+  SMTP_PASS: z.string().min(1),
 });
 
 export const env = environmentSchema.parse(process.env);
