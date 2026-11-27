@@ -114,6 +114,27 @@ export const artisanCategories = pgTable(
   ],
 );
 
+export const artisanServices = pgTable("artisan_services", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  artisanId: uuid("artisan_id")
+    .notNull()
+    .references(() => artisanProfiles.userId, { onDelete: "cascade" }),
+  categoryId: uuid("category_id")
+    .notNull()
+    .references(() => categories.id, { onDelete: "restrict" }),
+  name: varchar("name", { length: 160 }).notNull(),
+  description: text("description"),
+  priceInKobo: integer("price_in_kobo").notNull(),
+  durationMinutes: integer("duration_minutes"),
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+});
+
 export const serviceRequests = pgTable("service_requests", {
   id: uuid("id").defaultRandom().primaryKey(),
   clientId: uuid("client_id")
