@@ -8,6 +8,7 @@ import Vendor from "./Pages/Vendor";
 import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 import VerifyEmail from "./Pages/VerifyEmail";
+import ArtisanProfileSettings from "./Pages/ArtisanProfileSettings";
 
 // Authentication
 import Login from "./Components/Login";
@@ -172,6 +173,11 @@ function App() {
            <Route
             path="/vendor/settings"
             element={<VendorSetting />}
+          />
+
+          <Route
+            path="/vendor/profile"
+            element={<ArtisanProfileSettings />}
           />
 
           <Route
