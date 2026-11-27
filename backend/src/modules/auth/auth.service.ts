@@ -4,7 +4,7 @@ import argon2 from "argon2";
 import { eq } from "drizzle-orm";
 import jwt from "jsonwebtoken";
 
-import { mailer } from "../../config/email.js";
+import { sendEmail } from "../../config/email.js";
 import { env } from "../../config/env.js";
 import { db } from "../../db/index.js";
 import {
@@ -43,8 +43,7 @@ async function sendVerificationEmail(user: {
     `${env.APP_URL}/verify-email?token=${rawToken}`;
 
   try {
-    await mailer.sendMail({
-      from: env.EMAIL_FROM,
+    await sendEmail({
       to: user.email,
       subject: "Verify your CRAFTINET email",
       html: `

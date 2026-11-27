@@ -10,10 +10,7 @@ const environmentSchema = z.object({
   JWT_SECRET: z.string().min(32),
   EMAIL_FROM: z.string().min(1),
   APP_URL: z.string().url(),
-  SMTP_HOST: z.string().min(1),
-  SMTP_PORT: z.coerce.number().int().min(1).max(65535),
-  SMTP_USER: z.string().email(),
-  SMTP_PASS: z.string().min(1),
+  BREVO_API_KEY: z.string().min(1),
 });
 
 export const env = environmentSchema.parse(process.env);
