@@ -13,11 +13,13 @@ import {
   loginUser,
   resendVerificationEmail,
 } from "../api/auth.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 import Logo from "../assets/craftlogo.png";
 
 const Login = () => {
   const navigate = useNavigate();
+  const { setUser } = useAuth();
 
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -51,6 +53,7 @@ const Login = () => {
       const storage = rememberMe ? localStorage : sessionStorage;
       storage.setItem("accessToken", token);
       storage.setItem("currentUser", JSON.stringify(user));
+      setUser(user);
 
       navigate(
         user.role === "admin"

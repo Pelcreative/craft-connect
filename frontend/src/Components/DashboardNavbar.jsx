@@ -6,9 +6,17 @@ import {
   ChevronDown,
   Menu,
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function DashboardNavbar({ setIsOpen }) {
   const reduceMotion = useReducedMotion();
+  const { user } = useAuth();
+  const initials = user?.name
+    ?.split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase() || "?";
 
   const tapAnimation = reduceMotion
     ? {}
@@ -68,22 +76,17 @@ function DashboardNavbar({ setIsOpen }) {
             aria-label="Customer profile"
             className="flex min-w-0 max-w-[155px] items-center gap-2 rounded-xl p-1 transition-colors hover:bg-slate-50 sm:max-w-[230px] sm:gap-3"
           >
-            <img
-              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=70"
-              alt=""
-              width="40"
-              height="40"
-              decoding="async"
-              className="h-9 w-9 shrink-0 rounded-full object-cover sm:h-10 sm:w-10"
-            />
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-orange-100 text-xs font-bold text-orange-700 sm:h-10 sm:w-10">
+              {initials}
+            </span>
 
             <div className="hidden min-w-0 flex-1 text-left sm:block">
               <p className="truncate text-sm font-semibold text-[#09234a]">
-                Adaeze Okafor
+                {user?.name || "Your account"}
               </p>
 
               <p className="truncate text-xs text-slate-500">
-                Customer
+                {user?.role === "artisan" ? "Artisan" : user?.role === "admin" ? "Admin" : "Customer"}
               </p>
             </div>
 

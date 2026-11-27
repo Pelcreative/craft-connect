@@ -42,6 +42,21 @@ export async function loginUser({ email, password }) {
   return data;
 }
 
+export async function getCurrentUser(token) {
+  const response = await fetch(`${API_URL}/auth/me`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Could not load your account.");
+  }
+
+  return data.user;
+}
+
 
 export async function verifyEmail(token) {
   const response = await fetch(`${API_URL}/auth/verify-email`, {

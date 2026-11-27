@@ -1,5 +1,13 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api";
 
+export async function getArtisanServices(artisanId) {
+  const response = await fetch(`${API_URL}/services?artisanId=${artisanId}`);
+  const data = await response.json();
+
+  if (!response.ok) throw new Error(data.message || "Could not load services.");
+  return data.services;
+}
+
 function getAccessToken() {
   return localStorage.getItem("accessToken") || sessionStorage.getItem("accessToken");
 }

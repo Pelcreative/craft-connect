@@ -9,6 +9,7 @@ import {
   primaryKey,
   real,
   boolean,
+  date,
 } from "drizzle-orm/pg-core";
 
 export const userRole = pgEnum("user_role", [
@@ -143,8 +144,12 @@ export const serviceRequests = pgTable("service_requests", {
   artisanId: uuid("artisan_id")
     .notNull()
     .references(() => artisanProfiles.userId, { onDelete: "cascade" }),
+  serviceId: uuid("service_id").references(() => artisanServices.id, {
+    onDelete: "restrict",
+  }),
   title: varchar("title", { length: 160 }).notNull(),
   message: text("message").notNull(),
+  preferredDate: date("preferred_date", { mode: "string" }),
   status: serviceRequestStatus("status").default("pending").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()

@@ -9,6 +9,8 @@ import About from "./Pages/About";
 import Contact from "./Pages/Contact";
 import VerifyEmail from "./Pages/VerifyEmail";
 import ArtisanProfileSettings from "./Pages/ArtisanProfileSettings";
+import Artisans from "./Pages/Artisans";
+import ArtisanProfile from "./Pages/ArtisanProfile";
 
 // Authentication
 import Login from "./Components/Login";
@@ -68,6 +70,8 @@ function App() {
         <Route path="/vendor" element={<Vendor />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/artisans" element={<Artisans />} />
+        <Route path="/artisans/:artisanId" element={<ArtisanProfile />} />
 
         {/* AUTHENTICATION */}
         <Route path="/login" element={<Login />} />

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 
 import { getMyServiceRequests } from "../api/requests";
+import { useAuth } from "../context/AuthContext.jsx";
 
 /* =========================================
    DASHBOARD DATA
@@ -212,6 +213,7 @@ function SectionTitle({ title, to }) {
 ========================================= */
 
 export default function CustomerDashboard() {
+  const { user, setUser } = useAuth();
   const reduceMotion = useReducedMotion();
 
   const [serviceRequests, setServiceRequests] = useState([]);
@@ -277,7 +279,10 @@ export default function CustomerDashboard() {
               localStorage.removeItem("token");
               localStorage.removeItem("user");
               localStorage.removeItem("accessToken");
+              localStorage.removeItem("currentUser");
               sessionStorage.removeItem("accessToken");
+              sessionStorage.removeItem("currentUser");
+              setUser(null);
               window.location.href = "/login";
             }}
             className="w-fit shrink-0 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-500"
@@ -300,7 +305,7 @@ export default function CustomerDashboard() {
             </div>
 
             <h2 className="break-words text-xl font-bold leading-tight text-[#09234a] sm:text-2xl">
-              Welcome back, Ada!
+              Welcome back, {user?.name?.split(" ")[0] || "there"}!
             </h2>
 
             <p className="mt-2 break-words text-sm leading-6 text-slate-500">
